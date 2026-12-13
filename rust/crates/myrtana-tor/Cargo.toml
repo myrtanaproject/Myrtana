@@ -1,0 +1,37 @@
+[package]
+name = "myrtana-tor"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Stage 6.1-6.2: no new crate in the lock file. HMAC-SHA256 of SAFECOOKIE on `hmac` 0.12 + `sha2`
+# 0.10 (the versions `myrtana-crypto` already uses); `zeroize` for the cookie, the nonces and the
+# commands that carry a secret. No random source (the workspace has no `getrandom`): the caller
+# fills the SAFECOOKIE client nonce.
+[dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+zeroize = "1"
+# Task 232 (owner's decision 2026-12-09): the Windows 8.3 short name (`GetShortPathNameW`) of
+# `tor_bridges._win_short_path` for a non-ASCII %TEMP% (`bridges::torrc_dir`); the unsafe FFI
+# stays in `myrtana-memlock`, this crate keeps `forbid(unsafe_code)`.
+myrtana-memlock = { version = "2.0.0", path = "../myrtana-memlock" }
+# Task 233 (steps 6.3-6.5): the packet types and lengths of the frame (`onion_transport.MIN_LEN`,
+# `MAX_PACKET`) from `myrtana-wire`; the onion keys of `TorNode` (`derive.derive_onion_keys`,
+# `derive_from_master_seed`) from `myrtana-crypto`. Workspace crates: no new crate in the lock file.
+myrtana-wire = { version = "2.0.0", path = "../myrtana-wire" }
+myrtana-crypto = { version = "2.0.0", path = "../myrtana-crypto" }
+
+# Task 233 tests (transport_233): the synthetic loopback `LoopbackPort` of myrtana-proto implements
+# `Transport`; a dev-dependency cycle (myrtana-proto depends on this crate), no new crate in the lock file.
+[dev-dependencies]
+myrtana-proto = { version = "2.0.0", path = "../myrtana-proto" }
+
+# Task 247: the test binary is also the fake tor (`--version`, `-f <torrc>`) and the helper
+# processes (a sleeper, an abnormal parent), so it has its own `main` instead of the libtest
+# harness (which would reject those arguments), as `myrtana-server/tests/shutdown_246.rs`.
+[[test]]
+name = "job_247"
+path = "tests/job_247.rs"
+harness = false

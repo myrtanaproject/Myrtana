@@ -1,0 +1,36 @@
+[package]
+name = "myrtana-store"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Task 235: fault injection for the tests only (`write::test_hooks`: a failing `ROLLBACK`). Off by
+# default; no dependencies. Integration tests that use it need `--features test-hooks`.
+test-hooks = []
+
+[dependencies]
+# Stage 4.1: keys.sqlite v2. SQLite is compiled from the bundled sources (one SQLite version on
+# every platform, no system library). No sqlcipher: the file is not encrypted as a whole, the
+# fields are wrapped by the crate itself (stage 4.2). Default features are off: no statement
+# cache (hashlink) and no wasm backend are needed.
+rusqlite = { version = "0.43", default-features = false, features = ["bundled"] }
+# Stage 4.2 (`src/mac.rs`): the key derivations, labels and AEAD of the store are those of
+# `myrtana-crypto` (not duplicated); HMAC-SHA256 on the same `hmac` 0.12 / `sha2` 0.10 as
+# `myrtana-crypto`; the MAC comparison in constant time with `subtle` 2.6 (already in the lock
+# file through `digest`, `curve25519-dalek`, `ed25519-dalek`).
+myrtana-crypto = { version = "2.0.0", path = "../myrtana-crypto" }
+hmac = "0.12"
+sha2 = "0.10"
+subtle = "2.6"
+# Task 212b (`src/write.rs`, `address_book_add` / `address_book_rename`): NFC of `display_name`
+# (`storage._check_contact_name`), the same crate and version as `myrtana-crypto` (already in the
+# lock file).
+unicode-normalization = "0.1.24"
+# Task 215 (step 4.6): the access rights of a new `keys.sqlite` (Windows ACL to the current user,
+# POSIX 0600). The Windows API calls (`unsafe`) stay in `myrtana-memlock`; this crate has none.
+myrtana-memlock = { version = "2.0.0", path = "../myrtana-memlock" }
+# Task 227 (`WriteTx::send_queue_get`): the plaintext payload in `Zeroizing<Vec<u8>>`; `zeroize` 1
+# is the version already used by `myrtana-crypto` and `myrtana-proto` (in the lock file).
+zeroize = "1"

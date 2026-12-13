@@ -1,0 +1,16 @@
+{
+  "format": "myrtana write_parity group A v2 (task 212v)",
+  "salt_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "nonce_count": 1,
+  "calls_not_12_bytes": [],
+  "results": [
+    "node_seed_blob_len=92",
+    "node_seeds_roundtrip=ok"
+  ],
+  "nonces": [
+    "72b1a6d05a12fd4ab4e10434"
+  ],
+  "sites": [
+    "create"
+  ]
+}

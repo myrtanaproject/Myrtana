@@ -1,0 +1,3 @@
+# Файлы, которые сверяются побайтно по SHA-256: LF при checkout независимо от core.autocrlf.
+crates/myrtana-crypto/src/bip39_english.txt eol=lf
+vectors/* eol=lf

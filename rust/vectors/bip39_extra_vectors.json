@@ -1,0 +1,892 @@
+[
+  {
+    "id": "to-mnemonic-16",
+    "op": "to_mnemonic",
+    "input": "398473b8a54c5c61ce9a159a4527ddf9",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279"
+  },
+  {
+    "id": "to-mnemonic-20",
+    "op": "to_mnemonic",
+    "input": "bdcc01b7d17957b39341c2a2b37c02c03dede189",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "736164646c652067617320686f73706974616c20706570706572206e69636520737570706c7920657363617065206465626174652070656e63696c206f7262697420616273656e74206c6573736f6e2074656c6c2076616c696420636175676874"
+  },
+  {
+    "id": "to-mnemonic-24",
+    "op": "to_mnemonic",
+    "input": "5e1f57d44908c748984ed197b642f864185f2c18290b6a8a",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "66756e207769646520766974616c206d757374206d69646e6967687420706963747572652067656e746c652073757266616365206e757420726172652073616665207369676874206d61676e6574206e6f6f646c652067617a652063616e6e6f6e206865646765686f6720666174"
+  },
+  {
+    "id": "to-mnemonic-28",
+    "op": "to_mnemonic",
+    "input": "54f0330a6bc20281a82948259870d590b4cc74463c60133c11d92eaa",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "66656d616c65206c6967687420736563726574207374756666206361676520646f6c7068696e20706173732063696e6e616d6f6e2063657265616c2073656d696e617220637562652063616e6e6f6e206572726f722064656d616e6420626f6479206d6574616c206261736b657420746865792069726f6e2066726f6e742070726f6d6f7465"
+  },
+  {
+    "id": "to-mnemonic-32",
+    "op": "to_mnemonic",
+    "input": "87cfc95d3d2082907c5464edd4e2958a7a103e5ebf365e1901035b859947c28b",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "6d61726368206c61796572206669726d206b696420616d7573656420656c73652076616e697368206d696c6b20756e69766572736520706f656d20706973746f6c2062656c742070617469656e742062757379206b697420747261666669632066756e20736965676520646f6c7068696e207265717569726520666c6f77657220706879736963616c20616e7920696e646963617465"
+  },
+  {
+    "id": "to-mnemonic-ff32",
+    "op": "to_mnemonic",
+    "input": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "7a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f207a6f6f20766f7465"
+  },
+  {
+    "id": "to-mnemonic-80-16",
+    "op": "to_mnemonic",
+    "input": "80000000000000000000000000000000",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "6c656e677468206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e2061626f7574"
+  },
+  {
+    "id": "to-mnemonic-01-28",
+    "op": "to_mnemonic",
+    "input": "00000000000000000000000000000000000000000000000000000001",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e20627265657a65"
+  },
+  {
+    "id": "to-mnemonic-len-0",
+    "op": "to_mnemonic",
+    "input": "",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-mnemonic-len-1",
+    "op": "to_mnemonic",
+    "input": "5a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-mnemonic-len-15",
+    "op": "to_mnemonic",
+    "input": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-mnemonic-len-17",
+    "op": "to_mnemonic",
+    "input": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-mnemonic-len-19",
+    "op": "to_mnemonic",
+    "input": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-mnemonic-len-31",
+    "op": "to_mnemonic",
+    "input": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-mnemonic-len-33",
+    "op": "to_mnemonic",
+    "input": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-mnemonic-len-64",
+    "op": "to_mnemonic",
+    "input": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: entropy length must be 16, 20, 24, 28 or 32 bytes",
+    "output": null
+  },
+  {
+    "id": "to-entropy-16",
+    "op": "to_entropy",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-20",
+    "op": "to_entropy",
+    "input": "736164646c652067617320686f73706974616c20706570706572206e69636520737570706c7920657363617065206465626174652070656e63696c206f7262697420616273656e74206c6573736f6e2074656c6c2076616c696420636175676874",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "bdcc01b7d17957b39341c2a2b37c02c03dede189"
+  },
+  {
+    "id": "to-entropy-24",
+    "op": "to_entropy",
+    "input": "66756e207769646520766974616c206d757374206d69646e6967687420706963747572652067656e746c652073757266616365206e757420726172652073616665207369676874206d61676e6574206e6f6f646c652067617a652063616e6e6f6e206865646765686f6720666174",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "5e1f57d44908c748984ed197b642f864185f2c18290b6a8a"
+  },
+  {
+    "id": "to-entropy-28",
+    "op": "to_entropy",
+    "input": "66656d616c65206c6967687420736563726574207374756666206361676520646f6c7068696e20706173732063696e6e616d6f6e2063657265616c2073656d696e617220637562652063616e6e6f6e206572726f722064656d616e6420626f6479206d6574616c206261736b657420746865792069726f6e2066726f6e742070726f6d6f7465",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "54f0330a6bc20281a82948259870d590b4cc74463c60133c11d92eaa"
+  },
+  {
+    "id": "to-entropy-32",
+    "op": "to_entropy",
+    "input": "6d61726368206c61796572206669726d206b696420616d7573656420656c73652076616e697368206d696c6b20756e69766572736520706f656d20706973746f6c2062656c742070617469656e742062757379206b697420747261666669632066756e20736965676520646f6c7068696e207265717569726520666c6f77657220706879736963616c20616e7920696e646963617465",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "87cfc95d3d2082907c5464edd4e2958a7a103e5ebf365e1901035b859947c28b"
+  },
+  {
+    "id": "to-entropy-ideographic-space",
+    "op": "to_entropy",
+    "input": "646566696e65e38080636173746c65e38080756e74696ce38080656e68616e6365e380807368696674e38080636f756368e3808064656e69616ce380806472657373e380806f6c796d706963e38080636972636c65e3808077617368e3808076657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-nbsp",
+    "op": "to_entropy",
+    "input": "646566696e65c2a0636173746c65c2a0756e74696cc2a0656e68616e6365c2a07368696674c2a0636f756368c2a064656e69616cc2a06472657373c2a06f6c796d706963c2a0636972636c65c2a077617368c2a076657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-tab-newline",
+    "op": "to_entropy",
+    "input": "646566696e65090a636173746c65090a756e74696c090a656e68616e6365090a7368696674090a636f756368090a64656e69616c090a6472657373090a6f6c796d706963090a636972636c65090a77617368090a76657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-crlf-vt-ff",
+    "op": "to_entropy",
+    "input": "646566696e650d0a0b0c636173746c650d0a0b0c756e74696c0d0a0b0c656e68616e63650d0a0b0c73686966740d0a0b0c636f7563680d0a0b0c64656e69616c0d0a0b0c64726573730d0a0b0c6f6c796d7069630d0a0b0c636972636c650d0a0b0c776173680d0a0b0c76657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-x1c-x1f",
+    "op": "to_entropy",
+    "input": "646566696e651c1d1e1f636173746c651c1d1e1f756e74696c1c1d1e1f656e68616e63651c1d1e1f73686966741c1d1e1f636f7563681c1d1e1f64656e69616c1c1d1e1f64726573731c1d1e1f6f6c796d7069631c1d1e1f636972636c651c1d1e1f776173681c1d1e1f76657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-nel",
+    "op": "to_entropy",
+    "input": "646566696e65c285636173746c65c285756e74696cc285656e68616e6365c2857368696674c285636f756368c28564656e69616cc2856472657373c2856f6c796d706963c285636972636c65c28577617368c28576657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-line-sep",
+    "op": "to_entropy",
+    "input": "646566696e65e280a8e280a9636173746c65e280a8e280a9756e74696ce280a8e280a9656e68616e6365e280a8e280a97368696674e280a8e280a9636f756368e280a8e280a964656e69616ce280a8e280a96472657373e280a8e280a96f6c796d706963e280a8e280a9636972636c65e280a8e280a977617368e280a8e280a976657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-en-space-narrow-nbsp",
+    "op": "to_entropy",
+    "input": "646566696e65e28082e280af636173746c65e28082e280af756e74696ce28082e280af656e68616e6365e28082e280af7368696674e28082e280af636f756368e28082e280af64656e69616ce28082e280af6472657373e28082e280af6f6c796d706963e28082e280af636972636c65e28082e280af77617368e28082e280af76657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-ogham-space",
+    "op": "to_entropy",
+    "input": "646566696e65e19a80636173746c65e19a80756e74696ce19a80656e68616e6365e19a807368696674e19a80636f756368e19a8064656e69616ce19a806472657373e19a806f6c796d706963e19a80636972636c65e19a8077617368e19a8076657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-leading-trailing",
+    "op": "to_entropy",
+    "input": "202009646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279200a20",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-double-spaces",
+    "op": "to_entropy",
+    "input": "646566696e652020636173746c652020756e74696c2020656e68616e6365202073686966742020636f756368202064656e69616c2020647265737320206f6c796d7069632020636972636c65202077617368202076657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-fullwidth-letters",
+    "op": "to_entropy",
+    "input": "efbd84efbd85efbd86efbd89efbd8eefbd8520efbd83efbd81efbd93efbd94efbd8cefbd8520efbd95efbd8eefbd94efbd89efbd8c20efbd85efbd8eefbd88efbd81efbd8eefbd83efbd8520efbd93efbd88efbd89efbd86efbd9420efbd83efbd8fefbd95efbd83efbd8820efbd84efbd85efbd8eefbd89efbd81efbd8c20efbd84efbd92efbd85efbd93efbd9320efbd8fefbd8cefbd99efbd8defbd90efbd89efbd8320efbd83efbd89efbd92efbd83efbd8cefbd8520efbd97efbd81efbd93efbd8820efbd96efbd85efbd92efbd99",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "398473b8a54c5c61ce9a159a4527ddf9"
+  },
+  {
+    "id": "to-entropy-official-0",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e2061626f7574",
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "00000000000000000000000000000000"
+  },
+  {
+    "id": "to-entropy-empty",
+    "op": "to_entropy",
+    "input": "",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-spaces-only",
+    "op": "to_entropy",
+    "input": "2020200920",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-11-words",
+    "op": "to_entropy",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c652077617368",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-13-words",
+    "op": "to_entropy",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c652077617368207665727920646566696e65",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-25-words",
+    "op": "to_entropy",
+    "input": "6d61726368206c61796572206669726d206b696420616d7573656420656c73652076616e697368206d696c6b20756e69766572736520706f656d20706973746f6c2062656c742070617469656e742062757379206b697420747261666669632066756e20736965676520646f6c7068696e207265717569726520666c6f77657220706879736963616c20616e7920696e646963617465206162616e646f6e",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-3-words",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162696c6974792061626c65",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-11-unknown",
+    "op": "to_entropy",
+    "input": "7a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a207a7a7a7a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-unknown-word",
+    "op": "to_entropy",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c652077617368207a7a7a7a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic contains a word not in the BIP-39 wordlist",
+    "output": null
+  },
+  {
+    "id": "to-entropy-uppercase-word",
+    "op": "to_entropy",
+    "input": "444546494e4520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic contains a word not in the BIP-39 wordlist",
+    "output": null
+  },
+  {
+    "id": "to-entropy-capitalized-word",
+    "op": "to_entropy",
+    "input": "446566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic contains a word not in the BIP-39 wordlist",
+    "output": null
+  },
+  {
+    "id": "to-entropy-accented-word",
+    "op": "to_entropy",
+    "input": "6162616e646f6ecc81206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e2061626f7574",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic contains a word not in the BIP-39 wordlist",
+    "output": null
+  },
+  {
+    "id": "to-entropy-trailing-punct",
+    "op": "to_entropy",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c65207761736820766572792e",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic contains a word not in the BIP-39 wordlist",
+    "output": null
+  },
+  {
+    "id": "to-entropy-zero-width-space",
+    "op": "to_entropy",
+    "input": "646566696e65e2808b636173746c65e2808b756e74696ce2808b656e68616e6365e2808b7368696674e2808b636f756368e2808b64656e69616ce2808b6472657373e2808b6f6c796d706963e2808b636972636c65e2808b77617368e2808b76657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-mongolian-vs",
+    "op": "to_entropy",
+    "input": "646566696e65e1a08e636173746c65e1a08e756e74696ce1a08e656e68616e6365e1a08e7368696674e1a08e636f756368e1a08e64656e69616ce1a08e6472657373e1a08e6f6c796d706963e1a08e636972636c65e1a08e77617368e1a08e76657279",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic must contain 12, 15, 18, 21 or 24 words",
+    "output": null
+  },
+  {
+    "id": "to-entropy-checksum-12",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic checksum is invalid",
+    "output": null
+  },
+  {
+    "id": "to-entropy-checksum-15",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic checksum is invalid",
+    "output": null
+  },
+  {
+    "id": "to-entropy-checksum-18",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic checksum is invalid",
+    "output": null
+  },
+  {
+    "id": "to-entropy-checksum-21",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic checksum is invalid",
+    "output": null
+  },
+  {
+    "id": "to-entropy-checksum-24",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic checksum is invalid",
+    "output": null
+  },
+  {
+    "id": "to-entropy-checksum-last-word",
+    "op": "to_entropy",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c652077617368207a6f6f",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic checksum is invalid",
+    "output": null
+  },
+  {
+    "id": "to-entropy-unknown-before-checksum",
+    "op": "to_entropy",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e2078797a",
+    "passphrase": null,
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic contains a word not in the BIP-39 wordlist",
+    "output": null
+  },
+  {
+    "id": "generate-12",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 12,
+    "expect": "ok",
+    "error": null,
+    "output": "6162616e646f6e20616d6f756e74206c69617220616d6f756e74206578706972652061646a75737420636167652063616e6479206172636820676174686572206472756d206275796572"
+  },
+  {
+    "id": "generate-15",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 15,
+    "expect": "ok",
+    "error": null,
+    "output": "6162616e646f6e20616d6f756e74206c69617220616d6f756e74206578706972652061646a75737420636167652063616e6479206172636820676174686572206472756d2062756c6c657420616273757264206d6174682065786869626974"
+  },
+  {
+    "id": "generate-18",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 18,
+    "expect": "ok",
+    "error": null,
+    "output": "6162616e646f6e20616d6f756e74206c69617220616d6f756e74206578706972652061646a75737420636167652063616e6479206172636820676174686572206472756d2062756c6c657420616273757264206d61746820657261206c6976652062696420726962"
+  },
+  {
+    "id": "generate-21",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 21,
+    "expect": "ok",
+    "error": null,
+    "output": "6162616e646f6e20616d6f756e74206c69617220616d6f756e74206578706972652061646a75737420636167652063616e6479206172636820676174686572206472756d2062756c6c657420616273757264206d61746820657261206c697665206269642072687974686d20616c69656e2063726f75636820736164646c65"
+  },
+  {
+    "id": "generate-24",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 24,
+    "expect": "ok",
+    "error": null,
+    "output": "6162616e646f6e20616d6f756e74206c69617220616d6f756e74206578706972652061646a75737420636167652063616e6479206172636820676174686572206472756d2062756c6c657420616273757264206d61746820657261206c697665206269642072687974686d20616c69656e2063726f7563682072616e676520617474656e64206a6f75726e657920756e6177617265"
+  },
+  {
+    "id": "generate-bad-0",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 0,
+    "expect": "error",
+    "error": "ValueError: word count must be 12, 15, 18, 21 or 24",
+    "output": null
+  },
+  {
+    "id": "generate-bad-1",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 1,
+    "expect": "error",
+    "error": "ValueError: word count must be 12, 15, 18, 21 or 24",
+    "output": null
+  },
+  {
+    "id": "generate-bad-11",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 11,
+    "expect": "error",
+    "error": "ValueError: word count must be 12, 15, 18, 21 or 24",
+    "output": null
+  },
+  {
+    "id": "generate-bad-13",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 13,
+    "expect": "error",
+    "error": "ValueError: word count must be 12, 15, 18, 21 or 24",
+    "output": null
+  },
+  {
+    "id": "generate-bad-25",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 25,
+    "expect": "error",
+    "error": "ValueError: word count must be 12, 15, 18, 21 or 24",
+    "output": null
+  },
+  {
+    "id": "generate-bad-48",
+    "op": "generate",
+    "input": null,
+    "passphrase": null,
+    "words": 48,
+    "expect": "error",
+    "error": "ValueError: word count must be 12, 15, 18, 21 or 24",
+    "output": null
+  },
+  {
+    "id": "seed-official-0-empty",
+    "op": "master_seed",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e2061626f7574",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4"
+  },
+  {
+    "id": "seed-official-0-trezor",
+    "op": "master_seed",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e2061626f7574",
+    "passphrase": "5452455a4f52",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e53495531f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04"
+  },
+  {
+    "id": "seed-official-23-trezor",
+    "op": "master_seed",
+    "input": "766f696420636f6d65206566666f7274207375666665722063616d70207375727665792077617272696f722068656176792073686f6f74207072696d61727920636c75746368206372757368206f70656e20616d617a696e672073637265656e20706174726f6c2067726f757020737061636520706f696e742074656e20657869737420736c75736820696e766f6c766520756e666f6c64",
+    "passphrase": "5452455a4f52",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "01f5bced59dec48e362f2c45b5de68b9fd6c92c6634f44d6d40aab69056506f0e35524a518034ddc1192e1dacd32c1ed3eaa3c3b131c88ed8e7e54c49a5d0998"
+  },
+  {
+    "id": "seed-passphrase-nfc",
+    "op": "master_seed",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": "636166c3a9",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "6d001aaed01200324d751f96ccecaeadfae33fdbbcf2aef6ebc45bacf3bf17aa47b665d3dae0d03f051a7d1727e00ffa648990dd430af8271b04988cea6fd445"
+  },
+  {
+    "id": "seed-passphrase-nfd",
+    "op": "master_seed",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": "63616665cc81",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "6d001aaed01200324d751f96ccecaeadfae33fdbbcf2aef6ebc45bacf3bf17aa47b665d3dae0d03f051a7d1727e00ffa648990dd430af8271b04988cea6fd445"
+  },
+  {
+    "id": "seed-passphrase-fullwidth",
+    "op": "master_seed",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e2061626f7574",
+    "passphrase": "efbcb4efbcb2efbca5efbcbaefbcafefbcb2",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e53495531f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04"
+  },
+  {
+    "id": "seed-passphrase-cyrillic",
+    "op": "master_seed",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": "d0bfd0b0d180d0bed0bbd18c",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "f44222b09dd0e50060bd95bee0730e45582e89fe155ccdde54a00c7952b840a84ad78fc5a895923da0e83eaa98e222b33f8656d1db9f8fb3c9c0c1937fdd35c9"
+  },
+  {
+    "id": "seed-passphrase-spaces",
+    "op": "master_seed",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": "2020",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "f218ab3b4999caf8890ee859fb67d0cf443ea994bb047cdaa5955287863ce757ea998df0d93463a6d3a61648254fd9d1674dc86987f92160e047a679dd794764"
+  },
+  {
+    "id": "seed-not-a-mnemonic",
+    "op": "master_seed",
+    "input": "666f6f20626172",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "a9c35719c7c9d12428fd82e35e0b9c0e06ab4b1b8f94c53891e7db6af8846e32f5bfcc33c3160e9e76d2c83ba8aa7e3f44fb7ddac398ca0a2303926da380018e"
+  },
+  {
+    "id": "seed-bad-checksum",
+    "op": "master_seed",
+    "input": "6162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e206162616e646f6e",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "94cfb81f135f8d85d787a84173cf1e9fc51792f3723e2b93a162fa57a03370fd80971d026eed300544116dfee4d5b375c77ea86b65dfd44e2ecda58044684fe0"
+  },
+  {
+    "id": "seed-ideographic-space",
+    "op": "master_seed",
+    "input": "646566696e65e38080636173746c65e38080756e74696ce38080656e68616e6365e380807368696674e38080636f756368e3808064656e69616ce380806472657373e380806f6c796d706963e38080636972636c65e3808077617368e3808076657279",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "f049c22a3eee3e0a8c3480d0a2ab60888b9a90f5689ba50db1f2e8548a328744d3ed82aa0524baa65bb98b6b93d047068e95a05fbc2558e49ef4d34a86f109be"
+  },
+  {
+    "id": "seed-single-space",
+    "op": "master_seed",
+    "input": "646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "f049c22a3eee3e0a8c3480d0a2ab60888b9a90f5689ba50db1f2e8548a328744d3ed82aa0524baa65bb98b6b93d047068e95a05fbc2558e49ef4d34a86f109be"
+  },
+  {
+    "id": "seed-double-spaces",
+    "op": "master_seed",
+    "input": "646566696e652020636173746c652020756e74696c2020656e68616e6365202073686966742020636f756368202064656e69616c2020647265737320206f6c796d7069632020636972636c65202077617368202076657279",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "c396a88a3d0302474c3828eee6e2cde39251c88553ec77dee95d737585ff0815e13ac0047c900eabcf63905da1a9a456881551ed2cc0cbd445227ec0b6e42e54"
+  },
+  {
+    "id": "seed-leading-space",
+    "op": "master_seed",
+    "input": "20646566696e6520636173746c6520756e74696c20656e68616e636520736869667420636f7563682064656e69616c206472657373206f6c796d70696320636972636c6520776173682076657279",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "4a18a3bcde1525066b0c6e764953ade4b1bba9af85c48d6089426509c9ccfe0c843da6046401b6942beed889762154887e65adad85e19345ff03028cd4b360d8"
+  },
+  {
+    "id": "seed-fullwidth-letters",
+    "op": "master_seed",
+    "input": "efbd84efbd85efbd86efbd89efbd8eefbd8520efbd83efbd81efbd93efbd94efbd8cefbd8520efbd95efbd8eefbd94efbd89efbd8c20efbd85efbd8eefbd88efbd81efbd8eefbd83efbd8520efbd93efbd88efbd89efbd86efbd9420efbd83efbd8fefbd95efbd83efbd8820efbd84efbd85efbd8eefbd89efbd81efbd8c20efbd84efbd92efbd85efbd93efbd9320efbd8fefbd8cefbd99efbd8defbd90efbd89efbd8320efbd83efbd89efbd92efbd83efbd8cefbd8520efbd97efbd81efbd93efbd8820efbd96efbd85efbd92efbd99",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "f049c22a3eee3e0a8c3480d0a2ab60888b9a90f5689ba50db1f2e8548a328744d3ed82aa0524baa65bb98b6b93d047068e95a05fbc2558e49ef4d34a86f109be"
+  },
+  {
+    "id": "seed-ligature",
+    "op": "master_seed",
+    "input": "efac817368",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "feb41490a1e39e21b467ec0fd7751d45b78b80604679523c5b8637a74e91291694a0c51ee43823b4250501e1f9fdc6e43a989eb156840f936ee3759677bdcc43"
+  },
+  {
+    "id": "seed-empty",
+    "op": "master_seed",
+    "input": "",
+    "passphrase": "",
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic: a non-empty string of words",
+    "output": null
+  },
+  {
+    "id": "seed-spaces",
+    "op": "master_seed",
+    "input": "202020",
+    "passphrase": "5452455a4f52",
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic: a non-empty string of words",
+    "output": null
+  },
+  {
+    "id": "seed-tab-newline",
+    "op": "master_seed",
+    "input": "090a",
+    "passphrase": "",
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic: a non-empty string of words",
+    "output": null
+  },
+  {
+    "id": "seed-x1c-x1f",
+    "op": "master_seed",
+    "input": "1c1d1e1f",
+    "passphrase": "",
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic: a non-empty string of words",
+    "output": null
+  },
+  {
+    "id": "seed-ideographic-only",
+    "op": "master_seed",
+    "input": "e38080e280a8",
+    "passphrase": "",
+    "words": null,
+    "expect": "error",
+    "error": "ValueError: mnemonic: a non-empty string of words",
+    "output": null
+  },
+  {
+    "id": "seed-zero-width-only",
+    "op": "master_seed",
+    "input": "e2808b",
+    "passphrase": "",
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "6323863fae678d6bdebc1f806d258f625a4c9b0ffe3d49ac7aaf3744741ce68aaf4ab5500f3556a92e8ce87ea29b6ba063bdfeb1136877b24c9402740e48d645"
+  },
+  {
+    "id": "py-isspace",
+    "op": "py_isspace",
+    "input": null,
+    "passphrase": null,
+    "words": null,
+    "expect": "ok",
+    "error": null,
+    "output": "9,a,b,c,d,1c,1d,1e,1f,20,85,a0,1680,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,200a,2028,2029,202f,205f,3000"
+  }
+]

@@ -1,0 +1,12 @@
+[package]
+name = "myrtana-wire"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+# Tests only: SHA-256 for the KAT inputs and digests (already in the workspace via myrtana-cli).
+sha2 = "0.10"

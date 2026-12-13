@@ -1,0 +1,571 @@
+{
+ "format": "myrtana t217 urandom calls v1",
+ "salt_hex": "707172737475767778797a7b7c7d7e7f",
+ "calls": [
+  {
+   "len": 12,
+   "hex": "f3d57a9cebff35ba81a9101e",
+   "site": "create"
+  },
+  {
+   "len": 12,
+   "hex": "102dfbf289e873e22d211fbe",
+   "site": "put_prekey"
+  },
+  {
+   "len": 12,
+   "hex": "c7dab72739426012fdcf8976",
+   "site": "put_prekey"
+  },
+  {
+   "len": 12,
+   "hex": "eb5251b66f89898cddd24a97",
+   "site": "put_prekey"
+  },
+  {
+   "len": 12,
+   "hex": "2ecf6211c40291dca5a6e3fa",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "180b96dbfb3dfa98c3672fa2",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "18957e047374adf562c6962e",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "190b684429ec06f168289906",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "5418ed740a2df7e1970e335e",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "c01bca5a055a3e2c6c08f20f",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "819a33de766147e2bb7b2c8a",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "33c3150fe3b43120468955bc",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "d306828ee2729e119b4fa716",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "34c5a4f9e2e7c78d988cf77f",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "75021052458912eaa976e2b7",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "48df5813e16fe3d3da5f878b",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "98f3a8e1528cd39014d3f453",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "88190c2bbb16dcc5988fb8c8",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "0d94c179dda49a56aab25aab",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "30c9898a60223e19b6fff25d",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "c20ab494c79d82061a899651",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "1674db0de3706fcacc76a262",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "ae494656e88dcb970a96e9a0",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "7f36cf19d4526d6089c2edc0",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "b90f985c57eea19316118805",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "e7ce15c872f2206c4a05ac1c",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "a8c9aeca79820e4700579c41",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "0718470b23bc9956e219a713",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "3249f113308736d5a4cc39b9",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "0540f162fa2cf9b22ca453bb",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "62f3c3a8dbbb28a282bd5f54",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "89e754a2df68f11672865652",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "ec539bde36690022a1b73c9e",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "accdd5564e9ef0587ef62fb0",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "5a3283345e03deee3bc3461f",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "7b568e1d12287da2a0a7bf1c",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "9e8b7707c70817ad416ecfbc",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "4ad2819de95a51c27cc9a438",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "d9687bfb9e75cff24db1e111",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "3b0267e2aec8f7705a195c1b",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "e2df1500b04544ee907e303e",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "0e324ec050c5ab5ea19cc5dc",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "379d66aa4c607ca7fd227594",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "b3294ecefa9cdef36e4ad7fb",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "d3e0d3c7f6a3abf197e7a2fb",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "1bce2cb6da334a554ecb1b2b",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "52c52a2b58faae8d31137122",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "3ea8911d46755bdcad92a79c",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "40e003ef7b65614a5bf1d7ae",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "cb7545882e8aa490ebb3c567",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "ebcbebe25594a89a70708d4b",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "1d30731cb0401490e75daba7",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "6ae4a09e8a0b49dcde50ef54",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "46abfa9d53421cd98305a2d8",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "0bc9062b79ff5e5dbdd53e0e",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "4b2318ee67b7324aa2933e3c",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "a62b63b74911c580c472e63d",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "76772399a68efab70e3dadbb",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "f6aeb7636368557af989bb69",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "1ae13103d54a8ae9d3ab1153",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "eec841b435b4fbea7f620089",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "1170749135ecd23d0c276c2a",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "679680f4b15c4cc7ec0b9de1",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "1334898eb49a9ac7a806c281",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "b637f0fa06d637613cd4ac51",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "68e8b6351ac53ecc2248e3bc",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "41d281621186c45799ffd223",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "9ca00f8c04a0c37563b9bb7a",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "aea0373a4065687c56c5160f",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "8c55b90735e7f762279539c2",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "eef91069c0826752a5619883",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "64387d6b3c3c13e00e3f85d5",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "cf873b52dc0cbd3281aa03bd",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "5eca707397530b13b198be1b",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "4ed214427d3a6edcbba1a952",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "563fca7f3520fa54ed0e9f44",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "afe625721c4954631e7f3305",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "22048fed5b841af67a4433da",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "ac4fe697d46731648e732b18",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "cd4b28692b801584a314033a",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "b549bb0085d42ed8a9f2fab3",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "50f010b744180e96ccfdee61",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "cd7a3577d3e82c62fda4f4cc",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "559a4d95098df8cf408e1e0a",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "9f93e69ff59088080903e4c7",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "54ce490af0f7ca09d9433aa6",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "bc18b6c878a8883e2bcbb11b",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "51b2de962874c05652f6b9e4",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "85fcc816ae6ca23390238f52",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "0e82fdad12973984aea86cae",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "b121fbea51ee243faf3dcc2d",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "8534ec8d13548e8a5ae3de01",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "a4418ab74b051be4dbdce7be",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "6782aa0b12fa0cf54a77b213",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "0af04cf50c79e6d3d7ef805b",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "e15a8a7c1096092e42390a4a",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "d18948de985f0125e6b12ae9",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "cef24a741192ce4b0b1bc68a",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "2411df32494181070b4c72b9",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "b01f1a83c4907a6f75f360fe",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "b58eeb5ce41617b816ecfc50",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "f743567f0ff1d747cd742be3",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "ad4fe9e523705b212b3df7ea",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "2c390b14e9b4c11e644977a7",
+   "site": "alice_store_pool"
+  },
+  {
+   "len": 12,
+   "hex": "dee560f6a89fb0a4c3cc8ab8",
+   "site": "contacts_field_encrypt"
+  },
+  {
+   "len": 12,
+   "hex": "bd40280e1841989a7e02071c",
+   "site": "contacts_field_encrypt"
+  },
+  {
+   "len": 12,
+   "hex": "eba882e2d87fca6715196316",
+   "site": "contacts_field_encrypt"
+  },
+  {
+   "len": 12,
+   "hex": "6c2e71f291569af9ab7b8912",
+   "site": "contacts_field_encrypt"
+  },
+  {
+   "len": 12,
+   "hex": "f19f73e9f78edf4b3fc59017",
+   "site": "epoch_put"
+  },
+  {
+   "len": 12,
+   "hex": "f208139f695385af5ea38002",
+   "site": "send_queue_insert"
+  },
+  {
+   "len": 12,
+   "hex": "b8f6b990c8dd848fb81da392",
+   "site": "send_queue_insert"
+  },
+  {
+   "len": 12,
+   "hex": "37b2ad0f25d937c57bca11c5",
+   "site": "messages_body_encrypt"
+  },
+  {
+   "len": 12,
+   "hex": "20d2c8ddf3c9efd06d4b1ca7",
+   "site": "messages_body_encrypt"
+  }
+ ]
+}

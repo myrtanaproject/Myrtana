@@ -1,0 +1,2482 @@
+{
+ "about": "task 222 Python reference, synthetic data (gen_proto_222.py)",
+ "constants": {
+  "W": 604800000,
+  "D": 300000,
+  "MSG_ID_TTL": 605100000,
+  "ERR_THROTTLE": 600000,
+  "ST0": 1794700000000
+ },
+ "reasons": {
+  "OK": "OK",
+  "MALFORMED": "MALFORMED",
+  "UNKNOWN_SENDER": "UNKNOWN_SENDER",
+  "FUTURE": "FUTURE",
+  "ERR_THROTTLED": "ERR_THROTTLED",
+  "EXPIRED": "EXPIRED",
+  "BAD_SIGNATURE": "BAD_SIGNATURE",
+  "NONCE_REPLAY": "NONCE_REPLAY",
+  "RATE_LIMITED": "RATE_LIMITED",
+  "TOMBSTONE": "TOMBSTONE",
+  "NO_PENDING": "NO_PENDING",
+  "PENDING_EXPIRED": "PENDING_EXPIRED",
+  "KIND_MISMATCH": "KIND_MISMATCH",
+  "SIGNER_MISMATCH": "SIGNER_MISMATCH",
+  "NO_OUTBOUND": "NO_OUTBOUND",
+  "OUTBOUND_CLOSED": "OUTBOUND_CLOSED",
+  "STORE_FAILED": "STORE_FAILED",
+  "EPOCH_INDEX_ZERO": "EPOCH_INDEX_ZERO",
+  "EPOCH_EXCEEDED": "EPOCH_EXCEEDED",
+  "BAD_MAC": "BAD_MAC",
+  "KEY_LOST": "KEY_LOST",
+  "DUPLICATE_INIT": "DUPLICATE_INIT",
+  "STALE_INDEX": "STALE_INDEX",
+  "INIT_INDEX": "INIT_INDEX",
+  "DUPLICATE_MSG_ID": "DUPLICATE_MSG_ID",
+  "HARD_RESET_UNCONFIRMED": "HARD_RESET_UNCONFIRMED",
+  "HARD_RESET_SUPERSEDED": "HARD_RESET_SUPERSEDED",
+  "LIBRARY_UNAVAILABLE": "LIBRARY_UNAVAILABLE",
+  "RES_CONTACT_UNCONFIRMED": "RES_CONTACT_UNCONFIRMED",
+  "NONCE_MISMATCH": "NONCE_MISMATCH",
+  "TOFU_UNCONFIRMED": "TOFU_UNCONFIRMED",
+  "WRONG_RECIPIENT": "WRONG_RECIPIENT"
+ },
+ "actions": {
+  "ACCEPT": "ACCEPT",
+  "DROP": "DROP",
+  "REPLY_STALE": "REPLY_STALE",
+  "REPLY_RATE_LIMITED": "REPLY_RATE_LIMITED",
+  "REPLY_EXPIRED": "REPLY_EXPIRED",
+  "REPLY_EPOCH_EXCEEDED": "REPLY_EPOCH_EXCEEDED",
+  "REPLY_KEY_LOST": "REPLY_KEY_LOST",
+  "REPLY_ACK": "REPLY_ACK"
+ },
+ "scenarios": [
+  {
+   "name": "accept_new_epoch_and_chain",
+   "own_seed": "22c48462c70e1b635fe76aec5d205395547f24c68d52e3ca835e28f28c7bbd9f",
+   "own_ik": "a6f06a69c7ca25becd4934baa28ddffc35861049c29e49c713cc026d3289006b",
+   "contact_ik": "de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init msg 1",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe0001f4bfc191cedb9dd59d4409064c8ea90d000001a1dc74bb0001000000019bb705c92c991d749f6d9a003486706b7d4835160278e928c4a7a67973c0954de836e4cb7ff08b919fefe47bb15bdb7ed847a5f275fbc14e8a14453e00f122283a285fb49b17bb874b388bb026fb7b0a532d8a2fff901dfebf867df62cf9868930f39d15614c87826ed9552eba0bf8600e5f7b2a01",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac",
+       "key_id": "00000001",
+       "sk": "11cb41c0934db7b7abc5d77a49ae94f0a10b3c09ddf8f4d66be1135738313381"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203a6f06a69c7ca25becd4934baa28ddffc35861049c29e49c713cc026d3289006bf4bfc191cedb9dd59d4409064c8ea90d000050ffdc836bf2c296c1c612ffcb5aa6e34d13a6b85552cb961e22163818647415069a45a24dae8fec980ab959397cba113dc9a9b6d75ebb841ef0ecddb122b403",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "repeat of the same envelope",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe0001f4bfc191cedb9dd59d4409064c8ea90d000001a1dc74bb0001000000019bb705c92c991d749f6d9a003486706b7d4835160278e928c4a7a67973c0954de836e4cb7ff08b919fefe47bb15bdb7ed847a5f275fbc14e8a14453e00f122283a285fb49b17bb874b388bb026fb7b0a532d8a2fff901dfebf867df62cf9868930f39d15614c87826ed9552eba0bf8600e5f7b2a01",
+     "system_time": 1794700000000,
+     "ops": [],
+     "action": "REPLY_ACK",
+     "reason": "DUPLICATE_MSG_ID",
+     "plaintext": null,
+     "ack": "0203a6f06a69c7ca25becd4934baa28ddffc35861049c29e49c713cc026d3289006bf4bfc191cedb9dd59d4409064c8ea90d01004e10598d62225026272c9e004f41bac66cc493d301c345d50ed1e2870aa49c0ad0e646cc0ce0dfe152a35b40b4ced60a2c493b1427896b04d383a16bc1e9c50a",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "msg 2",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe000273520d82de434654f4e7e68f365b3c14000001a1dc74bb000022092f99670485728a0fb6279369f51aa6882d25dd7dcd1a9d5de8acc9d94278e270ad559d7829a386017b9c108cb67aa08cec12fc1b8aad510577a178248b9ca2a710632759f351a3cb21fd71a9c1c2ca614afca102",
+     "system_time": 1794700000010,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "7365636f6e64",
+     "ack": "0203a6f06a69c7ca25becd4934baa28ddffc35861049c29e49c713cc026d3289006b73520d82de434654f4e7e68f365b3c1400005336122c78c45fe6ce340daf8372cdab8bfac27e2f0b5d804fbce08483268998b1cbe170a1fa534141b899db3adb6c4f24eda31df2ae6d98d0fea6d38f6f2e05",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:2:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 2,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 2
+     }
+    },
+    {
+     "label": "msg 2 repeated",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe000273520d82de434654f4e7e68f365b3c14000001a1dc74bb000022092f99670485728a0fb6279369f51aa6882d25dd7dcd1a9d5de8acc9d94278e270ad559d7829a386017b9c108cb67aa08cec12fc1b8aad510577a178248b9ca2a710632759f351a3cb21fd71a9c1c2ca614afca102",
+     "system_time": 1794700000020,
+     "ops": [],
+     "action": "REPLY_ACK",
+     "reason": "DUPLICATE_MSG_ID",
+     "plaintext": null,
+     "ack": "0203a6f06a69c7ca25becd4934baa28ddffc35861049c29e49c713cc026d3289006b73520d82de434654f4e7e68f365b3c14010096197e086b254ebaac216dec3c5aabd0c3ba35eb24f5984f2664c638eedbc9bcd1ddd69cf93fe39b414a6e5f9d846782e1ded785fcac886343dfe7c6d3b0bd0b",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:2:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 2,
+      "time_floor": 1794700000020,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 2
+     }
+    },
+    {
+     "label": "msg 2 with another msg_id: STALE_INDEX",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe0002bd99ca736b80afc5a45cef034481296c000001a1dc74bb0000300b2d9f67ba17af97d6a6819acaf77b009dead99fcce9fbef5693ea28d1b39bd60a37d5f15a7fb45529d734fb4dfeb4c437eac80afc95ec9c5c4fdc0027a9b17f84497a74f197664aade0666cb422256a1653d000",
+     "system_time": 1794700000030,
+     "ops": [],
+     "action": "DROP",
+     "reason": "STALE_INDEX",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:2:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 2,
+      "time_floor": 1794700000030,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 2
+     }
+    },
+    {
+     "label": "msg 5 skip forward",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe0005792927329b6c2b08fbe799a761b3ccc0000001a1dc74bb000052b773a37fd411bbfd399d7ec035eb816c8569d1873ae7bef2da6a4a54db6d6749a4ff4fe00164a1226b52b00807ed1d85e69b55e6ee3b4f1e120aec1386760f7a13abc96548fedb697305fc946fc0158027f78501",
+     "system_time": 1794700000040,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "6669667468",
+     "ack": "0203a6f06a69c7ca25becd4934baa28ddffc35861049c29e49c713cc026d3289006b792927329b6c2b08fbe799a761b3ccc0000094e535f1a379f328181a9e50376bcd2e0055a623dca5c01cdb5be9aac843110aa7b9936bcbefdc568928ac6d5ca1d75df7ed27280d06db6e9b24aea9871c6705",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:5:3"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 3,
+      "time_floor": 1794700000040,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 3
+     }
+    },
+    {
+     "label": "msg 3 after 5: STALE_INDEX",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe0003e77ff97b0fb3ac4b92670f0c6f963bff000001a1dc74bb00006858e90d7d5e9727f1d494b11301e566fa57745c8eafbccf21e014c2cb3545a0243753170b1e698372fdfd89a7d0d66693b3152351e685af2129f0f992f185b6e5929b7ddb04ae88d2c582891cb74f8f7c702d7d0e",
+     "system_time": 1794700000050,
+     "ops": [],
+     "action": "DROP",
+     "reason": "STALE_INDEX",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:5:3"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 3,
+      "time_floor": 1794700000050,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 3
+     }
+    },
+    {
+     "label": "msg 5 again, new msg_id: STALE_INDEX",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe000530f5aa63e21c0ca4a9aed2909d7cc298000001a1dc74bb000052b773a37f4741a7581d6f138a7e5085853693af6fdef95fc21f49230ef744fcfa6552b77f07c3b2843e46607dc03455dd15856802631835e54d895b51c26865fff9c0023f13eacfbffe9eaca357c77bfae53ae71d07",
+     "system_time": 1794700000060,
+     "ops": [],
+     "action": "DROP",
+     "reason": "STALE_INDEX",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:5:3"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 3,
+      "time_floor": 1794700000060,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 3
+     }
+    },
+    {
+     "label": "msg 50",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe00321a86c7d1d57b397dee6947bf8b1b8e99000001a1dc74bb000019817645754d052d21bee21fa7681d8db144422d3088cb908df04a001161ee899e333fb08e33a3b0132431dbb412d7e30bfbfd500a6636bc02d7f422f30357a047c4a6bcbfb333bd94d34f3a43738661a48a5907",
+     "system_time": 1794700000070,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "6c617374",
+     "ack": "0203a6f06a69c7ca25becd4934baa28ddffc35861049c29e49c713cc026d3289006b1a86c7d1d57b397dee6947bf8b1b8e990000d8e2d02adeb5cc6168156efae97ef1736f1204cd978bfbb529da999ca368645c27c25f6bf351ca0880ba2b492f8569ba65719f4bfd85f3b02e2e5243e284b50d",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:50:4"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 4,
+      "time_floor": 1794700000070,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 4
+     }
+    },
+    {
+     "label": "msg 51: EPOCH_EXCEEDED",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe00339eba60c86d8e4fa225588059857fe12d000001a1dc74bb00000000000000000000000000000000000000000000000000000000000000000000ce9fdfb8baa18565b98a6d45ab12ad303a87ad3d4faa8cfa87187232958c5591584fa9549ceb0900b428f4709df81755fbc704431abb04993a6afee4dfe7ca00",
+     "system_time": 1794700000080,
+     "ops": [],
+     "action": "REPLY_EPOCH_EXCEEDED",
+     "reason": "EPOCH_EXCEEDED",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:50:4"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 4,
+      "time_floor": 1794700000080,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 4
+     }
+    },
+    {
+     "label": "init again, same epoch_id, new msg_id: DUPLICATE_INIT",
+     "fn": "receive",
+     "data": "0200de88fb6e94248d32165505a4fbaf7932345f37403cb87188063206d5199cf3ac9ff5c2e66203f438405f6158abe79bfe00014b4bb36e826c70a14fc8ce0663dd53a0000001a1dc74bb0001000000019bb705c92c991d749f6d9a003486706b7d4835160278e928c4a7a67973c0954de134e9ce7e14c7174b61e6a44007802e9bff2db60fc2cbd5b4e13179065c554d2a20c978da88df595e76b078f84cb93e1e2f42b569f14b4c9627b53526d8f5315915527e70a0a34cb66d55ee63840ba5d10d0c450f",
+     "system_time": 1794700000090,
+     "ops": [],
+     "action": "DROP",
+     "reason": "DUPLICATE_INIT",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "9ff5c2e66203f438405f6158abe79bfe:50:4"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 4,
+      "time_floor": 1794700000090,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "skip_forward_5_after_1",
+   "own_seed": "d86379ba22423113299e6fc1d27ae937c777d06cf1f6919b39bbce924de42fbf",
+   "own_ik": "56cfcb152c0270c73d2844e48fdc9a63bfd332b1f36fb9281527ec419006c7d3",
+   "contact_ik": "7232eec3cecabb807684a3858854ca4105fe9c6fff272fd6bba855cdc48e1215",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init msg 1",
+     "fn": "receive",
+     "data": "02007232eec3cecabb807684a3858854ca4105fe9c6fff272fd6bba855cdc48e12152bde97a52357034a621005b3717ec7650001afe165805317eacb0743338cfa881bfc000001a1dc74bb0001000000015c1694f44c5c37ce97fc52db0195d785635d858a61dc26b30fa33cc67322e769963a83e8101abc5b2bbd4168c80351cff75034d003d605094c0634493b61f114832885d33b7a1385cefd386ed170c324fd3cbb53da169268a1790cee6cc1effb71ff6d5fbcd9e1b9e5273309cfb2196c728608",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "7232eec3cecabb807684a3858854ca4105fe9c6fff272fd6bba855cdc48e1215",
+       "key_id": "00000001",
+       "sk": "f82c258f86851a704214977d9b8a5b385dca21b92d78d26635ebc0d07b76b374"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "6f6e65",
+     "ack": "020356cfcb152c0270c73d2844e48fdc9a63bfd332b1f36fb9281527ec419006c7d3afe165805317eacb0743338cfa881bfc00003fc74676a526c62cf2a1e946380bbee25d3b239e22c41e5638f4cc0449f57f822e89585aad5e33224d9ceac4854bcfd569680814f42487166fce59092852200c",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "2bde97a52357034a621005b3717ec765:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "msg 5",
+     "fn": "receive",
+     "data": "02007232eec3cecabb807684a3858854ca4105fe9c6fff272fd6bba855cdc48e12152bde97a52357034a621005b3717ec76500059bdee60aa5e0a3428668ecb0a259c2f2000001a1dc74bb0000f1e063252e376f3a9aab23b322078a1c77dc2bc1dcffd22c8694e98e4dfa0fc7ffcb581d7ea864b33e192da9036edd1b4e45750b6dfdd36c5fb0ebb77b7670c5b5e3ec8bf21423a18996a20ee8cd74f36b745c0d",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "66697665",
+     "ack": "020356cfcb152c0270c73d2844e48fdc9a63bfd332b1f36fb9281527ec419006c7d39bdee60aa5e0a3428668ecb0a259c2f20000c925031d6665d9a6bf3a4071252f4c9729d3c6e01f0a60863dc9244e1aaa75e029950b019c14430808b411a3c12abf2f50bedd92902c3dddbd7928e95d9cec06",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "2bde97a52357034a621005b3717ec765:5:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 2,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 2
+     }
+    },
+    {
+     "label": "msg 5 stale",
+     "fn": "receive",
+     "data": "02007232eec3cecabb807684a3858854ca4105fe9c6fff272fd6bba855cdc48e12152bde97a52357034a621005b3717ec7650005088145fb84b95a4b66cf351094a008d7000001a1dc74bb0000f1e0632500501d4bbcb1e6e4ad7c5d7aa9a17d3fda99504bb763c85806d04156b858093674ab5035e5bdc322525c9d7b757422db210bdd708acd48a1002841042d1fec12370c176e1fc168bd2359b9c0d58780295c5c745ef906",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "DROP",
+     "reason": "STALE_INDEX",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "2bde97a52357034a621005b3717ec765:5:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 2,
+      "time_floor": 1794700000002,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 2
+     }
+    },
+    {
+     "label": "msg 6",
+     "fn": "receive",
+     "data": "02007232eec3cecabb807684a3858854ca4105fe9c6fff272fd6bba855cdc48e12152bde97a52357034a621005b3717ec7650006ff4b89ad1034dcf2b051559457a6005b000001a1dc74bb0000ed6f68b46f817f3a0e6c1683d15bebd46ac40670d9d59b0735671e418dfb6875cbd7abf8d6e3ade9079d435af3d25b0e3713be28ca8d5de7e2e4be2472fae0cf79de7da23d0a7a8c9a45e719d98fd3aa913c0b",
+     "system_time": 1794700000003,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "736978",
+     "ack": "020356cfcb152c0270c73d2844e48fdc9a63bfd332b1f36fb9281527ec419006c7d3ff4b89ad1034dcf2b051559457a6005b0000da60113206e9aa9419ed0e5534e97336e82e82e8b4b57af79641783d7703ebdb08e67b68f8d06967353f05f3b373fabcddece18a754fbd129b14a9f01918650f",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "2bde97a52357034a621005b3717ec765:6:3"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 3,
+      "time_floor": 1794700000003,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "bad_mac_new_epoch",
+   "own_seed": "ab16c00efab8f79ea6c52109e1fa3c7b815e79994b7ef0d0e2182775ae28ba3a",
+   "own_ik": "47c20455792d4de918e535dd006005b096558d5e16184e4c2ca4a20d5632e1b6",
+   "contact_ik": "37c896ebdce04669ffd229e761b942af67e5a3319193e89476b2eba402b1ea60",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init with a damaged AEAD body",
+     "fn": "receive",
+     "data": "020037c896ebdce04669ffd229e761b942af67e5a3319193e89476b2eba402b1ea606ebd7e40afa05ce94d48ec5489eef4ba0001b5c4b1db2e8f6b912f5cf419a69322d2000001a1dc74bb000100000001156cd82ac599c12076a2a98a0d549562adad7f38ef6af01ccfaca357c2e92a39bc59b28413bfa8e85313b399279c37df2a87f4131298aefb2da33ab46ef052d93cff98cc4d0140e1c75bd5ab8aa5de087bb571eb98e95808e20339ef23d4a09bc54a14f6b91ed6fb7912ca306f40ebf8d8c0c65d0b",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "37c896ebdce04669ffd229e761b942af67e5a3319193e89476b2eba402b1ea60",
+       "key_id": "00000001",
+       "sk": "7bf43eb1ae0adf2ae332daa90a52ba6d99f9c4f325a5fbca6fcab2f699f6f0d7"
+      }
+     ],
+     "action": "DROP",
+     "reason": "BAD_MAC",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the good init after it",
+     "fn": "receive",
+     "data": "020037c896ebdce04669ffd229e761b942af67e5a3319193e89476b2eba402b1ea606ebd7e40afa05ce94d48ec5489eef4ba000139dfc1949c681f958d279d5bccd5eb91000001a1dc74bb000100000001156cd82ac599c12076a2a98a0d549562adad7f38ef6af01ccfaca357c2e92a39ba577bec9102ecc724564158b408b9587f0298513cdbb3b7ab9dea241e3ac7903f23aec8efe059f0836ec9595e0b7bb3a00354ff7d27948e408101a85fb442789737a35740e3589aa5efb8d4bf0e75fbc505",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "6f6b",
+     "ack": "020347c20455792d4de918e535dd006005b096558d5e16184e4c2ca4a20d5632e1b639dfc1949c681f958d279d5bccd5eb910000777316f03d992fbd6b1fae96bee3e4c85008e0de870033823e7b536682396cf57af2ffbc3a59e78f72dec8b29760bb335e31b72f42f8a1d97df4a5238abe740e",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "6ebd7e40afa05ce94d48ec5489eef4ba:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000001:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000001,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "bad_mac_known_epoch",
+   "own_seed": "329f65bdb4451bbea2a1ead14578a78a9bb0511a0a2d882589de1b1ff215da08",
+   "own_ik": "189afe90a2dc4aec25f3f76ce3925d52eddaf8b164744c77eae2229e8e26c855",
+   "contact_ik": "d6aae0744ad4fbd9421a3cbebe69fc6e86504182ab49c649f079f4a15abf9593",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init",
+     "fn": "receive",
+     "data": "0200d6aae0744ad4fbd9421a3cbebe69fc6e86504182ab49c649f079f4a15abf9593011c38f38a4df4fb2501c48850e506870001d4a5b08012e0f09b1485b472aa6b9d0d000001a1dc74bb00010000000193aa52575ac777758b9355f954ae64614a3fe760fe9a89ef0ac7e362c2d2dc4bdeb6ab2b4ae41e3ce6c86e67691eb2f277b05e00b176da7823fe7e30017515bfe0808d7ce952f0512e0da3d507a04a3b6f56e4dda372de3d34c879b496302a74f0a83b1284ee403ede1704662fd1c1076b4d3c040c",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "d6aae0744ad4fbd9421a3cbebe69fc6e86504182ab49c649f079f4a15abf9593",
+       "key_id": "00000001",
+       "sk": "3dfcc8a307a055576fba40dec242b4ed0f1f8a38203a51504ed42a9b323c158d"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203189afe90a2dc4aec25f3f76ce3925d52eddaf8b164744c77eae2229e8e26c855d4a5b08012e0f09b1485b472aa6b9d0d000082281d574c2eef0f4a0f9f96472fa029bfdce5de0e14e1dc2e505924cc5ec0543cda64e45bce4baefa0206f2096d9261850770b5daffc84dd076182ef65ba206",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "011c38f38a4df4fb2501c48850e50687:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "msg 2 with a damaged body: BAD_MAC",
+     "fn": "receive",
+     "data": "0200d6aae0744ad4fbd9421a3cbebe69fc6e86504182ab49c649f079f4a15abf9593011c38f38a4df4fb2501c48850e506870002d088467c9a9fd88233ade90e77237999000001a1dc74bb000027a573100dbacf845f55111d6a6617cbedb03a6a843563e6537ef338a9d47eeb3675be07c5f42d254681cbc068db322748b449ceafd1aef092d1afda6638b609aca56583638c0359ce862dfa34b01c434daa9c6700",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "DROP",
+     "reason": "BAD_MAC",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "011c38f38a4df4fb2501c48850e50687:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "the good msg 2",
+     "fn": "receive",
+     "data": "0200d6aae0744ad4fbd9421a3cbebe69fc6e86504182ab49c649f079f4a15abf9593011c38f38a4df4fb2501c48850e506870002b62ca86bb54f0c9f71121b1d50f91e64000001a1dc74bb00003ab77074e6813950fadee710b3b4ff5cf106644350974237dd47441ce7141e46762976f8a09b934fdfc1131c66339b98cefe4653791793d0dd2ba07a7c0e85f77417c1ea642f4ed16d705aae725a8afff3aa03",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "74776f",
+     "ack": "0203189afe90a2dc4aec25f3f76ce3925d52eddaf8b164744c77eae2229e8e26c855b62ca86bb54f0c9f71121b1d50f91e640000c77c9c826228842ca8f14d4ba5206cab4a54a3ff1a5805d0ce6f89e03be7b97e962de6e6004698f16d528d5168bc9ea179359e086997f3fbbfce275ded861d04",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "011c38f38a4df4fb2501c48850e50687:2:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 2,
+      "time_floor": 1794700000002,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "hpke_foreign_enc",
+   "own_seed": "31904436ad987cc605357f32a2748927d24461cdb7711669b9204f4c0d808ab9",
+   "own_ik": "2cad617425e4175f633a351c934ba6781d0c9baf74c547b8e342743c39d49c5a",
+   "contact_ik": "08dbe8a02e9fa7bc07a03d6ca73fd805183c67f0ff4ca3844a7b316320b91160",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init with a foreign enc: BAD_MAC",
+     "fn": "receive",
+     "data": "020008dbe8a02e9fa7bc07a03d6ca73fd805183c67f0ff4ca3844a7b316320b911604e389be7bf027df415d93cd1acba7647000102de142d25cf007841089044b5612b30000001a1dc74bb00010000000170ea0c33187c849d5f74770e9f7c87aaa03362c8e63402ab663c099b504c9f7e6338fc8986d82292bbf1da793f971a571b40adf22d02039f7a7edcfbf901bbc6dcb529ccef3ef3b811769881f22dd30c4ef9257d1fb964e934a61c22eb4eb94f3c90956a35e7c753c9776e01622df086ff69523405",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "08dbe8a02e9fa7bc07a03d6ca73fd805183c67f0ff4ca3844a7b316320b91160",
+       "key_id": "00000001",
+       "sk": "48fbe5b7672295774c8ce98a6bd799ebde4dd223b1ace642e19ebfc1b47db6bc"
+      }
+     ],
+     "action": "DROP",
+     "reason": "BAD_MAC",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "init with enc of 32 zero bytes: BAD_MAC",
+     "fn": "receive",
+     "data": "020008dbe8a02e9fa7bc07a03d6ca73fd805183c67f0ff4ca3844a7b316320b911604e389be7bf027df415d93cd1acba764700016e9a81c179d2f8e7c17dd05ed178b14d000001a1dc74bb00010000000100000000000000000000000000000000000000000000000000000000000000006338fc8986c5412daccb03de60a428247a3e7089b276870923b43a28e0e87a3a17b71ca6c3ac80db63efbbbb0722d5ca7ccef3fcfdb75bbf86061124605bbdc20c21b6494f9e890049bd8b3cd1e433b626750c2806",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "DROP",
+     "reason": "BAD_MAC",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000001,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the good init",
+     "fn": "receive",
+     "data": "020008dbe8a02e9fa7bc07a03d6ca73fd805183c67f0ff4ca3844a7b316320b911604e389be7bf027df415d93cd1acba76470001a969a4ce671b333192e26463b7f81e92000001a1dc74bb0001000000016a6a28fa5ef911501d3807560839a8fb1d22a176b60b2ed25d65d4f193b960056c32ff811a48d8164383f77a89753b64fc46c18fc81253f3f4935e9f5a73d9c3615acca780121ff3e0d6f0d54142f3f8a64f18ddf177eaac1114820530204f50d8dba2138709b7f36b8361335cac4f8c42bb7404",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "676f6f64",
+     "ack": "02032cad617425e4175f633a351c934ba6781d0c9baf74c547b8e342743c39d49c5aa969a4ce671b333192e26463b7f81e9200001d18a7eee7811846ecc0cfa09690e790f158d741885de26d7ee3f60bfaefd36cbd652d754664adc0a24752bfd0219d26509a2b10e2d1971cf2a71f38ecb60408",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "4e389be7bf027df415d93cd1acba7647:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000002:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000002,
+      "time_floor_own": 1794700000002,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "init_index",
+   "own_seed": "f5d02755b9b42dbb13a2e42d06ddc5ab459c892366dd71e28b7d5e3ad4c3724e",
+   "own_ik": "fa183fcfdc2ac9edecdf934e33d4a8537f3b2da4bd5ade0bda8866f9e13fff61",
+   "contact_ik": "c7f45dec7d32043c073624c722d30ff0a92e60a99caf16e973fca84c4aaa5a71",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init with index 2: INIT_INDEX",
+     "fn": "receive",
+     "data": "0200c7f45dec7d32043c073624c722d30ff0a92e60a99caf16e973fca84c4aaa5a71c699cf93a73f785047fd38854ee29af00002b4e6c3385826a82d0bd27bb2b539265a000001a1dc74bb000100000001260ede91b342d4867c0af4b832afbe98b49c2871e1d1fbaf6cc15ea4b72f571cf5ce4c5063b152b981d86757f6e336a00abe39fd5db74cf3b1302db11551af9e4dca5f98fbc735cc46baaafed39b1eabf62e2a7e7cb9e75ae92ef7b287768fcbbaa8e1a498b3557fb44138bf25775d05a126b7e70c",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "c7f45dec7d32043c073624c722d30ff0a92e60a99caf16e973fca84c4aaa5a71",
+       "key_id": "00000001",
+       "sk": "94304094b5860aa6e50b7a9f741c60f3d2876f0e05a32676f70dfffd38f2a620"
+      }
+     ],
+     "action": "DROP",
+     "reason": "INIT_INDEX",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "init with index 0: EPOCH_INDEX_ZERO",
+     "fn": "receive",
+     "data": "0200c7f45dec7d32043c073624c722d30ff0a92e60a99caf16e973fca84c4aaa5a71c699cf93a73f785047fd38854ee29af00000eae0f7ca3b89d669ff2b9519b1213284000001a1dc74bb000100000001260ede91b342d4867c0af4b832afbe98b49c2871e1d1fbaf6cc15ea4b72f571c0000000000000000000000000000000000000000000000000000000000000000faae5310ff623d59525408762334ad0cd2e97088964eac53d753f831f4fb9046e6316960e635da7bd0449f752126833aa5d4208fd9ef4aab2f70109b79e0de02",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "DROP",
+     "reason": "EPOCH_INDEX_ZERO",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000001,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "init with index 51: EPOCH_EXCEEDED",
+     "fn": "receive",
+     "data": "0200c7f45dec7d32043c073624c722d30ff0a92e60a99caf16e973fca84c4aaa5a71c699cf93a73f785047fd38854ee29af0003319ff2f1d4bee18ad69673ab74dbb2484000001a1dc74bb000100000001260ede91b342d4867c0af4b832afbe98b49c2871e1d1fbaf6cc15ea4b72f571c00000000000000000000000000000000000000000000000000000000000000004e9e1baa8134ed246a82486e8764de90194eb4ad16c0088e4bdd7a0b650ef9be133a729d3c2efa0b53a46c07e93d71d9b58c0090edf03441df3479ece5f5c301",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "REPLY_EPOCH_EXCEEDED",
+     "reason": "EPOCH_EXCEEDED",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000002,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "init with index 1 after all: ACCEPT",
+     "fn": "receive",
+     "data": "0200c7f45dec7d32043c073624c722d30ff0a92e60a99caf16e973fca84c4aaa5a71c699cf93a73f785047fd38854ee29af00001c1a68b01a41f14b57b9bd4fd104c5017000001a1dc74bb000100000001260ede91b342d4867c0af4b832afbe98b49c2871e1d1fbaf6cc15ea4b72f571c4e3e8013d6c2d0b77898fc4f7d9ecf3fb09019abafae9b70084f3a19b150b66d3816facd2cd74a141cb4ff2e0eb45aa59724bdecdf6e863313b57b591a04992f655b7e978769de3b26d38f74749716adcd58fd6e07",
+     "system_time": 1794700000003,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203fa183fcfdc2ac9edecdf934e33d4a8537f3b2da4bd5ade0bda8866f9e13fff61c1a68b01a41f14b57b9bd4fd104c50170000e616b2591c570c3b38caae6beef8e8b8713895041d35a79f01ef7bc65b1ef1fbcd83c42e3c408b1dc32e1f2634ff6ba73990629d415d830c78e93b8c9027e40b",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "c699cf93a73f785047fd38854ee29af0:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000003:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000003,
+      "time_floor_own": 1794700000003,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "key_lost_no_prekey",
+   "own_seed": "597355283b17604cd602c8524af842af76b628af2e4316e5543daa793253cfd1",
+   "own_ik": "1c7ddadad711c9dfc456273c9c7f56a8959b6bf8a34d6a0c587c2e104dbd787b",
+   "contact_ik": "dafb6bd86fba40beefe918abb472fe568bd0a34ceaa8833cc2b317f512266570",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init without a pre-key: KEY_LOST",
+     "fn": "receive",
+     "data": "0200dafb6bd86fba40beefe918abb472fe568bd0a34ceaa8833cc2b317f5122665708b5cc4df7eec7d32a7814eca4af047ae00017ad4d4d11dfb2cc5c540ca02c0fbe93e000001a1dc74bb0001000000013d15b889889136af1c4f57b7f5add919113571878b4a185e310687814c0af30de66c22391c85d213c176531696a255f2c814f5b21424fff56c85b618e04e6576a7625b76fcde329fe2af932cff985276ee32a8ef60d912f30aa9aa12e44b478761dc356a1694aa0e763f64579b147f71fd13c2110a",
+     "system_time": 1794700000000,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "repeat within 10 minutes: ERR_THROTTLED",
+     "fn": "receive",
+     "data": "0200dafb6bd86fba40beefe918abb472fe568bd0a34ceaa8833cc2b317f512266570ac0f09c0f8bf5e7a4b063d863255f16d0001ea05ca26b307e6794313409b96a18f8a000001a1dc74bb0001000000014f17d8bc9844bda6e779e5d1347bb462db1b650050b5f58abfa4ca23d3b95b3ad9017cc9578a4298035329d981bace102704df20205749707e45d07d4b2ee44a19a6d72a23aa2a5ec1491cfcb267faddd9039c596e3f06ba3de66a15529568f79f6ad0775fdcddf6d09dbe146b3a2cbcc50b47480f",
+     "system_time": 1794700599999,
+     "ops": [],
+     "action": "DROP",
+     "reason": "ERR_THROTTLED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700599999,
+      "time_floor_own": 1794700599999,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "at exactly 10 minutes: KEY_LOST",
+     "fn": "receive",
+     "data": "0200dafb6bd86fba40beefe918abb472fe568bd0a34ceaa8833cc2b317f512266570cef7fc13a38180936ffa2635489088770001d7879824c2df8a1872506e1252578a78000001a1dc74bb000100000001b3cd0effc86b7a212c33b92a534578337b3d21b96fdd0078e77a7c6098903e68074d31ad2acf57247a75ff6828a398084a39208e373b3f4bf24445bd5663bf4e2e1eb9d3c993fc705a3df66aa92c6034829251daccc70347bfdefe2b251ddfacb57ffc6ed2049a78d72e69f846069d59cf6ed06e0f",
+     "system_time": 1794700600000,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700600000,
+      "time_floor_own": 1794700600000,
+      "err_throttle": 1794700600000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the pre-key appears, init: ACCEPT",
+     "fn": "receive",
+     "data": "0200dafb6bd86fba40beefe918abb472fe568bd0a34ceaa8833cc2b317f512266570449777124b1466a8ed667d0dd4c062090001be975fa65adc4aefeffa61f62bf89189000001a1dc74bb00010000000124ba34b6affabad30e612c10257be969a16cda645bc15f0342b5ab8827abbf63e32471d94730fa60c172d5fdde7d7f5d7622b9196045b56c67e086f301902a0c8351a16d689846c4eb0d2997b796064faae6200c251e5502f0a670487206f811b4ebbb9e63df91d642478a08cc38cf2f6c0b421a02",
+     "system_time": 1794700600001,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "dafb6bd86fba40beefe918abb472fe568bd0a34ceaa8833cc2b317f512266570",
+       "key_id": "00000001",
+       "sk": "48923841274e39b6ccef27b8273ae57275a3a175bd744c17076704c4f9a8d785"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02031c7ddadad711c9dfc456273c9c7f56a8959b6bf8a34d6a0c587c2e104dbd787bbe975fa65adc4aefeffa61f62bf89189000098262cdd48454129fa9979ebbee0be981d3446c43e10f920aac75e7059a8478d0cbc9ad0fe0f92ad810eba2e2ff0d5c738321c0c20c10dcd1f65f4cc7eb5b406",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "449777124b1466a8ed667d0dd4c06209:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700600001:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700600001,
+      "time_floor_own": 1794700600001,
+      "err_throttle": 1794700600000,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "key_lost_used",
+   "own_seed": "2140ddc47892e6153ec4ef7426d0346ab6f3dfced48e0c08f0af04087893565a",
+   "own_ik": "1278901a65975e71061d553e5c58549bdfb84ac1c16c204f1a92ea9771cb3383",
+   "contact_ik": "50d0cd1b9987a98490c65997773ed602651303bc3fec2505d0ff467fd47e7f04",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init: ACCEPT, the pre-key goes USED",
+     "fn": "receive",
+     "data": "020050d0cd1b9987a98490c65997773ed602651303bc3fec2505d0ff467fd47e7f04319e4a624b512a98c22114d6b0403d2e0001914497693c0cb9b82b702d185d02c369000001a1dc74bb000100000001984ab122ed6936a1084f9421e21e5d8968a2e98c2c199bd780b75d89d90c931e6a5683bfae5932c335300bf45b41685b6a3531101f3af6621b2cfc34743c190c5b36a0cff4d8e457ca510bf49f1411db06d18ece8d3cba3152a6e5af0599a7ca691ad11cab49f5eab6220e6d43b1555f01121d7109",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "50d0cd1b9987a98490c65997773ed602651303bc3fec2505d0ff467fd47e7f04",
+       "key_id": "00000001",
+       "sk": "b967244c50ca43085a4e278e795f102d108a99dfe661437982892376da5ee75b"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02031278901a65975e71061d553e5c58549bdfb84ac1c16c204f1a92ea9771cb3383914497693c0cb9b82b702d185d02c369000054eed4357e521534d2d9bd34bdb6b47e6348e8adf51342c3f9c76a4da4ada446832b3102df28bbaf0adf3530d89adc5409d6aad98848bddd646440d31c8e8d03",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "319e4a624b512a98c22114d6b0403d2e:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "a new epoch with the same pre-key: KEY_LOST",
+     "fn": "receive",
+     "data": "020050d0cd1b9987a98490c65997773ed602651303bc3fec2505d0ff467fd47e7f0443700797e2f9d4ad38ccf1355df323340001e5e2c6085e0cefcf855529de06b2bc0c000001a1dc74bb00010000000103ff654a9071c64c272075e63242eba4509f091fbe67f9ad42a871d57ed7fb4dd48b4e52ecaaad1e90ac287353e40cb066e0444dddd478d28c2c15f3dd3b6251224831db69795df881725f0fcea68b4b99977d2775992be9e14240f568cc6ca346b6887dd8745118501153b8d22e9bd6122b3ec20e",
+     "system_time": 1794700000005,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "319e4a624b512a98c22114d6b0403d2e:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000005,
+      "time_floor_own": 1794700000005,
+      "err_throttle": 1794700000005,
+      "messages": 1
+     }
+    },
+    {
+     "label": "again: ERR_THROTTLED",
+     "fn": "receive",
+     "data": "020050d0cd1b9987a98490c65997773ed602651303bc3fec2505d0ff467fd47e7f04f33422b95e3b98310adedc93655de5790001eaa18e26e64c273d04f28ac6f2424b03000001a1dc74bb0001000000013118f4aefe0d1fc8417e52df81fa260c60a3fa93f82c50d8e952b699f741243328ddd8c5e7e89e402df08c9bf8f0f2e527560056492dde641487179efceafaa3d034f001b5a2bcedf8838ca609c7fbb6e86fe1d20ca719c9010d2d49f8446308fcd0873e2ced201c3d8f25235e40b494ace8daff08",
+     "system_time": 1794700000006,
+     "ops": [],
+     "action": "DROP",
+     "reason": "ERR_THROTTLED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "319e4a624b512a98c22114d6b0403d2e:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000006,
+      "time_floor_own": 1794700000006,
+      "err_throttle": 1794700000005,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_in_period",
+   "own_seed": "1a10682fcd770349e204ca661f3525f02d57b3bef0f363ceeaef7ecdc590f721",
+   "own_ik": "fe15fcd1a5b161ebf9d1cdc994ded45077f6413e41c4d3817cbe49c1e75b8bbf",
+   "contact_ik": "2cff927352ca4261eb220973e09f913cd0dfc8443c632386060872b430d6bdf9",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init at the last ms of the period: ACCEPT",
+     "fn": "receive",
+     "data": "02002cff927352ca4261eb220973e09f913cd0dfc8443c632386060872b430d6bdf945c6522d87633b91870e2de6c8559ccf0001162fcb72717a86c65e695e219495dcf3000001a20085d2e001000000013e70db03fcaa809d6b544d65c940321d329c20200c82615084b8fdc74936845a256ab8ffe74cc5123c9dd9d551b17cbc8b7c5e9c661d31029c4121f5af01fc4c699a445143f73f173f6b7624fcf5b7be4fcfe943365a882e44dbbb65363c9877a28e7e622ea82828de7b3e9c2b3da382af65c8b209",
+     "system_time": 1795305100000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "2cff927352ca4261eb220973e09f913cd0dfc8443c632386060872b430d6bdf9",
+       "key_id": "00000001",
+       "sk": "913bc1db4c5c12c7206f7812d669f934d666e7e244c9b250227d7603ace64dd5"
+      },
+      {
+       "op": "deprecate",
+       "contact": "2cff927352ca4261eb220973e09f913cd0dfc8443c632386060872b430d6bdf9",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203fe15fcd1a5b161ebf9d1cdc994ded45077f6413e41c4d3817cbe49c1e75b8bbf162fcb72717a86c65e695e219495dcf30000dccf3853456e53bd192cdc6980b179db0d4e80fe4aef451342c3f418c8c1ce51eb32aa4c9c5aff02631859c0b736e59df684baafcc094514ca1f83874a3a9a0c",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "45c6522d87633b91870e2de6c8559ccf:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1795305100000:1794700000000:3"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1795305100000,
+      "time_floor_own": 1795305100000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_out_of_period",
+   "own_seed": "e70748343ee4787fb592937c0f663764d9d5471ad6d9af7233402228eaf6db23",
+   "own_ik": "6e9b0d13a8aeb0e5ec1a47e9a3775a7591b2ffbb5d3157f07ad8e14fd1878591",
+   "contact_ik": "8f59bdc87727dc10a70ffb11b69ec9cedb9f1d11cef7d3407a7ea0bb183e5044",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init 1 ms after the period: KEY_LOST",
+     "fn": "receive",
+     "data": "02008f59bdc87727dc10a70ffb11b69ec9cedb9f1d11cef7d3407a7ea0bb183e5044d6c40c5fd48e504d9ca1c44532a537df00016867ca2f22df5a71f46734823017829d000001a20085d2e1010000000150d9cdec00831382ae925d159baaa8c5c6568f538ed372ff42e9cb5a8ad593274e4c03767a40216062269c72286183c31f1ea673746d8acf33f29602a1df1ce971872b8c798c7c9b294e239e44ece60b4b30f9b090ed3fa4a438f3eaa791fe32be5602f67b65cfccdc238d8f71de26bf43fceb5e0e",
+     "system_time": 1795305100001,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "8f59bdc87727dc10a70ffb11b69ec9cedb9f1d11cef7d3407a7ea0bb183e5044",
+       "key_id": "00000001",
+       "sk": "48cb9b03970da3875079d7b50351131017416628c00c386c8d282bcecee7a5df"
+      },
+      {
+       "op": "deprecate",
+       "contact": "8f59bdc87727dc10a70ffb11b69ec9cedb9f1d11cef7d3407a7ea0bb183e5044",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1794700000000:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1795305100001,
+      "time_floor_own": 1795305100001,
+      "err_throttle": 1795305100001,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "known_epoch_without_row",
+   "own_seed": "2324a463673be27765af351f14dec5c6194faefc955920a2ec0bafff8ae32e84",
+   "own_ik": "e9b3725307aefcc6c8274add3ad5cfb7f3d945117ddbf5f35b2a89d302f72be0",
+   "contact_ik": "20bd86ebab4e13d8ac6e21cb7261996140528be7b4f990577839f4ca5170d544",
+   "signer": true,
+   "steps": [
+    {
+     "label": "msg 2 of an unknown epoch: REPLY_KEY_LOST",
+     "fn": "receive",
+     "data": "020020bd86ebab4e13d8ac6e21cb7261996140528be7b4f990577839f4ca5170d54423b6c0408403f9dd677bac8d5d8701200002658d86194f66f12213ea7512086e9ddf000001a1dc74bb0000fa93cae3ddc2dac9a62b5a48d87d299f0543d1371591920ee4a162b6685b6a611b47e62acc10a7782787a16d4af64cd042061558d729dda3994dfbe2e3929dadaac9b3e358a072e7d39abae77b01cc850cbf61c306",
+     "system_time": 1794700000000,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "again: still REPLY_KEY_LOST",
+     "fn": "receive",
+     "data": "020020bd86ebab4e13d8ac6e21cb7261996140528be7b4f990577839f4ca5170d54423b6c0408403f9dd677bac8d5d8701200002474832f72b0f5913bb953a69b9326770000001a1dc74bb0000fa93cae3dd34524c3f0f6c661fbfdec68c1a46e0ccbb63bb2a948d8dfb256bde668058102fa4ba9bcd5195c700ce186875bf2755410ab5e485cf9a44c3a46807ad49e1a9f9f1ff00843264ee3c58da7ca6fb2ae30e",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000001,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "init without a pre-key: KEY_LOST writes err_throttle",
+     "fn": "receive",
+     "data": "020020bd86ebab4e13d8ac6e21cb7261996140528be7b4f990577839f4ca5170d544f3e2e400523c506868ca413bc55dc213000154d88239a5ddddc52d7dc181ad1e314e000001a1dc74bb0001000000014faa7682354b401e33943b6ddcd6955d69a8b817179d994363465fd41a70f11b13396931e7f1919f4dec8e1ec969e8b44c90d2d6ba4deb69eed14751515afe612c923c1f059ef7055617b542ecec672aa4b242d127c0539fef6706d0dbaf63c84a60c3fb19f652de68ff6817158cf221bab8fa4607",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000002,
+      "time_floor_own": 1794700000002,
+      "err_throttle": 1794700000002,
+      "messages": 0
+     }
+    },
+    {
+     "label": "msg 2 of the unknown epoch after it: REPLY_KEY_LOST",
+     "fn": "receive",
+     "data": "020020bd86ebab4e13d8ac6e21cb7261996140528be7b4f990577839f4ca5170d54423b6c0408403f9dd677bac8d5d8701200002eec972c5b04c2ac3ecbbeea3c8f2ecdc000001a1dc74bb0000fa93cae3dd5c944fb71289e31bc6c9b6641e1721ed63becf071c7fd6fe4c938b18270df1e3a4e24908a6bcf8e16afdb7b45870ca402e8b72963b591b7a82744003f863d39f987b648833a1e702245ad5368670b90a",
+     "system_time": 1794700000003,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000003,
+      "time_floor_own": 1794700000002,
+      "err_throttle": 1794700000002,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "window_and_checks",
+   "own_seed": "714695a047a9cbdd11c0f150959718a50a6b73c28c180f95a67cb024990b64c4",
+   "own_ik": "f9fd9b76e1e9dd891a7603a14b3c100f617a58574ab2c03ef7c04b644e5db516",
+   "contact_ik": "7ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b",
+   "signer": true,
+   "steps": [
+    {
+     "label": "expired by 1 ms: REPLY_EXPIRED",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b200027da87997f06ab20d1946035a242fcaa3000001a1b86836ff00c3c805bcc069b509c3b8a5811a2212c5fd2447e2d225d1e1cb822f6ada5c3c5296b9e0f0237acb6bccba0dd1e3ff640d1d988316a1cd3837bcde646ef00b6bb2fa64e5b04e4c72f8d59b31d8e9678866b217bcf900",
+     "system_time": 1794700000000,
+     "ops": [],
+     "action": "REPLY_EXPIRED",
+     "reason": "EXPIRED",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "expired again: ERR_THROTTLED",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b2000209e7acfe3516d6718f8f841405bb7b26000001a1b86836fe00c3c805bcc0918d8a470c1ed5ef81e31a24c03e13a9325e0eeb75bfe09a75ee6cf920212952f721a0f83eac773c76ef649423b4d6ac0e555bd722d6c58e556a52ba2106ebf62f2a607d9cdb0b9680bf8064b5146907",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "DROP",
+     "reason": "ERR_THROTTLED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000001,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "future by 1 ms: FUTURE",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b2000298adcc651168ef92c418a6862836dd82000001a1dc794ee100c3c805bcc049d5f6bf68b61db708bc2d7b3cb6576f81497bc70a83289c8ddd8831b22e2dc7a4466e68833a957e6ebefb93e0c4c390a6028d33021f062f0e47b75a5ac5c3ec877757343929d8f10e93aa245911cd09",
+     "system_time": 1794700000000,
+     "ops": [],
+     "action": "DROP",
+     "reason": "FUTURE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000001,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "future bound inclusive: KEY_LOST (no epoch)",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b200028f9b6b7426153dd811086d6354be5502000001a1dc794ee000c3c805bcc0c2ab619a1f67d6c951eaabf9f70c8fccf17de1cc725ddf65721695e746e2fe1bce560363c327bab3a5ed1ca5f5498b9d204d078c2183a71185aff4b2e0ede8313627bba4ac0da9e9e64a96ffa547c404",
+     "system_time": 1794700000000,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000001,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "lower bound inclusive: KEY_LOST (no epoch)",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b2000279a1eb3f8e803b6c93969cad33780578000001a1b868370200c3c805bcc02fa2d5f13a9913a1d74934ebf1c2eebbd78a2c09b71dd89023ece7dc73e65b48ac4bf64522695d0126b61514a027fcf6e390a24dffa82fad00009c191c9503ce90fea5959808b9cbf9b093bc9b2bdb03",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000002,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "index 0: EPOCH_INDEX_ZERO",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b200008117f280cb423906648a21a4e9a0bc42000001a1dc74bb00000000000000000000000000000000000000000000000000000000000000000000c85c56fbe2795d84d651b4b048a7c03511c6fac7905a0ed45f72efefcc070cee9e7d492e8069a3fc591718ecbb8482334bf79614dfe7449b02395ef101d90907",
+     "system_time": 1794700000003,
+     "ops": [],
+     "action": "DROP",
+     "reason": "EPOCH_INDEX_ZERO",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000003,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "index 0 and expired: zero first",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b200000d45daea2097112f14a4c133b702698f000001a1b86836fb000000000000000000000000000000000000000000000000000000000000000000c048ea843a56637c3acb588acae6027379acc8f215bdbe90d7c99a4aa79b4e7a422e648be03485f667ddbfab3cb83409bf38f0f23445fb03ec50a7fd9f05e90c",
+     "system_time": 1794700000004,
+     "ops": [],
+     "action": "DROP",
+     "reason": "EPOCH_INDEX_ZERO",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000004,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "index 51: EPOCH_EXCEEDED",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b200334ceceb8c8d4ddf93df26c16368c71915000001a1dc74bb00000000000000000000000000000000000000000000000000000000000000000000ca2d30bee85b05d24747b18f744a7e5fd71c344556f0efdf1aee3b0c1cd7d0a96338fc32a54bc410270c3f9365bf60ac827e71362a0364127cc8fc1fdd095205",
+     "system_time": 1794700000005,
+     "ops": [],
+     "action": "REPLY_EPOCH_EXCEEDED",
+     "reason": "EPOCH_EXCEEDED",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000005,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "bad signature: BAD_SIGNATURE",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b20002c8e7807eef0adb5e28935245e76f6769000001a1dc74bb0000c3c805bcc076cd7ecd61a5c9ab65567341a98dfc255f5580a1edc91e9b4b956c9b3a77d047872cd9ce31fd742430670d1f9289002f5e6ea8215c9cceb1773af9b927cf05b5ce1cb1a84cccba25103e34ed3b2cce07",
+     "system_time": 1794700000006,
+     "ops": [],
+     "action": "DROP",
+     "reason": "BAD_SIGNATURE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000005,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "malformed (156 bytes)",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b20002c8e7807eef0adb5e28935245e76f6769000001a1dc74bb0000c3c805bcc076cd7ecd61a5c9ab65567341a98dfc255f5580a1edc91e9b4b956c9b3a77d047872cd9ce31fd742430670d1f9289002f5e6ea8215c9cceb1773af9b927cf05b5ce1cb1a84cccba25103e",
+     "system_time": 1794700000007,
+     "ops": [],
+     "action": "DROP",
+     "reason": "MALFORMED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000005,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "signed by another key: BAD_SIGNATURE",
+     "fn": "receive",
+     "data": "02007ac623c57f3dfdf4b80b5d864d067d9f8b948f2166d740a764dfe8bb87e5137b183a18aa3e58b45e6e09a6e5d3f980b2000243cd23d295b16929babb6c0e5d8d5b20000001a1dc74bb0000c3c805bcc01029de7b1e32243aab8f265c3da693f9e9ff7af9759245e38e1ba5a39e383e747891eaef8d38a911254aca879b9cd651bfa4995d40b1e0631e8eb0bb37e169d4e81879ca2a1470b6e66fb3d64c275801",
+     "system_time": 1794700000008,
+     "ops": [],
+     "action": "DROP",
+     "reason": "BAD_SIGNATURE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000005,
+      "time_floor_own": null,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "floor_and_preset_throttle",
+   "own_seed": "28b070da6cf3bb0daf50b7e8ee3fd4ff18a7b52392603e78e3788d356d4f4e94",
+   "own_ik": "daa67c6779601a878ee9b7b5cb1118447ad5d1f1afb16b5fac9ac01e842120d5",
+   "contact_ik": "4bbf0336dd919a9537d0bfd1131f2a98a1dd2bdbf428fa21c9fa090bf1512796",
+   "signer": true,
+   "steps": [
+    {
+     "label": "expired by the floor: REPLY_EXPIRED",
+     "fn": "receive",
+     "data": "02004bbf0336dd919a9537d0bfd1131f2a98a1dd2bdbf428fa21c9fa090bf15127963fb3a4798bea0eaeb0659ff6ea8a4a5400029a619dae67ea6e3bd0b22f87f123a1c3000001a1dc74bb0000dc41c4407731d959c715e942f7f5b2f71f2c10d431dfe2e01f353c67016efe33cfc6517733395321dcf9620a53c2e3592247350fbac7cba1a7d78c68f89a921fbb297a319886fc506388e4e01ca36c440545b8a101",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "floor",
+       "ik": "4bbf0336dd919a9537d0bfd1131f2a98a1dd2bdbf428fa21c9fa090bf1512796",
+       "ms": 1795304801000
+      }
+     ],
+     "action": "REPLY_EXPIRED",
+     "reason": "EXPIRED",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1795304801000,
+      "time_floor_own": null,
+      "err_throttle": 1795304801000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "expired by the floor again: ERR_THROTTLED",
+     "fn": "receive",
+     "data": "02004bbf0336dd919a9537d0bfd1131f2a98a1dd2bdbf428fa21c9fa090bf15127963fb3a4798bea0eaeb0659ff6ea8a4a54000274169dfd81d0dfc6a714eef8333af6a7000001a1dc74bb0000dc41c44077aa7ee17b57a203edd935f2e948b9ca990e1486d04ed1803a52a9b74250a8e0412deeff4e21f2f2926d44f8c596ff0814139ab7db39a13cc261efd3982f44784afd30fe4c836e7442623a398fd63e550b",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "DROP",
+     "reason": "ERR_THROTTLED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1795304801000,
+      "time_floor_own": null,
+      "err_throttle": 1795304801000,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "preset_throttle",
+   "own_seed": "a160bac7cd500d3be455f800f8fd77faa23e4965b074332e2571b52d3ed62319",
+   "own_ik": "62139c32d938225ce526f8a31d57aca93b784bb1e514616572a7cef26822a9bb",
+   "contact_ik": "e53e4342ff15f31a511de8ff7dfa23eccf32d10b07edea5168dc2e4234e0345a",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init without a pre-key, throttle preset: ERR_THROTTLED",
+     "fn": "receive",
+     "data": "0200e53e4342ff15f31a511de8ff7dfa23eccf32d10b07edea5168dc2e4234e0345a2ebdb1d63cb29b26761a39c9a9ed96d30001e9ccf86d1b02f24ad19962a107302354000001a1dc74bb000100000001ba3be477e33bd18706ba5abdf0b2402a29400a4cf446976503863b911753b85e4e2b9a14bc675af58ff6a817b0c0bf6ae560c601f8f076c61186e5eda946565d5418ea5e0311a9674ee9d3cf3ae75584a98e198699945c1ffedfe928bce759d47ea164269b381108c613d2b7ed373e23deebb2a703",
+     "system_time": 1794700001000,
+     "ops": [
+      {
+       "op": "throttle",
+       "ik": "e53e4342ff15f31a511de8ff7dfa23eccf32d10b07edea5168dc2e4234e0345a",
+       "ms": 1794700000000
+      }
+     ],
+     "action": "DROP",
+     "reason": "ERR_THROTTLED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700001000,
+      "time_floor_own": 1794700001000,
+      "err_throttle": 1794700000000,
+      "messages": 0
+     }
+    },
+    {
+     "label": "after 10 minutes: KEY_LOST",
+     "fn": "receive",
+     "data": "0200e53e4342ff15f31a511de8ff7dfa23eccf32d10b07edea5168dc2e4234e0345ac33352e36a529830a19080a8f145ca610001a4eda842ed10b2cb78c613d6a125294a000001a1dc74bb000100000001ff5ae00de31fb6c4caa383c030513f2133d01f800317ca7e3dc9e9732c389b6910d77906da7a13cc076d38b8e5dffb0563e9c79ec4982c4223be487375726d3ca77df1564121fb300740b6153e5ff465685d7bbc7814d82c50790159a498789caaf6360bd57904c16c2968174be689573e52b2890b",
+     "system_time": 1794700600000,
+     "ops": [],
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700600000,
+      "time_floor_own": 1794700600000,
+      "err_throttle": 1794700600000,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "msg_id_ttl",
+   "own_seed": "46004684da15642b681ed23fbc32abb1d6fd87af22ad9e3a1c927b2b36255fe2",
+   "own_ik": "538e909aa620e00fde7e5f96c141e297c1044fdd1f840a042fecdd855fd0802e",
+   "contact_ik": "cf506dc0b3c3f8d4c547e0f37dcf079f371f8a88b6d969ea418f2dd57d5d708b",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init msg X",
+     "fn": "receive",
+     "data": "0200cf506dc0b3c3f8d4c547e0f37dcf079f371f8a88b6d969ea418f2dd57d5d708bc05b21e536871c28f7392d982b1222b4000173b155725b58cf41200bb2b995e69e63000001a1dc74bb00010000000124524a953b6cd1bf878315e4633c1708d7c2211370ad9ff439674b0845ba9c55eb073584690c2c2af48b311896427a15b38defc829caa2e7ab7820035a56357d0e498f8613fefff4da152d2a758fd62175b32f93a0372ca59fc41f4c626a540ba72d2bd563042ac1d20b2dd3ec3a2b94d914cb9501",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "cf506dc0b3c3f8d4c547e0f37dcf079f371f8a88b6d969ea418f2dd57d5d708b",
+       "key_id": "00000001",
+       "sk": "2c0fccc2772b5c34bd3acef7a1695e5673f59bfdc623e04b5a812d8cf8f2955a"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203538e909aa620e00fde7e5f96c141e297c1044fdd1f840a042fecdd855fd0802e73b155725b58cf41200bb2b995e69e63000022d3ab2f5003aee9b6ed5e7f300624ddaa6d3e900a90bc9df667ad939ed115d14e7fc9fb92eefabf67856c383615755595e1974a575697b7b50af6e2bc0d9508",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "c05b21e536871c28f7392d982b1222b4:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "msg X again at the last ms of the TTL: DUPLICATE",
+     "fn": "receive",
+     "data": "0200cf506dc0b3c3f8d4c547e0f37dcf079f371f8a88b6d969ea418f2dd57d5d708bc05b21e536871c28f7392d982b1222b4000273b155725b58cf41200bb2b995e69e63000001a20085d2e0008a7748d81f02a47e11af815030e68dee344608aa0fbe1081a3301e527e46844f70a49bef82d89a8b3cff4afe5c594b6a2e8018d02f0fed51502314d840f928b341aa3a617fa0b3b4443a9b9b5175e73139c565c501",
+     "system_time": 1795305100000,
+     "ops": [],
+     "action": "REPLY_ACK",
+     "reason": "DUPLICATE_MSG_ID",
+     "plaintext": null,
+     "ack": "0203538e909aa620e00fde7e5f96c141e297c1044fdd1f840a042fecdd855fd0802e73b155725b58cf41200bb2b995e69e63010064c42c733092a1ae03e67afd06426c46c066499f3ba23181dd158dc1d8e203381de4f11da89afe7b339ec6e3edb15f5ccde841cd9a251ebca11def1bbd92e600",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "c05b21e536871c28f7392d982b1222b4:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1795305100000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "msg X again 1 ms later: not a duplicate, ACCEPT",
+     "fn": "receive",
+     "data": "0200cf506dc0b3c3f8d4c547e0f37dcf079f371f8a88b6d969ea418f2dd57d5d708bc05b21e536871c28f7392d982b1222b4000273b155725b58cf41200bb2b995e69e63000001a20085d2e100837450d102b4f5836c50e3675f5a66bc3e21b017f12fbcce8fd3b532e10a9bbbd8e690fff853af027f7c3da2a21dae46e3e38a531309c69525a58a4edb8cbf4127e70b64e9293d20cca9fa9685f7eab4101331fbdcf7a91206",
+     "system_time": 1795305100001,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "61667465722074746c",
+     "ack": "0203538e909aa620e00fde7e5f96c141e297c1044fdd1f840a042fecdd855fd0802e73b155725b58cf41200bb2b995e69e63000022d3ab2f5003aee9b6ed5e7f300624ddaa6d3e900a90bc9df667ad939ed115d14e7fc9fb92eefabf67856c383615755595e1974a575697b7b50af6e2bc0d9508",
+     "packet": true,
+     "events": [
+      "MESSAGE_STORE_FAILED"
+     ],
+     "state": {
+      "epoch_keys": [
+       "c05b21e536871c28f7392d982b1222b4:2:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1795305100001,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "message_store_refusals",
+   "own_seed": "72b94741fbc6291f68792cbcd5d96529b5128a3fcf514072ca6670bddd251d2e",
+   "own_ik": "ec5e11c90518dc6bc9bcb0542ba645ef0479f9f4f880000ea164285a211eb3a2",
+   "contact_ik": "b4bb39b1686f85ad42edaa8844e50b3b12f51bb2c2c819644ba3e4d3791691ea",
+   "signer": true,
+   "steps": [
+    {
+     "label": "not UTF-8: ACCEPT + MESSAGE_STORE_FAILED",
+     "fn": "receive",
+     "data": "0200b4bb39b1686f85ad42edaa8844e50b3b12f51bb2c2c819644ba3e4d3791691ea85adf3c5c7c350dd75e7e5fd38b7725100016ea4b6c34e43428515411e11042c05f0000001a1dc74bb00010000000127a95969f811ff583199605f2f91ec768b0dcc2311289a98fe8be28752c43d081f83759a5f018b9e177e5be1f3e81bb0d89891ae4844ccd241731dc266f9438502d0dbfdf49ca29cf0661d75521936dcdab61f4a17be22345673fa601cb4a8fd89654dcf304f74573f0b8b05b1bff332733804",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "b4bb39b1686f85ad42edaa8844e50b3b12f51bb2c2c819644ba3e4d3791691ea",
+       "key_id": "00000001",
+       "sk": "fb324007321d6334e8552e7d7f21fd850ea672f03c8453dffff380251f4145c5"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "fffefd",
+     "ack": "0203ec5e11c90518dc6bc9bcb0542ba645ef0479f9f4f880000ea164285a211eb3a26ea4b6c34e43428515411e11042c05f00000da7ddc0ac30d9b619c1084ed33ffaeb03239fe1bf5e1a11027a661fbe537e049f8fdba408b5276f8d606aa8d1774659da80810056ac35aa527fc7cfe105e690f",
+     "packet": true,
+     "events": [
+      "MESSAGE_STORE_FAILED"
+     ],
+     "state": {
+      "epoch_keys": [
+       "85adf3c5c7c350dd75e7e5fd38b77251:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "empty text",
+     "fn": "receive",
+     "data": "0200b4bb39b1686f85ad42edaa8844e50b3b12f51bb2c2c819644ba3e4d3791691ea85adf3c5c7c350dd75e7e5fd38b772510002e2f772503e9f401b24fe164018513b29000001a1dc74bb00002f4044ffa77ac6372fe9e4d6814a8e5723d5c52336bdb0807d26dfd15e3ea4ac4bf72a872b25a22b17e98cebd1fdda488122ec2bac085e4fd1af8ee4a0986ddaee84ce3fcb20b4b151febfc3fb75c40a",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "",
+     "ack": "0203ec5e11c90518dc6bc9bcb0542ba645ef0479f9f4f880000ea164285a211eb3a2e2f772503e9f401b24fe164018513b2900009dc0d0c0a5c30904833c5e2a6108c08c755f9eb195741eaf0100b2da3fb4300678f442be5ed79942f6665a800f3949f4fff4c2ce339c48160c276dce2965360d",
+     "packet": true,
+     "events": [
+      "MESSAGE_STORE_FAILED"
+     ],
+     "state": {
+      "epoch_keys": [
+       "85adf3c5c7c350dd75e7e5fd38b77251:2:2"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 2,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "4096 bytes: stored",
+     "fn": "receive",
+     "data": "0200b4bb39b1686f85ad42edaa8844e50b3b12f51bb2c2c819644ba3e4d3791691ea85adf3c5c7c350dd75e7e5fd38b7725100039796dff7466793f1b359b869c13317ce000001a1dc74bb0000592a324fcc7e1c83122a2062846a2a33f53d197a7dbeed67177c1f9c62da8a5bd940ca25adbeba6373192a2185205b9f4aba406579d6fa610448c7c7383d6116d78fda12f46c0b7ba441228599c6d078c8b19fc416517bdd230aa1691ee044574bdf735a502ee321bc924ca5c3e6993ce64709f0b128a2fdee8975b7ff832336c00fc4bd1990740068a446c9ae966775e076f86984787ca91402523c7057320e9b53752e0139ca6acc89641a2766f6cbc1f7392943e4910920c17ecff6d66851fa14d9e3c0343e0f183d96c481d6a914a7fe4aeb8c58f2f80bea71ee29265ab17dd28ac1302b4478f7691486c79949cb64cdccc0c2cfd00f952ff7aab2c24d3cbf73c95468c2e35f0b254fd5b111c18c9a47d26fb89015da9e6a2d34a69004471155df493d36bb6519ee5ce4ee3d2d2f629667b8e59b93b80327988b5cc0abd4673f84c3a8c1cd997ffe1cc3c2fcf40f9d61b214570af656e8a23fd0deaf8817a53f0ce82f10516dd157a0b12b7fd0e4ac0a32da8a303d0a9375aad6e21484a56cc4cae4c252e77063ac3200061fc1d40fb18f72896891ad7235955ed550e6070496e6b63d6f15833f185bedf70dccfbf40bafcdb3a38b399ea777e8a239d5d08dc23222c95f7976cda62d630e34d63c71a80785167ec74285e097a9db37c4c7275d9fcdebc9ee4df31cdae48cdd182f169061531975a0b2423edae4fef5c25f0faecc29a991695315908cb3d8a1d74e0e99d005ffbb5f77bc3f90068357fa1c8078f5bcdfec01b46f75e48dab6fc0dbb91715e1f447877268633d71bcd44e3e3947fc3cbde5a273fdcfe8397376d561c37fa1212e59d108a10b622e8c8ebdb6c7898d1b6b7cb9125fcabce14e5be4d86d4abd0e750e48837c2f2e35f93a85fb8653f5b5d96c4275b2e5921344e054b09b4af8823d4851c46e80243101492b33a2b91e526354db9929660a412ddd63191ab9f0e2bdf638f68b3d1145580e35646dd331dc6e0606898d3f969f56dc2cf9cabd2b823eaf91f15dc403a4b430355481cc61ba59ceddb59f29c24b15958a22dd830312422d18680f05b5d86b08182a3b80e0b32d304d1c12b75d60865529eaa6e352d34f58f2170214c8f477f9086b21a34ecccc992eb6b419b78d3bd22db8b1513fccbbc929e434e96a374c62b9bf0c0a62f23bd85f48e4f45975eff5492b8501b758dc339217dfed3b9149527a4f4ebe5dedaf2dd8e9613503c5fbc7cd227bac35f99ea465f2f309e7d5587ccbdde0a66717d37d4c7d8613853cca9ab42811a5f87c11d89b982075c99f10a0e9d0ad1493b650afdb951b51d8ba990102f80fa5e009945ac243a25f336c78d7a1f65f6ceef9d73a4082e853e1650829e151ed44eebd0c4e52dba2cc8dd392f90896a23fa3d68379049fe28aec54360d83d9a882b27a34891348405f9f12250ff05c8a1babebe58d564cf4bbc5c8b41abdf297b32fd2a65b4e81b88d8f39293c18f658b5923fe20f5a3c115429d6fe48d3f67e825c82c945bfd0cd0e9f75299d9adf54efdbed114a116d730962a2867b9ffc92d389d261c66bdbc8cba53d0dc3a66034ee7c985fc0008f6099f2b36602a11852b58d035d89f203ab939e13fd8591ec2a292a6eac5767de2b3d7ba3cc5f1facfa312a25d819c7ad5a563b378fb9b26835d1a0000377c8143db13123c3bf7168231386472a2459f484dc68db8428f4c2fe1b967e2c181c58cb64aa0b62383eef2389630e4dc4b145a4b614484fbe1179a1e8dd51ceb7398d578048d4c57766df5f62f572b2cec47a0497a421c3c7a375b00ad06eefc7140531319ed88db998e83cbe81db611aa3167181fcd6f95ed63dcf6a2b3d759c96e9ece756daeb13f9ba5bc996b3d2214769a755b49191d7b953cd5109e976c64822663bc5ca712474d342bb1c02ebcba7699bd9c6774ee9b422c82c76591df438a6c52ee5288154b850ee7d814c9675fe6a61085d3ef80e859160b7a38cef0c8fb900d10466c98d8ed4cce79e7ad36e4d43638a7aeeddf7f119e5dc344af87780c997121c0ee882aeedc09da85f67cf4e63ca2987fb9ddabf2cf54786438ec447bf894627d9912e5e5daa06a296ad11fe5a5e71435c13b73d164f69be87c37762bc681107957077d054a991a8cd043587c2f47a2fd5f17d873017beaabf5f94c93578cdff7fd96ef0770775ce461a14fba9c4e4fef61b90b8fc1818426d39d49d113a86769851a5458fc87d2aac735aed7783b9dd08c6455802eb7ac22c4ad41192035e1950752bc00b35be88524eac33303993ca3ac5e32fce3244cd50af70276f3ffdde000ce6c6b9e48b553c4445332c70c6d6b3a352c5c7481f112a70819c75303c3559ef09cbc94181f581330273ae438e5d63054da69254842f1ef929db650b2ef15640c4116b2a52f1f73d35ffb4bb94b8445c5168d789ad41610fc77a9263f4495f4a18c87cee77f8cf45713b050bca6174d735a693fa5206e16ab12606738fda0654fed746817cfabb2451aca35c37ee90cb5442de373e48e49cd8da04cabc0d6aa882361296df10700b52fed08b898d579edecfd032ba3dad8b86be5594c13274315aeb5bd6eac3343dcebc6b1ee2d51fd774af665b194639e8d418723c8d3eb88390f895b12740284b42d58d9a0e363ca3d66957f62627ca87c49bd7d04988d2be5289112edcaa88ec3864fd18e58b1581bd255d969225f2b4eb3db66101ba989ec6fa02ff0170ded3299fbe7ab3c0f9e316e25edce67ec671682743c362016c77f64061eb99711afc61aa6859d3c92c9fc27ac4046f2c03ecba06edae9e9fee30894c145f0503035f00031018c71b73d122e886b3adb5e37173bb2d7e9f1483830cdefe6f699c8d567caca0d1c5e7fa4e79df4a6c7849bc727e8a4e8856a0b1da0b9b23c7f61dbf1d7b7bb91413ae9970fccfbc2cfadcf79220adc13af60e087ae10dda6c0b161021433b17119954dacd4a8587d8abcd96d239c557eb4b898d741bafcfa791fae4ca928396fdaeaac8ebcddbfc8a353018daa99fd0bd53be37b7e0e04c72eb7efe6aef1ed89eb8930060e1f002acc90f3a5305331abc19d1f70a7a9acea830aa5d8f8c575936a7d846dbd2334864ee25d6da946acdc7758546c606e9ccd3a909712ced8c2989fa9257504109eda9df75e2f55d36dba6d4456261c91d04330bad7b31183baf4e6ed73e87f6724fb7d96babab59d4f9a56540e5e051680d910dfe3bcfb2296bc134912d2f91a3e2f8e306c714ffd107a130ef25c08946aafae40254a0fdccc7b7270fdee2c6c4a54ac6dbe1a31bcbd95261fbb03b045ff9ab72d0e6f888f7c5b710f546064b801e862ac1a9cdcb3dc9f35a3a292771c47de0a736611a0db06808f2452087b888c952271c9ed55dc9a10bcdede5a879ab21eda5fb5ca2f8c201c95bb6bc485a1f630647bf2256b38c2a68ac454c241c242caf0d493ec41ebbd2409de544b969e46391e792e5e8e9c1f88c37bffc79d4b928056c334004ae701523a8ee8c48cc2dbe60fa381503980263fbb334be0fbf96c2eb6a2f440cd75852affad3e26dbbf697ca0e328a305747006ccdbd304a22d715fe1b4d6b296f66ade1a076b49df10b67d239bc44930566ff0e48ce649c81fc46f427aad91c23ff686579d90007bb079495b3bfc4b3b7c1753e3172624b6ce912f24a5c3db4080064951e030a38cda96550fe04a137a6585fb658658f12a789e13672bb8c7909d91263f38a17e00a1bcd602da7269554b3e10d1617e448e2dfec415f5ea43fabf33c0a9b46a72a078c27ca9354d714c94a734924a904f5a99e966a1add9040a02338f85e8e6b06e35300dd6162bd25baba8f1b7bece73c5cd5f2c8480dbb65f3eeff7a2fa4e3883e6f7a304978c98519789a2e275fe7005f6a79090ff5e63c1ba0044b2b7b03459dcd0dba9da421afe9010c4e9c4bde8b6a6f378271961b67ad2c16fc40998c6a1c0fa5fda348469001f852792e807de23a70d7b7c40b25739cdb1ca724ee5896678484e1caf8404a93e9e3ec1ad9f8ba118f58a07009a53a874b6274ff54b5a3aee2be65d0798785fdca007897dc43b35d3c559e74785238b0c912857055e3a8288a0f485183c40d6472c543708159c32baa3a42e4533988a69a1e3876a1c4f0c9f766b310002893b079610d1b5bf23dfa614ee39e752620a8338d66a1fb6755c09ee0ad100ae8e6be5578d228a74f3a9d5571b697e4c421c784a8a3ad46b58328be6a29e33daab85dcb7882ffb16d61d8602201a44fa7e24ac8b0da43c3be733b26a0a1e9a8399cf145030f28751b63273579ad6041d69a946b3351660660fee3dc8e5d6816ca453e9008e97e069f054d1e2eda415e47d965ae0ee2a726986b640de20ef96ba251e1a7b55efd06c0a6f323332a5ea76e27d495b202d8e2e715c5c422ed2cf0d553f32a357ab8cfbfbe5ed109f8613d34b89f84aacde25c7af685189f742d98453ae8aed709155f0eda094cfe5e84893527e24a132862348ebbb71691c9e2d5c00ae5df6661a2117a039b705754e3c08179e1f515b6c0c4f4d9c9f6882ba2c094aa1afb96adbc173f2b7f2699dd495d93a1b74afb5659b0fbc919f0049c78109179044a786ebbe1a02e904f8ec2013934d0041b1c7feb5607b5778c8e32c174736c96fc2689dd7c5dcefcf7947e814bd0c2534c97a485b02721ef84b8fa6047c71fa627b4b4efa14685d80be118a86f9715f0a7e33e23ef6d6111922e517150d9fbebdec05749c8e00de610236af87256e010a709832e69dbebfba2a2c6029177811b4a5f6b4dbe28c750df57fdce4bbf8632bbd1dabaa1f12985e850dd9bef4c1610dfe48bdf397df1ceba98336511a90aa17a688338179bcd2290fb543a7e7d382956bfcd3cc5658f012c483b740f161d7b03258fb54c4196a4c00ec94f6bb9e2f09212460ca3a4417fa3e21ec930b1a2f0e156e58eda9f321be208a3e2ac6321f7f87faeda5d48100b717e0c937adcbf8baf0c5d0654ced80013ad72b2e286510896834f07842b5190fa516f93a105ce39fdd9a80d609ab79470e5fda19f42e2e47a70f874143221c317db0bbb2cec59d889c0b07d578f1850feb38663bfb4cfbb43df8302bad6696cb74a8e24aeac82ee0c343537235ab1b8d3d08f8abd92213ab2a38be74271b48b55504cfa049474d849fe801fced756319ecac0bd82b969c1d29a3022dc76f0f2f47b923c5c8d7f24f24d99862b2d71014a151e4c3fab07f9de4ed3b0943fdf05764f4f3f26870fc2466f5dc89c52830581ee718e928493ca701f4b8a7492fd79b6d9a9bbfc62f82a759db06318affc5e36b9477538431d2ce50b0399882ce3f30678f4467dba99ae64be1bbdea17943b60df709b7d01f82acea8ca6d99679230129c4c4743796b6fce0ce34f15ab3b664755c44f7ae58f929ec53595c00ebeef3a68da882c5dcf812e7ea077b4dbb30ce28469f0936b4528d386901863f50f2026ef11cbd80a8d17e4599c22ff4411b5112ce7ac1973a8a51e618f7fd2e46472057655d8736395e8e8d6db093efee4a411047aa361bddad1e8fcf0cd5c61062967c876ceb13b19d8941eca024dc70533d0ddec21539c97f051cea3768e808375efbd85c8e4945c0fd763f447661d5319d7a807546a80b7cc8798e2945645c474969d63441bb09b99ce0f171fd385754473bbc7b97519fa49bf615bc53e43bbde6b108f0b667dd7fe7405cea0d22f37ef31fd922eeff9c4edabed35ad6e41566902bf5f9a8ef445519761f5616b61798201959d45f53cf1ab1bb77fe8189be507868cd1329734b3e3b6704d7cfa3b57af0da491f21453a2c5bc4a30f6f85b24b29e7c80470187214357ef29867c385ec27684eb7c8d7c6cff8293251a14259b81c701",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+     "ack": "0203ec5e11c90518dc6bc9bcb0542ba645ef0479f9f4f880000ea164285a211eb3a29796dff7466793f1b359b869c13317ce00008bd42f5d0707e9ee67d787e3680c159eb1fbe4551055190d1c9020f9eb4626ab34fa23346d824e9868f24aaaadfaf2dc682d2a623d29fef5fac42efdf81c0f05",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "85adf3c5c7c350dd75e7e5fd38b77251:3:3"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 3,
+      "time_floor": 1794700000002,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "4097 bytes: refused",
+     "fn": "receive",
+     "data": "0200b4bb39b1686f85ad42edaa8844e50b3b12f51bb2c2c819644ba3e4d3791691ea85adf3c5c7c350dd75e7e5fd38b77251000435406d3d5eb81ba2b27dab4061713bbf000001a1dc74bb000051c5899cb8b054b75422c92dfd6f0b33619ed598c914870aea87fd3af541558e39f1fbc1b27fe59bfdcd4d4db3c179761a192599d579940d309a61f191cfa941ef5516449ca921cb38004842174a7bf4d108b0ca60d87a624098e1e04f2d52e6dfae6dc1d61adea90de850d466aaec7f925d100a1a0e4ad5acdeee3c7175b1c56c1b77524c855fb98431f17d267cb6d716b620affcca687c961be7803821525c40888fe8f1c41644749738b485945186be4ff7a9e454bf091c9395f37f9994c2d999a3183a3a15e100785bd2b9980eb497eb5b07d54a5dc6cd8b78396074d5b08c0332287db8d0e143db18b945091d634f408ad89f922af2f933aa467d28d6e862e7bdb91b7555ac51329b1dc5f4f41c353218a8e76ae8446df8086610ea3e900fde4453f40ef9e6bec399ba75c8c917683f3a9839c7445ce2dbf7244a14f6381d258c368c9421ca3df06bc9cd8aeedd78362dfa60dd0336deec41cf035d20e628b0422f0ad890a04f2600b9fba099fcf796cd0fdc658b565e4413810c6dcdea11c1a57a3dd5539295d068a829a6fb0ef1c28beb81e9beb6aabe1bd5ee38b0b4a5e2fd12214ee3ae7174938d361dc865a087bc234fcdf97ae4e309bfce855372e744c934e1c2d373dc7498e0d793b6d3c7a832805fdf02e45015c65cce096db5f0a3e6167ee1b6edac77748d91d0a807524dc477d53b1a1b582e0fc00ba539ab09f89c58a7533c906db5a8bd7bb41ad8e419a08f16513c20329ece85b8fb1ccf1d655d3f9d130d69731bfe024497973d1060b0d2b7c8f6bf1b1077a3fc78a84fadca71d291071cdeec3825d149bed9561599e6d6c4291c0cb337fda6a42bf5cd9d72fdbf3056ee9fa9b0782f024e5327891cdafd626d02ec64547d4829ac78fdf76bded889c95862ad4c387f20ff50db8b1a833750694f76ba3403e97c24946f6e589d22adb8f2f3ff6a8c08d9099f363448f8a4b92380ba8e11ed65686dc4c023fc90070fa0bc82b8928251cadc56e82d2be7e1b7532ca3febd15fb57e4dfc507f0870ade94cb5a8de16f61c8592c5ecb236e0d7e874b8f8d9911233403b24b28dfa9dece02af6bc00100e69398e26cab11d643fe77fe9ffcf67fd2435ddf99d6c2b4dc337b43863da3afc45ea59f40bbb7f8e8fe02f723b06a268f9013c2bb75b6ecdc54f1455026c9c99f55fd8f23acaec9c64e07e0fd6311c049459172ca43e1fb805867d0428e1f31d8756cd38ceb0284b068536427e9b151e18a04a74255516af69a8e406125fcc39efa91029aab83ba4ffebe1f2ab963659bb81cc260b54708e4623a843eb91939bbd3223f4e123cefcf31e58bbedf7ef6abf343fef389b0bf0391f847e1242080b48c434c466335ce252504d540448eb73338cbeea36fa63e98c26c174c529748f87dcd6fc865f7216e5106ef65efc2bd269b9287cc3a201611e6975fca235eee5785117216d58f217bd6e51b24e72cc9a6c3fd8a508cb24ca30699b49da2efeae18546ef3856a4d83de4bd52dec60f29dde5afd2eced0418e1067b478dfbe4236c268c6d280965d7f40a192e9fff422f3c91367a77444bb407bdf6e31bb86cec5210af5120be77a04e8d8d6849810ffa0ccc2640f448febe0f187c513e4757d1497f11864235740a8c4430fece0e3e8e9552936d3423383cae0ac4e31d65a3bba1d00cfe851304939c5546a75ac464697203cbde65e5476b2078f5370b3de33db9e4db18dcada443f7376d17fa6896ee261e71156e24470abc97d775faf8b5ac859f67d1d04c360689c82ff90da917a9322d348cad87bcca6a105d374fe52129ef0d6f2e0a653690444eb15afbc1b4cd32983ce8216c64f32f0769abe769ca0bc50d89999aa36d703dcf0fabe70512abf06f60cc06d8500f7292d3adc7b689cf04a6788b0579ddc8d19e55f7e5f7246b9843d55c33e8fdefa509aca30c5f9518799581c45929f7b103ffe0300021a3ebe16d06a11881727ce648979f4b69248e27b2d7332c6b85123b8c54e03b7e9f1f06046cd432a310088d42e21d69e90b131584e4629c8d03ea07de4ea9013dbba3b28b4f1fcc7085c6a0595a7a035ad7be2d6e7a22b1a466648e05d6b248f14c56798f59ade8f9aa8b393911dabb709cff7e3841f50ddf8cd36bba70a7014be1029290d4457706a3fe4d5eada9d1f15ba3618d603851f4e0c7e5675732ee75d316b969d7243b5faf2935903eda479b61f3440a700771aa4a8cdc22f744e4bbaf2dcbe8900cf2941cb84af9dc59c2bb62952f54b23ff1476ace192a235f11cb8525648864e9843a0e6805f04ae5409de9d499e771b58be7b0760af7b6d0fb88f7ff5f4b5dd58a199cb5940318aa6889121badd32cbdb541120a3c3e7b75b4d453903a3b1d1258c70e74d5610b799fa1a9afbae536a8d2411ac252903f7f7ec88475d15d7b2bab8839ccbf4d2a71f2c2e94d2c2d21c141d3f14bf4a365df515754d35f3dd1efe72878f7bb324f91f98ddcf3cfd6096a80859b3ea8efe8182db9da7170872b9383ee1f2de554e147270f99a03162c347eec5a131984c7217dcc67d062e25e4fba29fbf29f1788cef3eee6e74ac4f36a6b8ad39ad5df982f48604b34da2326736e2e13a1cfc9b504fdaa5f6b37457e6850b9cb924612b56805e5e9e98680961eb029356589191d82b1e3ea9d46d8231e3e7f3a4d39344c94770ed4d8f01126f456ef21faae49bd6b81a5a22c05855f577c104ec4ebda51036d51954ec288f4f437a26329c8dca05b3645662f8635bc10321470d8d7088fa4713d5391e72a766edf5e4d9760423bbb8a4d430e21effc6a0dcda7b596227518367b268e77dc8c4801a6410f644833ca28b14384d075556331b233ef6487ef2df9618fda2f054cb171b2815ac62fa708eec9586b45f2cbf2f13823fc0e7e32c1d27365351bbe5475ae9833394e27f2534f374375e84b3d391e21660f0fa3fbed7fcac845491ad5df132a5b7ac286e91e2deb0d43e1b1c9731dc559f28c02ead19d48e27e8a03f9e96325cb206f0a0ec1ff6721f1a8d87a0482adf9e68cc034129abe5a858284c621eaed6bd99968855951c900ed20c5e0787f6cdbbf1ae064f75f8819fbaf407ee00fa569aaf3a2705c0bb5310adaa83f09db03c93722426476874972ee4ea20cb6554e517da49402d9c3ec68a2d0f3d278bf9a414566160e7d316e223139c2b86559f16cce0a1338f62c04f8b5ede0fb79b40853e740d60e59c648619c99160190234d74efad38b8a3cb6d32334ce3c283c8c2f8ecd405afaec06cbfdff08b3ca57e990e3baa191ccc6d21a74a776ce72a284ceeda6f8d1fc8382225eda183cd0e7fdc2ecd8406f6fb474a18cdd36dfe1232ab57b72c05c5751e99aa1de754c5bdb21c95fe5c718b141701d118e94c8c71ff7f1259bebbf8cdb421635357ede8429ddfa9efb4ef7aaf35726cb54f282ee891db72b2834112a995fb0bd0292c7a797690919f3a75a66765430084e776807ef1c4bc85653d534599c8efae72e5f835998c1c264792d807445004c829b741db474609727dfeb5dcadd5256e95bf7ed51eccd22517eb9540a3589b27e59fe4a09f0d2fc08b73fcb9d4afae54e5200c8f4eafa3081b8b82c04ca63d6827e746420c6ca48814692161c002f401d606ddc45a8c2959a07bf2e42ee7816d3f28c85dff8addf6210661995a9758b70ef5237820a2ac2ed8384d2bd4e0d15b23c11bd897412a312cac476fecbf2811cfb95a8216e62583b81dcfdd1d8343ab7fed385d73c784da561c8a1c320dcaf54ad782163caac086f239f1195f5dd218683c0fa11d0bb7e867276642230fbcaa99bf4bb7582ed0804d22128a065769c3a2016864039177f52f03c34a008dea5bdcf6eb732898396abddfb11d0991e69379a48a1fcd19914318dc88714d810e24233df38eda7f0236336d7dda67c904fe4b88f65bc41762730890bcde0913f88a22264dd1316dad9df4e05f807944a4676bb1892d3421682fc9032df1a573ff929d41bf02c4c843fd6a7fae0292f14a472c9121815c83564bd90380fed065cbdef3d3623296ed3df461e333ef133e1dc3d89ceec4df5ca3d3d9fac0bbe21b4fcdfae0d40bc07fad16b3b2cef2bc65801d3e0a2109093bd60f942eed823d18779c1152ef5ebc409ae0cbf188e59477e04c5b8bfc1e1f02d82e6cb73b2040a580fc091125dbcbb16d9ff0f928467a4fa1fe83f6d0b7831d3d7a68aa7a0ef6c0c529be75563dfd960a9c3cee676691c998a4ec9fb3517119ccb60a21fe18e8b3e83a674acefe5e8e3aa7290b09447b30053019202113256d251dad4324153f45cb3995ef72a8d9bcf83f2927f3bb7848a299277a5fe1973984b2c261177a774d3a715a12edb665ca67004bf52c3caffbf66730222c391adb040ce00cd3c692dd5b6a970e46d92a0b38075de5a644529e9da04a26a3a4639718081347d71d782ee6b51f2db439aea10e8e07d487e0adf7fb976def2763980a079b8f4fd7e8abf7038c19b2961ef1f8119ae8c51d8111139fbfe880d83a9208f4f4522f9516edf09c559c997fe5a7a6963a0427ba54a4001dd551ae9ff0ecee49a75d62b56a6f7eca6d6033ddb5aa130b886f38ba55cb06d7442b776ca54290465252fec2eebb40465d0fbda4b4b76f94d77e7ed8b9f2672ac1a0cdcd0d3635c64e2b2396d76e188a01546a0b254cbc9d4b3e0b43ed8770660ecb6ec8eb8aaea7f0c6abc7b054ad5025c8116502e0bc77d90f6854d18a8287dccb87c778b68d1824b52dbf457a86493de03e7640b08cd6058d4d916cafe6be3bf58600fa70373d139d43ba34fb2fc3f616013736ef9b424c19764711feaab62b7dd4013cf3df25c6968a5d7a9b1c904a6a2e756406978f08bd919be5207343b176160459cceda705b84e086d70d58d134ce5b30df1a1d497f870decb02ba6acc0e396f995af5b3f92b1f3637bab0f9b56ef07fe39bbe9950955fa9a0d74ac0e4824ffdb3ca8743ce1c7cc8e5fd5a84f734d7414f0a0d7e7b1634d49a69dbbedff885d013ec49582b32803a9989c1a74b6c808513f6bc8d1584fd8d468ca7fa3bbce9c09c87bf32ad8681994efcab96c6d1d123ffe5167101c45b9987f812d1b0c4f1b12dec1932b57879df3e41c10650b6ef047a0fc3eaaf45ea22c3de320e991be65d6c00e2bd86ba8560689d558cbc650a99eac195affdc3620b8990f468f1618090f08fbbad52e69ad939bfbd0bbc337229aa93e1d97fd8175024e4d465b282c2e73a776b79acea0918d9bd6711d0d8e75017dc4516502046b2de1975b4722ee90d4ec6e8b2dc7e10d1ca9a2ca4834df4351800ac904ad6e4664e3f7d09f8a32d3fcd4dfaccee32e5078f41cffa9da3424ec1a89f4c0bbccb1650334c4fb8fd80bb84d08dadb2c00eb33392e72288b71e2f60a1aa492fd57493ca5658fe312524c7934b00c327599ac109f7f4eefc6547b81889a0cd876c6e04808ca3b493aaf3f2e0e65dcd4ac53cee1bc5469ef0252e1a95d3a5f537739f3cfb2bafcf9d46ef31ee519aa81516483643259a94b4cb85098990b0fbb5c4a8a014b4bb72a728630984b8c4c3714f1292a613e06d83bffdc10cc28ff21d677fd04b29828156162589376f3e012e8fb90c9fef6528c538b8ad263112b97ad319f8190396b3b61df7f311090d77ca2d15e6721ad080a162adaa7bab3ca3d500d827f5b9021fd43ae0dc8943727ce9f867331adb0e6943c6b7edfa49617f84243e56eeea64166b4cd07e4b55ab20c13df8a3039db3d5279d09c6845d2f616815fda6fd7937923c5ca7a82ef79855de2cc67c8ae475476d0439c1aa7650f76548843c9f6cb95179106677f9a29a8a648b26953202d863ee2e50400630f225539cf8cbbdbbc10c49ada7336b2ff00",
+     "system_time": 1794700000003,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+     "ack": "0203ec5e11c90518dc6bc9bcb0542ba645ef0479f9f4f880000ea164285a211eb3a235406d3d5eb81ba2b27dab4061713bbf000006a5ec2a64b6a6d6439cc9a3db7a2cc87df646f3c6ae3ce1dd31f405acf80c9c34bbff251b2220b7ce98b9cc51b9baa2208e260198efb4606bf3df331bef7302",
+     "packet": true,
+     "events": [
+      "MESSAGE_STORE_FAILED"
+     ],
+     "state": {
+      "epoch_keys": [
+       "85adf3c5c7c350dd75e7e5fd38b77251:4:4"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 4,
+      "time_floor": 1794700000003,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "multi-byte UTF-8: stored",
+     "fn": "receive",
+     "data": "0200b4bb39b1686f85ad42edaa8844e50b3b12f51bb2c2c819644ba3e4d3791691ea85adf3c5c7c350dd75e7e5fd38b772510005995f8141b2ebc20070a0f259642ff130000001a1dc74bb00007b5f6762a80871a03c490ac42ea788c8bf375fbf160ce56d7607616ef8be2c7f30ff75bc81ff49897cd6c1448ff7566c69271dfc9563bb769dcd3041c75ad7d9d20028a4e71d4c734287141eb5b9cb3ba1a9be9af336968320801d4e2c3f620015d2370d",
+     "system_time": 1794700000004,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "d09fd180d0b8d0b2d0b5d1822c20d0bcd0b8d180",
+     "ack": "0203ec5e11c90518dc6bc9bcb0542ba645ef0479f9f4f880000ea164285a211eb3a2995f8141b2ebc20070a0f259642ff1300000b663e085b5fa4c12ba549ad49fc50bea2d8a2e924db9a979001c03408a715f2a070e0f2939c88a880e552abb0c904f6a5a50de3cb6777e7b6d487c7bbbd6e00c",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "85adf3c5c7c350dd75e7e5fd38b77251:5:5"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 5,
+      "time_floor": 1794700000004,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "tamper_prekey_status",
+   "own_seed": "678e7b027cba0b2d1385e6ec5674c1ad092b5814e65f055867e0cf7cbeee06c8",
+   "own_ik": "ea4e2227ee10ac2fc8648559285302185354067cccb0de838b31a2b0c110d003",
+   "contact_ik": "7afd983e2fd205c6d7a09d948af1f07d43b38951e9a264d49d06ff9d89a5c752",
+   "signer": true,
+   "steps": [
+    {
+     "label": "status ACTIVE -> USED by raw SQL: STORE_FAILED",
+     "fn": "receive",
+     "data": "02007afd983e2fd205c6d7a09d948af1f07d43b38951e9a264d49d06ff9d89a5c752db8b56ddfd9e96298136216624d226d10001c2f66fcccb25f86019479b904e9a79d6000001a1dc74bb0001000000013a00a3f75a6e7d5a782b0226c7f4ade81f47ca24de2a90b2c652214b03ed146a4982f3083fc5b90ca754a84abda6ff03cf451f67e6adbc7cc2dfc177d2e8d6ea762f33916e043bb44ee46d3443fcd531e49693ffdfd1427d87527b7055a71463d4f51db17c22d93855f878796b8ac694df1fc64609",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "7afd983e2fd205c6d7a09d948af1f07d43b38951e9a264d49d06ff9d89a5c752",
+       "key_id": "00000001",
+       "sk": "ce500594bb45b4ee261965f98f90d774b8b51aeafc8d89eae60c4a87a140eb84"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET status = 'USED' WHERE contact_id = X'7afd983e2fd205c6d7a09d948af1f07d43b38951e9a264d49d06ff9d89a5c752'"
+      }
+     ],
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:USED:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "tamper_prekey_mark",
+   "own_seed": "839c0252db69a3dff302d942783cbd5ce1afe0d0155dd88265ae2671cb1ce47f",
+   "own_ik": "41aca32798321873d10fc89794d6f34882b63c5534c58701a01b4494889dff16",
+   "contact_ik": "19c22b9a30aa6f01d9896aea9fb1c63265229a54fbba30ae155a16c6bd442e02",
+   "signer": true,
+   "steps": [
+    {
+     "label": "deprecated_at_ms moved by raw SQL: STORE_FAILED",
+     "fn": "receive",
+     "data": "020019c22b9a30aa6f01d9896aea9fb1c63265229a54fbba30ae155a16c6bd442e02f725d60d39e24f039eebc8e5a92736cd000186b101f95deecc2abaa429a69cc97043000001a20085d2e501000000010dd4824a4b7cd8654d572f9e49bf5ebe20b8214f9a4641a92b6e7f602ea7016f4e11286e2ab310a272a30b4ea0846cdbe572e25dabf3c3bc0116f4263abd06dc3d15d84bcadd176448938b5bcf6881c970e77482e8d6d73f57ef628569393a7a6f9e79443f38881379723b17708f0512690bece003",
+     "system_time": 1795305100005,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "19c22b9a30aa6f01d9896aea9fb1c63265229a54fbba30ae155a16c6bd442e02",
+       "key_id": "00000001",
+       "sk": "55272ba7df613b12d709c1d1d9522607895d9992f264881c9cf4123ef478ab5b"
+      },
+      {
+       "op": "deprecate",
+       "contact": "19c22b9a30aa6f01d9896aea9fb1c63265229a54fbba30ae155a16c6bd442e02",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = 1795305100000 WHERE contact_id = X'19c22b9a30aa6f01d9896aea9fb1c63265229a54fbba30ae155a16c6bd442e02'"
+      }
+     ],
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1795305100000:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1795305100005,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "tamper_prekey_blob",
+   "own_seed": "34037734143fe16c63d3a22d598c06b6cea323ed21017e20ac8b5fc7f32fad47",
+   "own_ik": "38a6c7da738c4d5ba02e7dea076c63ae07ac5b12267c287101ca2d133603be0b",
+   "contact_ik": "1dc46335ce9f832d1f3f162575429296c178ed92a7ac531f0072816ddba99132",
+   "signer": true,
+   "steps": [
+    {
+     "label": "the blob damaged by raw SQL: STORE_FAILED",
+     "fn": "receive",
+     "data": "02001dc46335ce9f832d1f3f162575429296c178ed92a7ac531f0072816ddba991321b4cbc93e7a26e8d5006fa16c8ed39730001bb8f3209245178cadeb7cbed593940f8000001a1dc74bb000100000001693743f5b689492cbebba1bf8cbad3ab4ea77ecae16fe215065af23e61312c6a72a884f95f305853b57a4df8f01760ffdc6d810d463017753a82a61702ad1d81f852afab7f841067f00d6b695a0872088c22e3e7a461669540f489965c6f7a11bc8521eda3442cf711bb4e50ac593efbcb3bf1cd06",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "1dc46335ce9f832d1f3f162575429296c178ed92a7ac531f0072816ddba99132",
+       "key_id": "00000001",
+       "sk": "7c8289c23efbf9683787208f600f8406aac2429534caad7da79680da1f7cbc43"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET ciphertext = zeroblob(48) WHERE contact_id = X'1dc46335ce9f832d1f3f162575429296c178ed92a7ac531f0072816ddba99132'"
+      }
+     ],
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "tamper_epoch_row",
+   "own_seed": "cf83814ca583f15b32449a81987d2e4ee036283e91c7d80915bcfe0d99877094",
+   "own_ik": "4403d80bbce762367021abe058b85ccad504e5d30c7201655de9b70c01312aa6",
+   "contact_ik": "aae68b045cd92478583680a9e5b34b90fe439b1d943a86224109706a4c1635f5",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init",
+     "fn": "receive",
+     "data": "0200aae68b045cd92478583680a9e5b34b90fe439b1d943a86224109706a4c1635f5de8b635a100f83fc1a22e63c941de94c0001ee6ecfed14f48ad2dcd946803b1990a8000001a1dc74bb00010000000195356e65367987d7b180fc53fd9b2584d075e95edba23dc592a7339053719d10a3e53e19cb980323d8f1f04a0d6937fa00e2549b85461f8ed7ce2ce9822cd0bb4c16cb36f621fc4b87de164145a38adb46d9e71d5e8c9571e2b43887128447814abdf1ce3b03062b51043800524874e73a4d766409",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "aae68b045cd92478583680a9e5b34b90fe439b1d943a86224109706a4c1635f5",
+       "key_id": "00000001",
+       "sk": "6be862f3549819600c076c4dc16073bd3529c1f18cfe118cd1ea47429df2889b"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02034403d80bbce762367021abe058b85ccad504e5d30c7201655de9b70c01312aa6ee6ecfed14f48ad2dcd946803b1990a80000960457693b5c87abb8bd69036befcfc9cc9ffa38e1525e7ee765bf60547d3d71a912dde532060452e7ab573779e28fbda9a4c0b8cb6f1b51bfc257b292b58401",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "de8b635a100f83fc1a22e63c941de94c:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "last_msg_index changed by raw SQL, msg 2: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200aae68b045cd92478583680a9e5b34b90fe439b1d943a86224109706a4c1635f5de8b635a100f83fc1a22e63c941de94c000262da102a89a7e30bdf6b5f382280e79f000001a1dc74bb0000a8fcb3a6753e2e05a5ea543e4d9c6c873162c1d043870c5435ec3c3c99a70dc4bd00740d8c0c0f50bcf96d309ec55e9e86a263a86595b2d9f147a703ae9d50224733051f56f5ad9b0cbbd8cd57b6ea5b698b0d",
+     "system_time": 1794700000001,
+     "ops": [
+      {
+       "op": "sql",
+       "sql": "UPDATE epoch_keys SET last_msg_index = 0 WHERE contact_id = X'aae68b045cd92478583680a9e5b34b90fe439b1d943a86224109706a4c1635f5'"
+      }
+     ],
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_EPOCH"
+     ],
+     "state": {
+      "epoch_keys": [
+       "de8b635a100f83fc1a22e63c941de94c:0:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "init of the same epoch_id with the damaged row: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200aae68b045cd92478583680a9e5b34b90fe439b1d943a86224109706a4c1635f5de8b635a100f83fc1a22e63c941de94c0001265e84b250cd647ccc46b99d36c60215000001a1dc74bb00010000000195356e65367987d7b180fc53fd9b2584d075e95edba23dc592a7339053719d10a3e53e19cb9c42d103b248e6fca5f96ab2f78a12ea1242830a596a5002cebe84c83234d708b6791b4772443985b1a6e0e14eac3ee28375d100e5bce94e30f54731685741bfe9239791187631f46c8de088b40cfa07",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_EPOCH"
+     ],
+     "state": {
+      "epoch_keys": [
+       "de8b635a100f83fc1a22e63c941de94c:0:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000002,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "tamper_epoch_deleted",
+   "own_seed": "2deba7d38f508400c8383a776c14c6081c95f1d0dd5d87b012c0770c8267e5f2",
+   "own_ik": "ab50e0f280d4525838a442f908774cda7b2ed6764c490d5b7b669aed749f99dd",
+   "contact_ik": "7c6576884ababa775a95918c4320ff3be8442a7b5e73268604f30dc78719e5d1",
+   "signer": true,
+   "steps": [
+    {
+     "label": "init",
+     "fn": "receive",
+     "data": "02007c6576884ababa775a95918c4320ff3be8442a7b5e73268604f30dc78719e5d1ce3ed05094c8404a64aacfe2db10d4370001722c7702ffb95720bec0e487e4cf571b000001a1dc74bb000100000001d05c3750530e386741ad5d7dc6174701c8a4619f96ce9b0a0a116dc1ed7bf93719550365db7f2adc9fb47d327aa6a469a10050f553b38b41a160e3a8d74b07ff298693f34a58e89cf6ec054e2692fa01c45c19498270a39625d2bca1dd701a234b184554e749439067d8eb12b52e05ea9c90de3702",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "7c6576884ababa775a95918c4320ff3be8442a7b5e73268604f30dc78719e5d1",
+       "key_id": "00000001",
+       "sk": "afe57e841c6d80fd9f5065b2df6c645b7f06ab2e079a00f0f7d75eb2f1cffcda"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203ab50e0f280d4525838a442f908774cda7b2ed6764c490d5b7b669aed749f99dd722c7702ffb95720bec0e487e4cf571b0000d95e476511426c4d1e35c018884284aca78aa672e24e45f3daad9d469bdda8e728338a792e331ab83018644ee0f21a6af15b291e9e57eb992dedc7b2d204d00e",
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "ce3ed05094c8404a64aacfe2db10d437:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "the epoch row deleted by raw SQL, msg 2",
+     "fn": "receive",
+     "data": "02007c6576884ababa775a95918c4320ff3be8442a7b5e73268604f30dc78719e5d1ce3ed05094c8404a64aacfe2db10d4370002d4f3d911aae7ce7715fa51cfbc753957000001a1dc74bb0000c2c909069a39acef295da3306be3b79e7f93793df639cf9142d10df4cc66d0a1c52be94c52c2a184fc48479315a5bcce3cb62520312825f83abb4508234629753fa1d460d7651109e97bb1285b521d51aa9404",
+     "system_time": 1794700000001,
+     "ops": [
+      {
+       "op": "sql",
+       "sql": "DELETE FROM epoch_keys WHERE contact_id = X'7c6576884ababa775a95918c4320ff3be8442a7b5e73268604f30dc78719e5d1'"
+      }
+     ],
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_EPOCH"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "init of a new epoch after the deletion",
+     "fn": "receive",
+     "data": "02007c6576884ababa775a95918c4320ff3be8442a7b5e73268604f30dc78719e5d1c996ee030afc07d5e9583b72358baec60001b31b88da6809c47eff7e870a3706e86c000001a1dc74bb000100000001fc1a4097089fee70165e6478934c6446c9a53c9119718fb08eaf17ab078e50182c1ec5eba9cff70b842f8c8582b60a9224c5f233f7d9eaa196497116458b7bd209d691d019987117f85705b8d6d2e690ecc933bc60c82adcaa08233d3160267e27a73676f70da2aa3145c699db311807c88c570d02",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_EPOCH"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000002,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "no_ack_signer",
+   "own_seed": "59288bebfa36f9b15022d9bb5086abfb613ded16962de7bc920a6c65005ceb90",
+   "own_ik": "04a2184e2380f58d933fd7ed6015d8f8f151fdb701a679dfe60aae458e031cff",
+   "contact_ik": "49de4079a7e219d232c4eac99cbea0cb51fc40249ca3383662024160d1a35805",
+   "signer": false,
+   "steps": [
+    {
+     "label": "init: ACCEPT, no ACK",
+     "fn": "receive",
+     "data": "020049de4079a7e219d232c4eac99cbea0cb51fc40249ca3383662024160d1a358057dddc37654ab0e99470566026c1031bd0001a097ab1477612ae12f4ab2200f2add27000001a1dc74bb000100000001bd4a47620f345cdb3834e2784bc9fb271a1d4045e8a4104502d1b01b963ef67eeb286005a1420698c4556062238f3d2e1fe63b9040f204b4dd225c6ddcbdea99c98b2d9634c25b7f598eb18a32fab63caf214eea51c24864fd52bd7174d7a500f75901aae9e2527d4c04139111de413e418242b00c",
+     "system_time": 1794700000000,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "49de4079a7e219d232c4eac99cbea0cb51fc40249ca3383662024160d1a35805",
+       "key_id": "00000001",
+       "sk": "893fa5e45573b6048236413d4af25861f4a489c1c5f0a11c67c48f36144c76de"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "7dddc37654ab0e99470566026c1031bd:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000000,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "repeat: REPLY_ACK, no ACK",
+     "fn": "receive",
+     "data": "020049de4079a7e219d232c4eac99cbea0cb51fc40249ca3383662024160d1a358057dddc37654ab0e99470566026c1031bd0001a097ab1477612ae12f4ab2200f2add27000001a1dc74bb000100000001bd4a47620f345cdb3834e2784bc9fb271a1d4045e8a4104502d1b01b963ef67eeb286005a1420698c4556062238f3d2e1fe63b9040f204b4dd225c6ddcbdea99c98b2d9634c25b7f598eb18a32fab63caf214eea51c24864fd52bd7174d7a500f75901aae9e2527d4c04139111de413e418242b00c",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "REPLY_ACK",
+     "reason": "DUPLICATE_MSG_ID",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [
+       "7dddc37654ab0e99470566026c1031bd:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000000:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000001,
+      "time_floor_own": 1794700000000,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "check_envelope",
+   "own_seed": "ed7f84cb5940d86eb0a663b7b5270cd9070ef471377d95b86ed6d1e3192b378f",
+   "own_ik": "b31cc4da6f47a0fe2a8b45b5295e5f3defbdfe21e8676400f5845b63268eba0f",
+   "contact_ik": "a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da2",
+   "signer": true,
+   "steps": [
+    {
+     "label": "ok: ACCEPT with the packet, floor written",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b30001eff08e05b34f547ea1cae60cd763a620000001a1dc74bb000100000001d2a10727f56746edd3c3199ea08cbefe80c8711955e6ca95acf177ff4ba23054a0230a1d282229ad87aeb4111447dcfbe884a1f4835be36de093576cdb1e5e50a6739fe1f3fcc93bf4365e5997e5200976c08df3a2bf9b1c289cc16d3323eaf200792fd48182e0bd0d6e13a3259e4f60a255380405",
+     "system_time": 1794700000000,
+     "ops": [],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000000,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "index 51: EPOCH_EXCEEDED",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b3003351f973c9f404854e0bd83121ee433f30000001a1dc74bb00000000000000000000000000000000000000000000000000000000000000000000baf26d302d0517568d1fc5ade7b80dd3f8c28679c5638353c079d6786a01b739becc88d13e4bd1feb370321ce581e011687d27b4ebc27490aa0ddd6674bce705",
+     "system_time": 1794700000001,
+     "ops": [],
+     "action": "REPLY_EPOCH_EXCEEDED",
+     "reason": "EPOCH_EXCEEDED",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000001,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "index 0: EPOCH_INDEX_ZERO",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b300008090d80017e890833452db78a333e505000001a1dc74bb000000000000000000000000000000000000000000000000000000000000000000008f34ed7c14c9e8eb095235a7b2da6aa137442d6fec80c05e9cd1fdbca8ca9c43bbf3e71add529213ae39811f63d1ec643ab37a5f3e1b6fe3e1f01f3db809f309",
+     "system_time": 1794700000002,
+     "ops": [],
+     "action": "DROP",
+     "reason": "EPOCH_INDEX_ZERO",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000002,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "expired: REPLY_EXPIRED",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b30002ce1e8b3e7bdf9a3a137eb932c60a7a87000001a1b86836ff007ef10a554fc8d0e0c0a94bc024c01e8ac10e3eb183d2ae816445b0924f34f74e41ba28ca49d6d992923a4ea4f800d59d038ae914cc4935a8f8d2b0a274cc943bcefe8ee2b75c4ee6123ab54f1cc3286e8d2e2ef604",
+     "system_time": 1794700000003,
+     "ops": [],
+     "action": "REPLY_EXPIRED",
+     "reason": "EXPIRED",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000003,
+      "time_floor_own": null,
+      "err_throttle": 1794700000003,
+      "messages": 0
+     }
+    },
+    {
+     "label": "expired again: ERR_THROTTLED",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b30002e4a1dc33146fcfada4d99e279df1bc73000001a1b86836ff007ef10a554f1c1d80026efd0e31d4b8228438c3c5f92030587fe78cffc5ab0f67c0e2da3ebd50923fcaca9f1fba6be76f10c188b6096ffe35f77699f4beb96d1cbe40f676d71060e45da9afed0ffec6a264a6450004",
+     "system_time": 1794700000004,
+     "ops": [],
+     "action": "DROP",
+     "reason": "ERR_THROTTLED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000004,
+      "time_floor_own": null,
+      "err_throttle": 1794700000003,
+      "messages": 0
+     }
+    },
+    {
+     "label": "future: FUTURE",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b3000253d51ba41f4d1ce123b7435f5bed9c8d000001a1dc794ee6007ef10a554f5f77603d86722d3499f71f2449c18e518fa3e52ee953eafaca81c7e41e360300bec4b85be58ebb8fe8a229c5a9a39b531ab3b8eaf8533c69fed611a4a3a378031a3f81f194fa622015970c4b53c24701",
+     "system_time": 1794700000005,
+     "ops": [],
+     "action": "DROP",
+     "reason": "FUTURE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000004,
+      "time_floor_own": null,
+      "err_throttle": 1794700000003,
+      "messages": 0
+     }
+    },
+    {
+     "label": "bad signature",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b30002df86c0c77c9d028fc36d5348c3206d4c000001a1dc74bb00007ef10a554fad96d36d326c31a366367c61f7f9d00c82eebf040b502ab8024502909127c662e600d1499288b7908f64d4b8f074fa323a6615b9bbad9f126e26761a079f47d1fcc271f89ce5fb9fac57a20a7e52060c",
+     "system_time": 1794700000006,
+     "ops": [],
+     "action": "DROP",
+     "reason": "BAD_SIGNATURE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000004,
+      "time_floor_own": null,
+      "err_throttle": 1794700000003,
+      "messages": 0
+     }
+    },
+    {
+     "label": "malformed",
+     "fn": "check",
+     "data": "0200a0aaa45df427e160",
+     "system_time": 1794700000007,
+     "ops": [],
+     "action": "DROP",
+     "reason": "MALFORMED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000004,
+      "time_floor_own": null,
+      "err_throttle": 1794700000003,
+      "messages": 0
+     }
+    },
+    {
+     "label": "check does not touch the pre-key or the epoch: init ok",
+     "fn": "check",
+     "data": "0200a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da289f4d8d30857e6db76d5bffac6dfc4b30001bb83bfaa6c50c33cd0f637d2dd07be5e000001a1dc74bb000100000001d2a10727f56746edd3c3199ea08cbefe80c8711955e6ca95acf177ff4ba23054a0230a1d2893583cba67faa02495144f507b01b4acf006fb2b6dced731ba083a80ec5e1e069f4ef12487f72ab0e492e76f919db5b7c4fb46946d35f75d1db72873213e7d890f49bcb48276fde09b01a4116158c30c",
+     "system_time": 1794700000008,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "a0aaa45df427e1604ddf69cb491b129cd2e944552747557438b975bd5c537da2",
+       "key_id": "00000001",
+       "sk": "5edab47ee55361e796d3d3ee11f163734e26e5280ac2b16f4548ecad7b1a9415"
+      }
+     ],
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000008,
+      "time_floor_own": null,
+      "err_throttle": 1794700000003,
+      "messages": 0
+     }
+    }
+   ]
+  }
+ ]
+}

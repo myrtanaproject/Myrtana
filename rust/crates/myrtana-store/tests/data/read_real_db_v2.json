@@ -1,0 +1,449 @@
+{
+  "base_db": {
+    "default_dir": "C:/Users/rdp/AppData/Local/Temp/claude/7ea0715a08828a51/23ce4c13-8212-4563-a555-38bea2195c53/scratchpad",
+    "env_var": "MYRTANA_REAL_DB",
+    "file": "read_real_v2.sqlite",
+    "reproducible_bytewise": true,
+    "sha256": "c89ab1d4eca8409cfae13fdc653aeb94c7cc9a68b238409c1a931014876f4b9f",
+    "sha256_clean_before_raw_sql": "9da859f57f15c4e9a5964ec22e7e3fb23ea27d264cb5333a240f4ca5b423779c",
+    "sha256_unchanged_by_python_open": true,
+    "size": 159744,
+    "size_clean": 159744
+  },
+  "cases": [
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "prekeys_row_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "e59747b094120dbc599528cf970a361a0c6804deedb178a6d445be777e5fcc13",
+      "raw sqlite3 SQL": "UPDATE prekeys SET row_mac = X'084fcde01ea08859e53b80f8a850d6367836def649457c31be58bb3bda973f24' WHERE contact_id = X'95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9' AND key_id = X'00000001'",
+      "row_mac_table": "prekeys",
+      "sha256_unchanged_by_python_open": true,
+      "text": "row MAC does not match (rows: 1)",
+      "what": "MAC of a prekeys row (byte 0 of row_mac flipped)"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "alice_pool_row_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "c9c697af24670fabb261d98b569a68dc0f9848aff23bcb6c870dba1272a089e5",
+      "raw sqlite3 SQL": "UPDATE alice_pool SET row_mac = X'0dc0c72ce5e07ad9f1a2f5f63f0597b00ba9bc71079ea0a16e114914b28f70d4' WHERE contact_id = X'95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9' AND key_id = X'00000000'",
+      "row_mac_table": "alice_pool",
+      "sha256_unchanged_by_python_open": true,
+      "text": "MAC of an Alice's pool row does not match (rows: 1)",
+      "what": "MAC of an alice_pool row (byte 0 of row_mac flipped)"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "epoch_keys_row_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "744ece5a8924f66e2de1ba2bf4ddc25f9d5bad5c3b2c56c0c2a39cbfef9149ae",
+      "raw sqlite3 SQL": "UPDATE epoch_keys SET row_mac = X'f0cd60dfd0d7dd751666bb963e6a3732df0d4ef3320ce9daee06727a90bd6693' WHERE contact_id = X'95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9' AND epoch_id = X'ebaeba255548cd6f445c25ebe4b22770'",
+      "row_mac_table": "epoch_keys",
+      "sha256_unchanged_by_python_open": true,
+      "text": "row_mac epoch_keys does not match (rows: 1)",
+      "what": "MAC of an epoch_keys row (byte 0 of row_mac flipped)"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "send_queue_row_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "856a364d4c36f1c786baada2fa5ab08f714fd4f970b6d27782317d28f03a07d8",
+      "raw sqlite3 SQL": "UPDATE send_queue SET row_mac = X'ed6f36c4bb6e4026cfd1d93dd70e23f3438bbe661465925b853a812a9d8d872e' WHERE contact_id = X'95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9' AND msg_id = X'b973a36f73e48fddc1e2f7912a5031e3'",
+      "row_mac_table": "send_queue",
+      "sha256_unchanged_by_python_open": true,
+      "text": "send queue row MAC does not match (rows: 1)",
+      "what": "MAC of a send_queue row (byte 0 of row_mac flipped)"
+    },
+    {
+      "events_at_open": [
+        {
+          "code": "STORE_INTEGRITY_FAILED",
+          "table": "contacts"
+        },
+        {
+          "code": "STORE_INTEGRITY_FAILED",
+          "table": "contacts"
+        }
+      ],
+      "name": "contacts_row_mac_event",
+      "outcome": "opened",
+      "python_sha256_after_sql_not_comparable": "7a585512f0baac31d235655a244729cd35edb227ad3f045edd034b8d89228015",
+      "raw sqlite3 SQL": "UPDATE contacts SET display_name = X'839cb4a19d8dc3de9e84771aba5a629dc31b8a3a62c1385ffcfd154ff899ffd3942129fe5468' WHERE ik = X'9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c'",
+      "sha256_unchanged_by_python_open": true,
+      "what": "MAC of a contacts row: the other contact (IK1) is made bad as well, so two rows are bad (display_name byte 0 flipped; an event per row, not a refusal)"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "prekeys_state_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "188c69ddf2c4b916452ec97579952854f097515212175c005596b8ceab1ed900",
+      "raw sqlite3 SQL": "UPDATE meta SET value = X'6b4a3f0214184346e4d0fb5a7caec81bb29a1c188ef946d02f3d8976d2e19df6' WHERE name = 'prekeys_state_mac'",
+      "row_mac_table": "prekeys",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of the prekey table does not match",
+      "what": "state MAC of prekeys (byte 0 of the meta value flipped)"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "alice_pool_state_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "e414aacf5d52a1cba7019c57100d5001366dbec3c049b0c8d57133e175ab76d0",
+      "raw sqlite3 SQL": "UPDATE meta SET value = X'793e9911cc749f2d5c4af333131e886f471c2271dbcb6fa324d7d091a19c7b85' WHERE name = 'alice_pool_state_mac'",
+      "row_mac_table": "alice_pool",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of Alice's pool table does not match",
+      "what": "state MAC of alice_pool"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "epoch_keys_state_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "37468e19c939724ce8c6c63ad13b858727820c95e35ecff0c0ceb0c65ff8e759",
+      "raw sqlite3 SQL": "UPDATE meta SET value = X'7d0ab16a5ea0eec533b13b8bb6d09a6fd1c45e0061adaa12687de10d99b49980' WHERE name = 'epoch_keys_state_mac'",
+      "row_mac_table": "epoch_keys",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of the epoch table does not match",
+      "what": "state MAC of epoch_keys"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "send_queue_state_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "10e7d047b7d85a057732bc0c1b4ab5c6775f0e41c967ad0e9833d495aaec2899",
+      "raw sqlite3 SQL": "UPDATE meta SET value = X'd2af41e0814ef94366381b7b6b1a2594c6d657152012fe61b52aeb8f5520ff5f' WHERE name = 'send_queue_state_mac'",
+      "row_mac_table": "send_queue",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of the send queue does not match",
+      "what": "state MAC of send_queue"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "contacts_state_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "7e37b40794800503089069eec0fa2aff69b3b26960e903432af4fc1398a5831d",
+      "raw sqlite3 SQL": "UPDATE meta SET value = X'8755746f7ac257c860c45f5951717d67096bdd2c6b5721ffbb8080b5a719e2f3' WHERE name = 'contacts_state_mac'",
+      "row_mac_table": "contacts",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of the address book does not match",
+      "what": "state MAC of contacts"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "pending_hard_reset_state_mac",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "2d3f6ff09bb52ec1a26b14156265f44d85836b3866c62596340d751cd8179a01",
+      "raw sqlite3 SQL": "UPDATE meta SET value = X'e1e6ddc8b993396cc529f964eb9f0c3eda2ecc39111fee6b0f1045f917b16f31' WHERE name = 'state_mac.pending_hard_reset'",
+      "row_mac_table": "pending_hard_reset",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of the pending_hard_reset table does not match",
+      "what": "state MAC of pending_hard_reset"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "prekeys_state_mac_absent",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "2a0292b9289bb6db689854b147d46b93d81c16bc764a492261be077dbc4f2611",
+      "raw sqlite3 SQL": "DELETE FROM meta WHERE name = 'prekeys_state_mac'",
+      "row_mac_table": "prekeys",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of the prekey table does not match",
+      "what": "meta row prekeys_state_mac deleted"
+    },
+    {
+      "class": "RowMacError",
+      "events_at_open": [
+        "STORE_INTEGRITY_FAILED"
+      ],
+      "name": "contacts_state_mac_absent",
+      "outcome": "refused",
+      "python_sha256_after_sql_not_comparable": "71001f44685a19e97ea021da884b1fe2b5df4113b2def0c0e860d6f4f27d7797",
+      "raw sqlite3 SQL": "DELETE FROM meta WHERE name = 'contacts_state_mac'",
+      "row_mac_table": "contacts",
+      "sha256_unchanged_by_python_open": true,
+      "text": "state MAC of the address book is missing",
+      "what": "meta row contacts_state_mac deleted"
+    }
+  ],
+  "created_via_api": {
+    "alice_pool": "alice_store_pool x2 (100 keys each), alice_take_available_in_tx, alice_deprecate_available",
+    "bob_cooldown": "bob_cooldown_put",
+    "contacts": "address_book_add x2",
+    "epoch_keys": "epoch_put x4 (one row rewritten, ver 2)",
+    "err_throttle": "err_throttle_put",
+    "messages": "messages_put x3, messages_set_status",
+    "meta": "create (with node_seeds)",
+    "msg_id_cache": "msg_id_insert",
+    "nonce_cache": "nonce_cache_insert",
+    "not_filled_by_api": [],
+    "outbound_pending": "outbound_insert",
+    "pending_hard_reset": "pending_hard_reset_put",
+    "pending_requests": "pending_insert x2",
+    "prekeys": "put_prekey x4, set_status, mark_prekey_used",
+    "rejected_contacts": "rejected_put",
+    "send_queue": "send_queue_insert x3, send_queue_expire",
+    "time_floor": "floor_advance"
+  },
+  "description": "Expected results of opening a real Python keystore (format 2, made by crypto/v2/storage.py through its API; task 209, 4.3-b). The base is a file outside the repository (scratch): the SHA-256 below identifies it. The password is a test constant of the test, not stored here.",
+  "generator": {
+    "file": "gen_read_db_v2.py",
+    "python": "3.14.7",
+    "random": "os.urandom replaced by SHA-256(counter) generator; salt fixed",
+    "storage_py": "C:/Share/claude/myrtana_pub/crypto/v2"
+  },
+  "meta_row_lengths": {
+    "alice_pool_state_mac": 32,
+    "contacts_state_mac": 32,
+    "epoch_keys_state_mac": 32,
+    "format_version": 1,
+    "kek_salt": 16,
+    "meta_mac": 32,
+    "node_seed_blob": 92,
+    "prekeys_state_mac": 32,
+    "send_queue_state_mac": 32,
+    "state_mac.pending_hard_reset": 32
+  },
+  "open_base": {
+    "contacts_rejected_rows": 1,
+    "events_at_open": [
+      {
+        "code": "STORE_INTEGRITY_FAILED",
+        "table": "contacts"
+      }
+    ],
+    "outcome": "opened"
+  },
+  "python_reads": {
+    "address_book_list": [
+      {
+        "added_at_ms": 1700000000000,
+        "display_name": "Alice-test",
+        "ik": "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c",
+        "onion_address": "c6z7qxljnkvze2bgfvd57hj224f5ngw4bbsa2xetzgyq6efg5i7eabqd.onion"
+      }
+    ],
+    "alice_count": {
+      "95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9": {
+        "AVAILABLE": 0,
+        "DEPRECATED": 100,
+        "USED": 0,
+        "all": 100
+      },
+      "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c": {
+        "AVAILABLE": 99,
+        "DEPRECATED": 0,
+        "USED": 1,
+        "all": 100
+      }
+    },
+    "epoch": [
+      {
+        "ck_len": 32,
+        "contact": "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c",
+        "epoch_id": "c9d1a8b6ec24b57ce7cbe8b44e63161a",
+        "last_active_ms": 1700000002000,
+        "last_msg_index": 5
+      },
+      {
+        "ck_len": 32,
+        "contact": "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c",
+        "epoch_id": "22c63b0583925461c6103b360a62d196",
+        "last_active_ms": 1700000001000,
+        "last_msg_index": 3
+      },
+      {
+        "ck_len": 32,
+        "contact": "95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9",
+        "epoch_id": "ebaeba255548cd6f445c25ebe4b22770",
+        "last_active_ms": 1700000001000,
+        "last_msg_index": 1
+      }
+    ],
+    "events_during_reads": [
+      "STORE_INTEGRITY_FAILED"
+    ],
+    "list_contacts_with_prekeys": [
+      "95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9",
+      "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c"
+    ],
+    "message_text_len": {
+      "e8aa8c3cd63b3c374062ad5e8a1e6570": 25
+    },
+    "messages_list": {
+      "95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9": [
+        {
+          "direction": "IN",
+          "msg_id": "ad30f671f068afd7d53ee7ba2185024b",
+          "status": "RECEIVED",
+          "ts_ms": 1700000002000
+        }
+      ],
+      "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c": [
+        {
+          "direction": "OUT",
+          "msg_id": "ebcdbdb0169b28530a180f0eb608a146",
+          "status": "DELIVERED",
+          "ts_ms": 1700000001000
+        },
+        {
+          "direction": "IN",
+          "msg_id": "e8aa8c3cd63b3c374062ad5e8a1e6570",
+          "status": "RECEIVED",
+          "ts_ms": 1700000000000
+        }
+      ]
+    },
+    "node_seeds_lens": [
+      32,
+      32
+    ],
+    "pending_hard_reset": [
+      {
+        "created_at_ms": 1700000000000,
+        "expires_at_ms": 1700000003000,
+        "ik_a": "456013411057ba9d0e9fa0b269b365441265d6ba6ebe6ae73ca668d39957a4e5",
+        "nonce_a_len": 32,
+        "received_at_ms": 1700000001000,
+        "request_len": 171
+      }
+    ],
+    "prekeys": {
+      "95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9": [
+        {
+          "deprecated_at_ms": null,
+          "key_id": "00000001",
+          "private_key_len": 32,
+          "status": "ACTIVE"
+        }
+      ],
+      "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c": [
+        {
+          "deprecated_at_ms": null,
+          "key_id": "00000001",
+          "private_key_len": 32,
+          "status": "ACTIVE"
+        },
+        {
+          "deprecated_at_ms": 1700000001000,
+          "key_id": "00000002",
+          "private_key_len": 32,
+          "status": "DEPRECATED"
+        },
+        {
+          "deprecated_at_ms": null,
+          "key_id": "00000003",
+          "private_key_len": 32,
+          "status": "USED"
+        }
+      ]
+    },
+    "send_queue": {
+      "95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9": [
+        {
+          "created_at_ms": 1700000002000,
+          "msg_id": "b973a36f73e48fddc1e2f7912a5031e3",
+          "status": "WAITING_KEYS"
+        }
+      ],
+      "9f326985d7e07fac628d4fcfc92641a48df807ac8575553803bddc3a62e6754c": [
+        {
+          "created_at_ms": 1700000000000,
+          "msg_id": "0a9196b761982804036a668890f1a04d",
+          "status": "WAITING_KEYS"
+        },
+        {
+          "created_at_ms": 1700000001000,
+          "msg_id": "8b83380cda39236d6b1c7258e2c43c46",
+          "status": "EXPIRED"
+        }
+      ]
+    },
+    "send_queue_waiting_payload_len": {
+      "0a9196b761982804036a668890f1a04d": 18,
+      "b973a36f73e48fddc1e2f7912a5031e3": 20
+    },
+    "time_floor": 1700000002000
+  },
+  "raw sqlite3 SQL (base)": [
+    {
+      "purpose": "one bad contact row (display_name ciphertext of the contact IK2, byte 0 flipped; row_mac and contacts_state_mac untouched)",
+      "sql": "UPDATE contacts SET display_name = X'c06b3c12d5addfd59b961b4eb3f7fe65e7027d503f5561e16a7d69744817a2528bb28d1a' WHERE ik = X'95326827b3ef7397fd72605c0c03e5f936068724e1079ce06c0fed5005ab67f9'"
+    }
+  ],
+  "status_counts": {
+    "alice_pool": {
+      "AVAILABLE": 99,
+      "DEPRECATED": 100,
+      "USED": 1
+    },
+    "messages": {
+      "IN": 2,
+      "OUT": 1
+    },
+    "prekeys": {
+      "ACTIVE": 2,
+      "DEPRECATED": 1,
+      "USED": 1
+    },
+    "send_queue": {
+      "EXPIRED": 1,
+      "WAITING_KEYS": 2
+    }
+  },
+  "summary": {
+    "cases": 13,
+    "opened": 1,
+    "refusals": 12
+  },
+  "table_row_counts": {
+    "alice_pool": 200,
+    "bob_cooldown": 1,
+    "contacts": 2,
+    "epoch_keys": 3,
+    "err_throttle": 1,
+    "messages": 3,
+    "meta": 10,
+    "msg_id_cache": 1,
+    "nonce_cache": 1,
+    "outbound_pending": 1,
+    "pending_hard_reset": 1,
+    "pending_requests": 2,
+    "prekeys": 4,
+    "rejected_contacts": 1,
+    "send_queue": 3,
+    "time_floor": 1
+  }
+}

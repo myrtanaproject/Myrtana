@@ -1,0 +1,32 @@
+[package]
+name = "myrtana-core"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Task 192: the real Ed25519 verifier for `myrtana-wire::verify` (adapter in `ed25519.rs`).
+# `myrtana-wire` itself does not depend on `myrtana-crypto`.
+myrtana-crypto = { version = "2.0.0", path = "../myrtana-crypto" }
+myrtana-wire = { version = "2.0.0", path = "../myrtana-wire" }
+# Task 238 (steps 8.1-8.2): the command handlers of the core. The dispatcher, `Peer` and the
+# window role check are `myrtana-ipc` (task 236); the card, the node-thread functions of the card
+# import and the TOFU queue are `myrtana-proto`; the store is `myrtana-store`. Workspace crates:
+# no new crate in the lock file.
+myrtana-ipc = { version = "2.0.0", path = "../myrtana-ipc" }
+myrtana-proto = { version = "2.0.0", path = "../myrtana-proto" }
+myrtana-store = { version = "2.0.0", path = "../myrtana-store" }
+# Task 238: the password and the mnemonic in `Zeroizing`; NFKD of the mnemonic of restore_node
+# (`_canonical_mnemonic`). The versions already used by `myrtana-crypto` (in the lock file).
+zeroize = "1"
+unicode-normalization = "0.1.24"
+# Task 239: the network of the open node (`TorNode`, `SocksTor`, `OnionListener`, the `Route`
+# of the listener). Workspace crate: no new crate in the lock file.
+myrtana-tor = { version = "2.0.0", path = "../myrtana-tor" }
+# Task 240 (step 8.3): the IK seed of the open node is pinned in memory (`memlock.lock` at the
+# opening, `unlock` at the closing). Workspace crate: no new crate in the lock file.
+myrtana-memlock = { version = "2.0.0", path = "../myrtana-memlock" }
+# Task 242b: the DIGEST (SHA-256) of the contacts file (`contacts_file.py`). The version already
+# used by `myrtana-crypto` and `myrtana-store` (in the lock file): no new crate.
+sha2 = "0.10"

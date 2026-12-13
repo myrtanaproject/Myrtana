@@ -1,0 +1,222 @@
+{
+ "source": "crypto/v2/storage.py",
+ "refusals": [
+  {
+   "class": "StorageVersionError (subclass of CorruptedStoreError)",
+   "text": "storage version changed, create a new node",
+   "line": 252,
+   "raise_line": 1620,
+   "note": "meta.format_version in 1..FORMAT_VERSION-1"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "metadata: unknown format version",
+   "line": 1622,
+   "raise_line": 1622,
+   "note": "format_version byte not 1.. and != 2"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "metadata cannot be read",
+   "line": 1610,
+   "raise_line": 1610,
+   "note": "sqlite3.DatabaseError on SELECT meta; also 1738,1947,2148,2577,3189,3549"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "metadata: invalid form",
+   "line": 1617,
+   "raise_line": 1617,
+   "note": "format_version/kek_salt/meta_mac absent or wrong type/length"
+  },
+  {
+   "class": "WrongPasswordError",
+   "text": "password does not match or the metadata was changed",
+   "line": 1628,
+   "raise_line": 1628,
+   "note": "meta_mac mismatch"
+  },
+  {
+   "class": "RowMacError(table=contacts)",
+   "text": "state MAC of the address book is missing",
+   "line": 3551,
+   "raise_line": 3551,
+   "note": "no contacts_state_mac row"
+  },
+  {
+   "class": "RowMacError(table=contacts)",
+   "text": "state MAC of the address book does not match",
+   "line": 3556,
+   "raise_line": 3556,
+   "note": "value mismatch"
+  },
+  {
+   "class": "RowMacError(table=prekeys)",
+   "text": "state MAC of the prekey table does not match",
+   "line": 1743,
+   "raise_line": 1743,
+   "note": "also covers absent row"
+  },
+  {
+   "class": "RowMacError(table=prekeys)",
+   "text": "state MAC of the prekey table is missing",
+   "line": 1750,
+   "raise_line": 1750,
+   "note": "write path only, not open"
+  },
+  {
+   "class": "RowMacError(table=prekeys)",
+   "text": "row MAC does not match (rows: {bad})",
+   "line": 1694,
+   "raise_line": 1694,
+   "note": "f-string"
+  },
+  {
+   "class": "RowMacError(table=alice_pool)",
+   "text": "state MAC of Alice's pool table does not match",
+   "line": 2153,
+   "raise_line": 2153,
+   "note": ""
+  },
+  {
+   "class": "RowMacError(table=alice_pool)",
+   "text": "MAC of an Alice's pool row does not match (rows: {bad})",
+   "line": 2175,
+   "raise_line": 2175,
+   "note": "f-string"
+  },
+  {
+   "class": "RowMacError(table=epoch_keys)",
+   "text": "state MAC of the epoch table does not match",
+   "line": 2582,
+   "raise_line": 2582,
+   "note": ""
+  },
+  {
+   "class": "RowMacError(table=epoch_keys)",
+   "text": "row_mac epoch_keys does not match (rows: {bad})",
+   "line": 2603,
+   "raise_line": 2603,
+   "note": "f-string"
+  },
+  {
+   "class": "RowMacError(table=send_queue)",
+   "text": "state MAC of the send queue is missing",
+   "line": 3191,
+   "raise_line": 3191,
+   "note": "open path"
+  },
+  {
+   "class": "RowMacError(table=send_queue)",
+   "text": "state MAC of the send queue does not match",
+   "line": 3197,
+   "raise_line": 3197,
+   "note": ""
+  },
+  {
+   "class": "RowMacError(table=send_queue)",
+   "text": "send queue row MAC does not match (rows: {bad})",
+   "line": 3160,
+   "raise_line": 3160,
+   "note": "f-string"
+  },
+  {
+   "class": "RowMacError(table=pending_hard_reset)",
+   "text": "state MAC of the pending_hard_reset table does not match",
+   "line": 1953,
+   "raise_line": 1953,
+   "note": ""
+  },
+  {
+   "class": "RowMacError(table=pending_hard_reset)",
+   "text": "pending_hard_reset row MAC does not match (rows: {bad})",
+   "line": 1941,
+   "raise_line": 1941,
+   "note": "f-string"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "pending_hard_reset table cannot be read or has no row_mac/ver",
+   "line": 1912,
+   "raise_line": 1913,
+   "note": "layout, phr"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "protocol table is missing",
+   "line": 1669,
+   "raise_line": 1669,
+   "note": "layout"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "protocol table column is missing",
+   "line": 1672,
+   "raise_line": 1672,
+   "note": "layout (only missing columns refused; extra columns allowed)"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "database schema cannot be read",
+   "line": 1674,
+   "raise_line": 1674,
+   "note": "layout; also 1899,2094,2540,3124,3453,3466"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "address book: unsupported table format version",
+   "line": 3510,
+   "raise_line": 3510,
+   "note": "contacts without onion_index"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "conversation: unsupported table format version",
+   "line": 3819,
+   "raise_line": 3819,
+   "note": "messages columns"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "prekey table cannot be read",
+   "line": 1685,
+   "raise_line": 1685,
+   "note": ""
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "address book table cannot be read",
+   "line": 3519,
+   "raise_line": 3519,
+   "note": ""
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "send queue table cannot be read",
+   "line": 3157,
+   "raise_line": 3157,
+   "note": ""
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "epoch table cannot be read",
+   "line": 2563,
+   "raise_line": 2563,
+   "note": "also 2597"
+  },
+  {
+   "class": "CorruptedStoreError",
+   "text": "Alice's pool table cannot be read",
+   "line": 2134,
+   "raise_line": 2134,
+   "note": "also 2168"
+  },
+  {
+   "class": "StorageError",
+   "text": "storage file not found",
+   "line": 1603,
+   "raise_line": 1603,
+   "note": "not integrity"
+  }
+ ]
+}

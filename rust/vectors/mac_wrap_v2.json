@@ -1,0 +1,628 @@
+{
+  "description": "MAC strings and wrappers of keystore format 2, computed by crypto/v2/storage.py on fixed inputs. The AEAD vectors aead.epoch_keys / aead.send_queue use a FIXED nonce (os.urandom monkeypatched in the generator) ONLY FOR THE VECTORS; in KeyStore the nonce is random. 'ciphertext' and 'payload' inputs of the older row_mac vectors are arbitrary fixed bytes. Integers are decimal; bytes are hex; null = None.",
+  "fixed_inputs": {
+    "aead_nonce_queue": "d0d1d2d3d4d5d6d7d8d9dadb",
+    "epoch_id": "909192939495969798999a9b9c9d9e9f",
+    "ik_s": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "key_id": "01020304",
+    "msg_id": "707172737475767778797a7b7c7d7e7f",
+    "nonce": "c0c1c2c3c4c5c6c7c8c9cacb",
+    "nonce_fixed_for_vectors_only": "true",
+    "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf"
+  },
+  "vectors": [
+    {
+      "inputs": {},
+      "name": "WRAP_INFO_EPOCH",
+      "output": "65706f63682d7772617000",
+      "output_len": 11,
+      "source": "storage.py:290"
+    },
+    {
+      "inputs": {},
+      "name": "WRAP_INFO_QUEUE",
+      "output": "71756575652d7772617000",
+      "output_len": 11,
+      "source": "storage.py:291"
+    },
+    {
+      "inputs": {},
+      "name": "LABEL_WRAP",
+      "output": "6d797274616e612d76322d6b657973746f72652d777261702d7631",
+      "output_len": 27,
+      "source": "storage.py:287"
+    },
+    {
+      "inputs": {},
+      "name": "LABEL_MAC",
+      "output": "6d797274616e612d76322d6b657973746f72652d6d61632d7631",
+      "output_len": 26,
+      "source": "storage.py:292"
+    },
+    {
+      "inputs": {},
+      "name": "INFO_STATUS_MAC",
+      "output": "7374617475732d6d61632d7631",
+      "output_len": 13,
+      "source": "storage.py:293"
+    },
+    {
+      "inputs": {},
+      "name": "INFO_META_MAC",
+      "output": "6d6574612d6d61632d7631",
+      "output_len": 11,
+      "source": "storage.py:294"
+    },
+    {
+      "inputs": {},
+      "name": "INFO_INTEGRITY_MAC",
+      "output": "696e746567726974792d6d61632d7632",
+      "output_len": 16,
+      "source": "storage.py:364"
+    },
+    {
+      "inputs": {},
+      "name": "AAD_PREFIX",
+      "output": "6d797274616e612d76322d6b657973746f72652d626c6f62",
+      "output_len": 24,
+      "source": "storage.py:295"
+    },
+    {
+      "inputs": {},
+      "name": "ROW_MAC_PREFIX",
+      "output": "6d797274616e612d76322d6b657973746f72652d726f77",
+      "output_len": 23,
+      "source": "storage.py:296"
+    },
+    {
+      "inputs": {},
+      "name": "STATE_MAC_PREFIX",
+      "output": "6d797274616e612d76322d6b657973746f72652d7072656b6579732d7374617465",
+      "output_len": 33,
+      "source": "storage.py:297"
+    },
+    {
+      "inputs": {},
+      "name": "ALICE_ROW_MAC_PREFIX",
+      "output": "6d797274616e612d76322d616c6963652d706f6f6c2d726f77",
+      "output_len": 25,
+      "source": "storage.py:300"
+    },
+    {
+      "inputs": {},
+      "name": "ALICE_STATE_MAC_PREFIX",
+      "output": "6d797274616e612d76322d616c6963652d706f6f6c2d7374617465",
+      "output_len": 27,
+      "source": "storage.py:301"
+    },
+    {
+      "inputs": {},
+      "name": "EPOCH_ROW_MAC_PREFIX",
+      "output": "6d797274616e612d76322d65706f63682d726f77",
+      "output_len": 20,
+      "source": "storage.py:303"
+    },
+    {
+      "inputs": {},
+      "name": "EPOCH_STATE_MAC_PREFIX",
+      "output": "6d797274616e612d76322d65706f63682d7374617465",
+      "output_len": 22,
+      "source": "storage.py:304"
+    },
+    {
+      "inputs": {},
+      "name": "SEND_QUEUE_ROW_MAC_PREFIX",
+      "output": "6d797274616e612d76322d73656e642d71756575652d726f77",
+      "output_len": 25,
+      "source": "storage.py:307"
+    },
+    {
+      "inputs": {},
+      "name": "SEND_QUEUE_STATE_MAC_PREFIX",
+      "output": "6d797274616e612d76322d73656e642d71756575652d7374617465",
+      "output_len": 27,
+      "source": "storage.py:308"
+    },
+    {
+      "inputs": {},
+      "name": "CONTACTS_ROW_MAC_PREFIX",
+      "output": "6d797274616e612d76322d636f6e74616374732d726f77",
+      "output_len": 23,
+      "source": "storage.py:310"
+    },
+    {
+      "inputs": {},
+      "name": "CONTACTS_STATE_MAC_PREFIX",
+      "output": "6d797274616e612d76322d636f6e74616374732d7374617465",
+      "output_len": 25,
+      "source": "storage.py:311"
+    },
+    {
+      "inputs": {},
+      "name": "META_MAC_PREFIX",
+      "output": "6d797274616e612d76322d6b657973746f72652d6d657461",
+      "output_len": 24,
+      "source": "storage.py:359"
+    },
+    {
+      "inputs": {},
+      "name": "INTEGRITY_ROW_PREFIX",
+      "output": "6d797274616e612d76322d726f77",
+      "output_len": 14,
+      "source": "storage.py:365"
+    },
+    {
+      "inputs": {},
+      "name": "INTEGRITY_STATE_PREFIX",
+      "output": "6d797274616e612d76322d7374617465",
+      "output_len": 16,
+      "source": "storage.py:366"
+    },
+    {
+      "inputs": {},
+      "name": "PHR_TAG",
+      "output": "70656e64696e675f686172645f7265736574",
+      "output_len": 18,
+      "source": "storage.py:367"
+    },
+    {
+      "inputs": {
+        "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "name": "status_mac_key",
+      "output": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+      "output_len": 32,
+      "source": "storage.py:813 derive_mac_keys (item 0)"
+    },
+    {
+      "inputs": {
+        "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "name": "meta_mac_key",
+      "output": "ce5c001f832ce1b2fac43ed860dff58c2987a521982130cb467c9e9ecf19a207",
+      "output_len": 32,
+      "source": "storage.py:813 derive_mac_keys (item 1)"
+    },
+    {
+      "inputs": {
+        "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "name": "integrity_mac_key",
+      "output": "6f3399e05f2d11c9a19c0d277cec9e45924a4c03b63c8b0e04c3eeca92300052",
+      "output_len": 32,
+      "source": "storage.py:959 derive_integrity_mac_key"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "info": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f01020304",
+        "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "key_id": "01020304"
+      },
+      "name": "prekeys_wrapper",
+      "output": "474faf7b5f27aa74afd4f96b286338db4f231611b03513d38e274c7cc7f26250",
+      "output_len": 32,
+      "source": "storage.py:802 derive_wrapper"
+    },
+    {
+      "inputs": {
+        "epoch_id": "909192939495969798999a9b9c9d9e9f",
+        "ik_s": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "info": "65706f63682d7772617000404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f909192939495969798999a9b9c9d9e9f",
+        "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "name": "epoch_wrapper",
+      "output": "540f6ee16abaa4d2260756c2dd394a08d1eb9da77a046f22b9397095a39e5e60",
+      "output_len": 32,
+      "source": "storage.py:870 epoch_wrapper"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "info": "71756575652d7772617000404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f707172737475767778797a7b7c7d7e7f",
+        "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "msg_id": "707172737475767778797a7b7c7d7e7f"
+      },
+      "name": "send_queue_wrapper",
+      "output": "1d9b453f28a4bef9da50bddb3285828dda6f464dbcd7ead94a8ee7d5653ec435",
+      "output_len": 32,
+      "source": "storage.py:1033 derive_send_queue_wrapper"
+    },
+    {
+      "inputs": {
+        "epoch_id": "707172737475767778797a7b7c7d7e7f",
+        "ik_s": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "info": "65706f63682d7772617000404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f707172737475767778797a7b7c7d7e7f",
+        "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "name": "epoch_wrapper_same_id_as_queue",
+      "output": "0e076f57a41bd3ca7521c81822305efc61b32ee1b1270a366f2da76900668b69",
+      "output_len": 32,
+      "source": "storage.py:870 epoch_wrapper (epoch_id := msg_id)"
+    },
+    {
+      "inputs": {
+        "msg_id": "707172737475767778797a7b7c7d7e7f"
+      },
+      "name": "send_queue_aad",
+      "output": "6d797274616e612d76322d6b657973746f72652d626c6f6201707172737475767778797a7b7c7d7e7f",
+      "output_len": 41,
+      "source": "storage.py:1046 _send_queue_aad"
+    },
+    {
+      "inputs": {
+        "key_id": "01020304"
+      },
+      "name": "prekeys_aad",
+      "output": "6d797274616e612d76322d6b657973746f72652d626c6f620101020304",
+      "output_len": 29,
+      "source": "storage.py:1027 _aad"
+    },
+    {
+      "inputs": {
+        "argon2_m_kib": 65536,
+        "argon2_p": 4,
+        "argon2_t": 3,
+        "argon2_version": 19,
+        "kek_len": 32,
+        "meta_mac_key": "ce5c001f832ce1b2fac43ed860dff58c2987a521982130cb467c9e9ecf19a207",
+        "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+        "version": 2
+      },
+      "name": "meta_mac",
+      "output": "b4570a8cee697f751e1ffcbf7b3a30049c001f538a8ae9849facbc0a59f9852f",
+      "output_len": 32,
+      "source": "storage.py:948 meta_mac"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "deprecated_at_ms": null,
+        "key_id": "01020304",
+        "status": "ACTIVE",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "used_at_ms": null,
+        "ver": 1
+      },
+      "name": "row_mac.prekeys.active",
+      "output": "0977373b2cc7454f19130e2339cd5f82291bd6c7c44837a06d3f31ea53114ec3",
+      "output_len": 32,
+      "source": "storage.py:825 row_mac"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "deprecated_at_ms": 1700000001234,
+        "key_id": "01020304",
+        "status": "USED",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "used_at_ms": 1700000002345,
+        "ver": 3
+      },
+      "name": "row_mac.prekeys.used",
+      "output": "584326964fa0469224bb3b374f1581041ea810c2fdd2e56f8aba308b0b40624f",
+      "output_len": 32,
+      "source": "storage.py:825 row_mac"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "deprecated_at_ms": 1700000001234,
+        "key_id": "01020304",
+        "received_at_ms": 1700000000000,
+        "status": "DEPRECATED",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "ver": 2
+      },
+      "name": "row_mac.alice_pool.deprecated",
+      "output": "c7af18b9ec9d0048bce540b00a9960002f980b47ff4896a1abdf2f41be672333",
+      "output_len": 32,
+      "source": "storage.py:914 alice_row_mac"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "deprecated_at_ms": null,
+        "key_id": "01020304",
+        "received_at_ms": 1700000000000,
+        "status": "AVAILABLE",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "ver": 1
+      },
+      "name": "row_mac.alice_pool.available",
+      "output": "17ad539ccdfad3c4b05a17981b9d025fae21c947318c0d866f4fca45bd71a032",
+      "output_len": 32,
+      "source": "storage.py:914 alice_row_mac"
+    },
+    {
+      "inputs": {
+        "ciphertext": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "created_at_ms": 1700000000000,
+        "epoch_id": "909192939495969798999a9b9c9d9e9f",
+        "last_active_ms": 1700000001234,
+        "last_msg_index": 17,
+        "nonce": "c0c1c2c3c4c5c6c7c8c9cacb",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "ver": 4
+      },
+      "name": "row_mac.epoch_keys",
+      "output": "596044561c544a4b7bff41b7cbc4d3cdfff300bb550cb7381ab1c17750985846",
+      "output_len": 32,
+      "source": "storage.py:880 epoch_row_mac"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "created_at_ms": 1700000000000,
+        "msg_id": "707172737475767778797a7b7c7d7e7f",
+        "payload": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344454647",
+        "status": "WAITING_KEYS",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "ver": 1
+      },
+      "name": "row_mac.send_queue.waiting_keys",
+      "output": "961e1eb023ffdc2d5c9ace2ff90364c635bb366fa484e2c4a8a7f1559776d798",
+      "output_len": 32,
+      "source": "storage.py:1053 send_queue_row_mac"
+    },
+    {
+      "inputs": {
+        "contact": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "created_at_ms": 1700000000000,
+        "msg_id": "707172737475767778797a7b7c7d7e7f",
+        "payload": null,
+        "status": "EXPIRED",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "ver": 2
+      },
+      "name": "row_mac.send_queue.expired",
+      "output": "b0e0f7411d2f6c07d72c1fdc1fbaba3310cc961f61b25e026ef22f067bf5f24f",
+      "output_len": 32,
+      "source": "storage.py:1053 send_queue_row_mac"
+    },
+    {
+      "inputs": {
+        "added_at_ms": 1700000000000,
+        "ik": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "name_ct": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f8081828384858687",
+        "onion_ct": "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9",
+        "onion_index": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "ver": 1
+      },
+      "name": "row_mac.contacts",
+      "output": "9334077436c393dcc2833f0c12ed135af6b1d8249503310f82c00f4bc267d41a",
+      "output_len": 32,
+      "source": "storage.py:1244 contacts_row_mac"
+    },
+    {
+      "inputs": {
+        "created_at_ms": 1700000000000,
+        "expires_at_ms": 1700000002345,
+        "ik_a": "112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f20",
+        "integrity_mac_key": "6f3399e05f2d11c9a19c0d277cec9e45924a4c03b63c8b0e04c3eeca92300052",
+        "nonce_a": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+        "received_at_ms": 1700000001234,
+        "request": "00070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6",
+        "ver": 1
+      },
+      "name": "row_mac.pending_hard_reset",
+      "output": "81ef469c39f978c0a47b45e643a44e07d1a8703c85ea3d8a97b2dac2b5577657",
+      "output_len": 32,
+      "source": "storage.py:1006 pending_hard_reset_row_mac (-> integrity_row_mac storage.py:979)"
+    },
+    {
+      "inputs": {
+        "row_macs": [],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.prekeys.empty",
+      "output": "f315f7737872de955ee1e81ea4ae17712fe504fbf3e83784f32dd452603434ca",
+      "output_len": 32,
+      "source": "storage.py:853 state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [
+          "0977373b2cc7454f19130e2339cd5f82291bd6c7c44837a06d3f31ea53114ec3"
+        ],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.prekeys.one_row",
+      "output": "a4cc736ed8dbf3995ebe3a95aa6307764965e0521c3284775175439f6aa2517a",
+      "output_len": 32,
+      "source": "storage.py:853 state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.alice_pool.empty",
+      "output": "00b62a452cb37ca2a1af06ad4b5fe3eda7df426b43997c0b0f9989b72584f01f",
+      "output_len": 32,
+      "source": "storage.py:942 alice_state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [
+          "c7af18b9ec9d0048bce540b00a9960002f980b47ff4896a1abdf2f41be672333"
+        ],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.alice_pool.one_row",
+      "output": "63d7f1bf37925000f00d6f7d6f2e5d3e5556eafd742474a32007781a2b230630",
+      "output_len": 32,
+      "source": "storage.py:942 alice_state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.epoch_keys.empty",
+      "output": "4970fb478f1af90838e451c573b9cf9a53a238122533289dc6c731a9d27cdfb0",
+      "output_len": 32,
+      "source": "storage.py:908 epoch_state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [
+          "596044561c544a4b7bff41b7cbc4d3cdfff300bb550cb7381ab1c17750985846"
+        ],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.epoch_keys.one_row",
+      "output": "87482eeda9f8838875f9c9177606b9d3f83d785372992154e6060d646279ca4c",
+      "output_len": 32,
+      "source": "storage.py:908 epoch_state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.send_queue.empty",
+      "output": "a79fa9c20dc0c0da37c701a300374e105942cd8297d08e8a4419a83cd634a92f",
+      "output_len": 32,
+      "source": "storage.py:1093 send_queue_state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [
+          "961e1eb023ffdc2d5c9ace2ff90364c635bb366fa484e2c4a8a7f1559776d798"
+        ],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.send_queue.one_row",
+      "output": "bf1ec45bfe38d5d450d2b160b8ea71609613655e2f4e52b9429cf582b22762d9",
+      "output_len": 32,
+      "source": "storage.py:1093 send_queue_state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.contacts.empty",
+      "output": "31df0ea4dc8db1f67d1ce9b006ff59f45cc5ddcfe19d4153735c8edd49051ad4",
+      "output_len": 32,
+      "source": "storage.py:1270 contacts_state_mac"
+    },
+    {
+      "inputs": {
+        "row_macs": [
+          "9334077436c393dcc2833f0c12ed135af6b1d8249503310f82c00f4bc267d41a"
+        ],
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1"
+      },
+      "name": "state_mac.contacts.one_row",
+      "output": "e3b511b3fa9897005c6c202d318c0865889efcfd818d3a36516c5be3a4bf1c35",
+      "output_len": 32,
+      "source": "storage.py:1270 contacts_state_mac"
+    },
+    {
+      "inputs": {
+        "integrity_mac_key": "6f3399e05f2d11c9a19c0d277cec9e45924a4c03b63c8b0e04c3eeca92300052",
+        "rows": []
+      },
+      "name": "state_mac.pending_hard_reset.empty",
+      "output": "6f2b24ffbbb7cc6fbe2329c9ff5d91280b7196391860769b76517b01bfcc9045",
+      "output_len": 32,
+      "source": "storage.py:1022 pending_hard_reset_state_mac (-> integrity_state_mac storage.py:990)"
+    },
+    {
+      "inputs": {
+        "integrity_mac_key": "6f3399e05f2d11c9a19c0d277cec9e45924a4c03b63c8b0e04c3eeca92300052",
+        "rows": [
+          {
+            "pk": "112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f20",
+            "row_mac": "81ef469c39f978c0a47b45e643a44e07d1a8703c85ea3d8a97b2dac2b5577657"
+          }
+        ]
+      },
+      "name": "state_mac.pending_hard_reset.one_row",
+      "output": "54fa669c86dcb2fa05a09b50b98e7ee463e480377af97389cdfbc386790ade4d",
+      "output_len": 32,
+      "source": "storage.py:1022 pending_hard_reset_state_mac (-> integrity_state_mac storage.py:990)"
+    },
+    {
+      "inputs": {
+        "body": "909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7",
+        "contact_ik": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "direction": "IN",
+        "layout": "prefix || ik(32) || msg_id(16) || len(1)||direction || len(1)||status || BE64(ts_ms) || BE32(len(body)) || body",
+        "msg_id": "707172737475767778797a7b7c7d7e7f",
+        "status": "RECEIVED",
+        "status_mac_key": "67915c69889c14a34411fc10daaa0202d2c30380b146d630f16589d140196aa1",
+        "ts_ms": 1700000000000
+      },
+      "name": "row_mac.messages",
+      "output": "541f72317b897ae39a2708d1eba6c1b0444aa0778993283ae06f8f826627c3fb",
+      "output_len": 32,
+      "source": "storage.py:1369 messages_row_mac (prefix storage.py:336)"
+    },
+    {
+      "inputs": {
+        "contact_id": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "created_at_ms": 1700000000000,
+        "epoch_id": "909192939495969798999a9b9c9d9e9f",
+        "last_active_ms": 1700000001234,
+        "last_msg_index": 17,
+        "layout": "contact(32) || epoch_id(16) || BE16(last_msg_index) || BE64(last_active_ms) || BE64(created_at_ms)"
+      },
+      "name": "epoch_aad",
+      "output": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f909192939495969798999a9b9c9d9e9f00110000018bcfe56cd20000018bcfe56800",
+      "output_len": 66,
+      "source": "storage.py:2687-2688, 2739-2740 (inline in _epoch_open / epoch_put; no function)"
+    },
+    {
+      "inputs": {
+        "key_id": "01020304",
+        "same_as": "prekeys_aad"
+      },
+      "name": "alice_pool_aad",
+      "output": "6d797274616e612d76322d6b657973746f72652d626c6f620101020304",
+      "output_len": 29,
+      "source": "storage.py:1027 _aad (shared by prekeys and alice_pool; identical to prekeys_aad)"
+    },
+    {
+      "ciphertext": "1bf6a493d20c5bef18bb18cfba5fcd622291153fc18f893577cba99cf9dfa45b",
+      "inputs": {
+        "aad": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f909192939495969798999a9b9c9d9e9f00110000018bcfe56cd20000018bcfe56800",
+        "contact_id": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "epoch_id": "909192939495969798999a9b9c9d9e9f",
+        "nonce": "c0c1c2c3c4c5c6c7c8c9cacb",
+        "nonce_fixed_for_vectors_only": "true",
+        "note": "output = ct||tag (column ciphertext); nonce is a separate column",
+        "plaintext": "05080b0e1114171a1d202326292c2f3235383b3e4144474a4d505356595c5f62",
+        "wrapper_key": "540f6ee16abaa4d2260756c2dd394a08d1eb9da77a046f22b9397095a39e5e60"
+      },
+      "name": "aead.epoch_keys",
+      "output": "1bf6a493d20c5bef18bb18cfba5fcd622291153fc18f893577cba99cf9dfa45b9fda4ce2e7687f5b587a87709eae2240",
+      "output_len": 48,
+      "source": "storage.py:2738-2741 epoch_put (wrapper storage.py:870)",
+      "tag": "9fda4ce2e7687f5b587a87709eae2240"
+    },
+    {
+      "ciphertext": "e1f216f08c7abaf4e1c274e1fd71b0e51d3c592ef537958eb98411f53bec3f",
+      "inputs": {
+        "aad": "6d797274616e612d76322d6b657973746f72652d626c6f6201707172737475767778797a7b7c7d7e7f",
+        "contact_id": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "msg_id": "707172737475767778797a7b7c7d7e7f",
+        "nonce": "d0d1d2d3d4d5d6d7d8d9dadb",
+        "nonce_fixed_for_vectors_only": "true",
+        "note": "payload column = nonce || output (ct||tag)",
+        "plaintext": "6d797274616e612073656e645f71756575652074657374207061796c6f6164",
+        "wrapper_key": "1d9b453f28a4bef9da50bddb3285828dda6f464dbcd7ead94a8ee7d5653ec435"
+      },
+      "name": "aead.send_queue",
+      "output": "e1f216f08c7abaf4e1c274e1fd71b0e51d3c592ef537958eb98411f53bec3f9a22e6cbe0a1a19a431e3c9fa841d76e",
+      "output_len": 47,
+      "source": "storage.py:3302-3305 send_queue_insert (wrapper storage.py:1033, aad storage.py:1046)",
+      "tag": "9a22e6cbe0a1a19a431e3c9fa841d76e"
+    }
+  ]
+}

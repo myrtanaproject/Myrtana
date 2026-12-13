@@ -1,0 +1,288 @@
+[
+ {
+  "name": "prekeys_status",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "row MAC does not match (rows: 1)",
+  "table": "prekeys",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "prekeys_row_mac",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "row MAC does not match (rows: 1)",
+  "table": "prekeys",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "prekeys_row_deleted",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "state MAC of the prekey table does not match",
+  "table": "prekeys",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "alice_pool_status",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "MAC of an Alice's pool row does not match (rows: 1)",
+  "table": "alice_pool",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "epoch_last_index",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "row_mac epoch_keys does not match (rows: 1)",
+  "table": "epoch_keys",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "epoch_ciphertext",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "row_mac epoch_keys does not match (rows: 1)",
+  "table": "epoch_keys",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "send_queue_created",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "send queue row MAC does not match (rows: 1)",
+  "table": "send_queue",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "send_queue_payload",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "send queue row MAC does not match (rows: 1)",
+  "table": "send_queue",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "phr_expires",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "pending_hard_reset row MAC does not match (rows: 1)",
+  "table": "pending_hard_reset",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "contacts_name_ct",
+  "outcome": "opened",
+  "events_at_open": [
+   "STORE_INTEGRITY_FAILED"
+  ],
+  "reads": {
+   "address_book_list": 1,
+   "messages_list": 2,
+   "messages_get_OUT": "привет",
+   "node_seeds": true,
+   "time_floor": 12345
+  },
+  "events_at_reads": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "messages_body",
+  "outcome": "opened",
+  "events_at_open": [],
+  "reads": {
+   "address_book_list": 2,
+   "messages_list": 1,
+   "messages_get_OUT": {
+    "class": "RowMacError",
+    "mro": [
+     "RowMacError"
+    ],
+    "text": "conversation row MAC does not match",
+    "table": "messages"
+   },
+   "node_seeds": true,
+   "time_floor": 12345
+  },
+  "events_at_reads": [
+   "STORE_INTEGRITY_FAILED",
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "messages_ts",
+  "outcome": "opened",
+  "events_at_open": [],
+  "reads": {
+   "address_book_list": 2,
+   "messages_list": 1,
+   "messages_get_OUT": {
+    "class": "RowMacError",
+    "mro": [
+     "RowMacError"
+    ],
+    "text": "conversation row MAC does not match",
+    "table": "messages"
+   },
+   "node_seeds": true,
+   "time_floor": 12345
+  },
+  "events_at_reads": [
+   "STORE_INTEGRITY_FAILED",
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "table_5_12_time_floor",
+  "outcome": "opened",
+  "events_at_open": [],
+  "reads": {
+   "address_book_list": 2,
+   "messages_list": 2,
+   "messages_get_OUT": "привет",
+   "node_seeds": true,
+   "time_floor": 1
+  },
+  "events_at_reads": []
+ },
+ {
+  "name": "meta_mac",
+  "outcome": "refused",
+  "class": "WrongPasswordError",
+  "mro": [
+   "WrongPasswordError"
+  ],
+  "text": "password does not match or the metadata was changed",
+  "table": null,
+  "events": []
+ },
+ {
+  "name": "kek_salt",
+  "outcome": "refused",
+  "class": "WrongPasswordError",
+  "mro": [
+   "WrongPasswordError"
+  ],
+  "text": "password does not match or the metadata was changed",
+  "table": null,
+  "events": []
+ },
+ {
+  "name": "format_version_1",
+  "outcome": "refused",
+  "class": "StorageVersionError",
+  "mro": [
+   "StorageVersionError",
+   "CorruptedStoreError"
+  ],
+  "text": "storage version changed, create a new node",
+  "table": null,
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "format_version_3",
+  "outcome": "refused",
+  "class": "CorruptedStoreError",
+  "mro": [
+   "CorruptedStoreError"
+  ],
+  "text": "metadata: unknown format version",
+  "table": null,
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "node_seed_blob",
+  "outcome": "opened",
+  "events_at_open": [],
+  "reads": {
+   "address_book_list": 2,
+   "messages_list": 2,
+   "messages_get_OUT": "привет",
+   "node_seeds": {
+    "class": "StorageError",
+    "mro": [],
+    "text": "node seeds blob cannot be decrypted",
+    "table": null
+   },
+   "time_floor": 12345
+  },
+  "events_at_reads": []
+ },
+ {
+  "name": "protocol_table_dropped",
+  "outcome": "refused",
+  "class": "CorruptedStoreError",
+  "mro": [
+   "CorruptedStoreError"
+  ],
+  "text": "protocol table is missing",
+  "table": null,
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ },
+ {
+  "name": "phr_state_absent",
+  "outcome": "refused",
+  "class": "RowMacError",
+  "mro": [
+   "RowMacError"
+  ],
+  "text": "state MAC of the pending_hard_reset table does not match",
+  "table": "pending_hard_reset",
+  "events": [
+   "STORE_INTEGRITY_FAILED"
+  ]
+ }
+]

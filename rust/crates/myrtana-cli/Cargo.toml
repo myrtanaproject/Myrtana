@@ -1,0 +1,17 @@
+[package]
+name = "myrtana-cli"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+sha2 = "0.10"
+# Task 236 (step 7.5): `myrtana-cli call` runs commands of the core through the local channel.
+myrtana-ipc = { version = "2.0.0", path = "../myrtana-ipc" }
+# Task 237: the password of `call` comes from a file accessible only to the current user; its
+# rights are read back with `acl::is_restricted_to_current_user` (POSIX 0600 / Windows ACL of
+# task 215). No new `unsafe`: the Win32 calls stay in `myrtana-memlock`.
+myrtana-memlock = { version = "2.0.0", path = "../myrtana-memlock" }
+# Task 237 (acceptance): the password read from the file is held in `Zeroizing` and erased.
+zeroize = "1"

@@ -1,0 +1,195 @@
+{
+ "source": "crypto/v2/storage.py (FORMAT_VERSION=2)",
+ "note": "bases are not in the repo; contacts row with bad row_mac does not refuse open (logged, skipped)",
+ "cases": [
+  {
+   "case": "a_normal_after_create",
+   "python_result": "opens",
+   "exception_class": null,
+   "table": null,
+   "integrity_events_logged": 0,
+   "storage_py_lines": "1599-1657",
+   "how_made": "API create"
+  },
+  {
+   "case": "a2_normal_with_contact",
+   "python_result": "opens",
+   "exception_class": null,
+   "table": null,
+   "integrity_events_logged": 0,
+   "storage_py_lines": "1599-1657",
+   "how_made": "API create"
+  },
+  {
+   "case": "b1_contacts_display_name_byte_flipped",
+   "python_result": "opens",
+   "exception_class": null,
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "3520-3522 (row skipped, no refusal)",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "b2_contacts_row_mac_byte_flipped",
+   "python_result": "state MAC of the address book does not match",
+   "exception_class": "RowMacError",
+   "table": "contacts",
+   "integrity_events_logged": 1,
+   "storage_py_lines": "3541-3556",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "b3_contacts_onion_address_byte_flipped",
+   "python_result": "opens",
+   "exception_class": null,
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "3520-3522 (row skipped, no refusal)",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "c1_format_version_03",
+   "python_result": "metadata: unknown format version",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1621-1622",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "c2_format_version_01",
+   "python_result": "storage version changed, create a new node",
+   "exception_class": "StorageVersionError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1618-1620",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "c3_format_version_00",
+   "python_result": "metadata: unknown format version",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1621-1622",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "c4_format_version_2_bytes",
+   "python_result": "metadata: invalid form",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1614-1617",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "d_meta_format_version_row_absent",
+   "python_result": "metadata: invalid form",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1611,1614-1617",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "e1_layout_extra_column_contacts",
+   "python_result": "opens",
+   "exception_class": null,
+   "table": null,
+   "integrity_events_logged": 0,
+   "storage_py_lines": "1660-1672 (subset check, extra column allowed)",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "e2_layout_extra_column_prekeys",
+   "python_result": "opens",
+   "exception_class": null,
+   "table": null,
+   "integrity_events_logged": 0,
+   "storage_py_lines": "1660-1672",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "e3_layout_extra_column_nonce_cache",
+   "python_result": "opens",
+   "exception_class": null,
+   "table": null,
+   "integrity_events_logged": 0,
+   "storage_py_lines": "1660-1672",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "e4_layout_missing_column_nonce_cache",
+   "python_result": "protocol table column is missing",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1671-1672",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "e5_layout_missing_table_time_floor",
+   "python_result": "protocol table is missing",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1668-1669",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "f_meta_mac_row_absent",
+   "python_result": "metadata: invalid form",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1613,1614-1617",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "g1_contacts_state_mac_row_absent",
+   "python_result": "state MAC of the address book is missing",
+   "exception_class": "RowMacError",
+   "table": "contacts",
+   "integrity_events_logged": 1,
+   "storage_py_lines": "3550-3551",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "g2_prekeys_state_mac_row_absent",
+   "python_result": "state MAC of the prekey table does not match",
+   "exception_class": "RowMacError",
+   "table": "prekeys",
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1731-1743 (absent row compares as mismatch)",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "g3_contacts_state_mac_value_changed",
+   "python_result": "state MAC of the address book does not match",
+   "exception_class": "RowMacError",
+   "table": "contacts",
+   "integrity_events_logged": 1,
+   "storage_py_lines": "3554-3556",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "g4_meta_mac_value_changed",
+   "python_result": "password does not match or the metadata was changed",
+   "exception_class": "WrongPasswordError",
+   "table": null,
+   "integrity_events_logged": 0,
+   "storage_py_lines": "1627-1628",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  },
+  {
+   "case": "g5_meta_table_dropped",
+   "python_result": "metadata cannot be read",
+   "exception_class": "CorruptedStoreError",
+   "table": null,
+   "integrity_events_logged": 1,
+   "storage_py_lines": "1608-1610",
+   "how_made": "API create + address_book_add, then raw sqlite3 SQL"
+  }
+ ]
+}

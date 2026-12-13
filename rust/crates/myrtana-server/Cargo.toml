@@ -1,0 +1,33 @@
+[package]
+name = "myrtana-server"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Task 234 (owner's decision): the random source of the core is the OS CSPRNG through
+# `getrandom` (in the lock file: 0.3.4; new in the lock: getrandom 0.3.4, r-efi 5.3.0,
+# wasip2 1.0.4+wasi-0.2.12, wit-bindgen 0.57.1). Only this crate depends on it, not myrtana-core.
+getrandom = "0.3"
+# Task 234: the core server binary. The state and the command handlers are `myrtana-core`, the
+# local channel (named pipe / Unix socket) and `serve_default` are `myrtana-ipc`, the trait
+# `EpochRandom` is `myrtana-proto` (`epoch_send`). Workspace crates.
+myrtana-core = { version = "2.0.0", path = "../myrtana-core" }
+myrtana-ipc = { version = "2.0.0", path = "../myrtana-ipc" }
+# Task 246: `on_console_exit` (SetConsoleCtrlHandler) for the normal exit on Ctrl+C; the FFI is
+# in `myrtana-memlock`, the only crate with `unsafe`. Workspace crate.
+myrtana-memlock = { version = "2.0.0", path = "../myrtana-memlock" }
+myrtana-proto = { version = "2.0.0", path = "../myrtana-proto" }
+
+[dev-dependencies]
+# Task 246 (`tests/shutdown_246.rs`): `SocksTor` on a fake tor, its Drop kills the process.
+# Workspace crate.
+myrtana-tor = { version = "2.0.0", path = "../myrtana-tor" }
+
+# Task 246: the test binary is also the fake tor (`--version`, `-f <torrc>`), so it has its own
+# `main` instead of the libtest harness (which would reject those arguments).
+[[test]]
+name = "shutdown_246"
+path = "tests/shutdown_246.rs"
+harness = false

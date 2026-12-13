@@ -1,0 +1,41 @@
+# cargo-fuzz harness for myrtana-wire (stage 3.10 of the port). Linux or WSL2 only (libFuzzer);
+# needs a nightly toolchain, e.g. from this directory:
+#   cargo +nightly fuzz run wire
+#   cargo +nightly fuzz run wire_verify
+# Deliberately outside the main workspace (the empty [workspace] below), so that
+# `cargo test --workspace`, clippy, cargo-deny and cargo-audit of the repository do not see it.
+# The Windows counterpart is crates\myrtana-wire\tests\fuzz_deterministic.rs.
+
+[package]
+name = "myrtana-wire-fuzz"
+version = "2.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+# Task 199: SHA-256 of the known KAT packets (the crate is already in the graph via myrtana-core -> myrtana-crypto).
+sha2 = "0.10"
+myrtana-wire = { path = ".." }
+# Task 198: the real Ed25519 verifier (CryptoVerifier) for the wire_verify harness only.
+myrtana-core = { path = "../../myrtana-core" }
+
+[[bin]]
+name = "wire"
+path = "fuzz_targets/wire.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wire_verify"
+path = "fuzz_targets/wire_verify.rs"
+test = false
+doc = false
+bench = false

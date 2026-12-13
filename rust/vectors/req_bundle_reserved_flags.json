@@ -1,0 +1,10 @@
+{
+  "_comment": "Negative vector, task 188: REQ_BUNDLE (section 4 of protocol-v2.md) with a reserved bit set in flags (0x02; only bit 0 HARD_RESET is defined). Assembled by hand from the section 4 table, not by project code: VER 0x02 || TYPE 0x01 || IK_A 0x11*32 || IK_B 0x22*32 || created_at 1764633600000 ms BE || nonce_A 0x33*32 || flags 0x02 || sig 0x44*64. Synthetic TEST values; the signature is not valid and is never reached: version, type and length pass, the parser must reject on flags.",
+  "name": "REQ_BUNDLE_reserved_flag_bit1",
+  "type": "0x01",
+  "length": 171,
+  "flags": "0x02",
+  "packet_hex": "0201111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222220000019adc5be00033333333333333333333333333333333333333333333333333333333333333330244444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+  "expected": "reject",
+  "expected_error": "REQ_BUNDLE: non-zero reserved bits of flags 0x02"
+}

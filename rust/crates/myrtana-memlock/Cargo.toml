@@ -1,0 +1,52 @@
+[package]
+name = "myrtana-memlock"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Stage 3.9 (task 195): pinning of secret buffers in physical memory (`memlock.py`).
+# The only workspace crate with `unsafe` code: the FFI calls VirtualLock / VirtualUnlock
+# (Windows) and mlock / munlock / sysconf (Unix). `myrtana-crypto` stays `forbid(unsafe_code)`.
+
+[dependencies]
+# Task 218 (`src/profile_lock.rs`): SHA-256 of the profile folder path in the mutex name
+# (`node_lock.folder_hash`); the same `sha2` 0.10 as `myrtana-crypto` / `myrtana-store`.
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+# Task 218 (`src/profile_lock.rs`): CreateMutexW, WaitForSingleObject, ReleaseMutex
+# (`Win32_System_Threading`), CloseHandle (`Win32_Foundation`).
+# Task 215 (`src/acl.rs`): the DACL of a new file (SetEntriesInAclW, Set/GetNamedSecurityInfoW,
+# OpenProcessToken + GetTokenInformation(TokenUser), FILE_ALL_ACCESS).
+# Task 219 (`src/drives.rs`): GetLogicalDrives, GetDriveTypeW, GetVolumeInformationW
+# (`Win32_Storage_FileSystem`), SetThreadErrorMode (`Win32_System_Diagnostics_Debug`).
+# Task 233 (`src/listener_pids.rs`): GetExtendedTcpTable (`Win32_NetworkManagement_IpHelper`).
+# Task 236 (`src/peer_sid.rs`): the named pipe of the local channel (CreateNamedPipeW,
+# ConnectNamedPipe, ImpersonateNamedPipeClient, GetNamedPipeServerProcessId: `Win32_System_Pipes`;
+# ConnectNamedPipe's OVERLAPPED and CancelSynchronousIo: `Win32_System_IO`).
+# Task 247 (`src/job.rs`): CreateJobObjectW, SetInformationJobObject, AssignProcessToJobObject
+# (`Win32_System_JobObjects`; JOBOBJECT_EXTENDED_LIMIT_INFORMATION also needs
+# `Win32_System_Threading`, already on). A feature of the same crate: no new crate in the lock file.
+windows-sys = { version = "0.61", features = [
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", default-features = false }
+
+[dev-dependencies]
+# Tests only: a `SecretBytes` key is pinned, erased, then unpinned (the order of
+# `storage.KeyStore.close`), and its bytes are read after the drop glue ran.
+myrtana-crypto = { version = "2.0.0", path = "../myrtana-crypto" }
+zeroize = "1"

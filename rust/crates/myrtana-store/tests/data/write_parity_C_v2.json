@@ -1,0 +1,27 @@
+{
+  "format": "myrtana write_parity group C v2 (task 212v)",
+  "salt_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "nonce_count": 0,
+  "calls_not_12_bytes": [],
+  "results": [
+    "msg_id_purge_expired(50,120)=2",
+    "nonce_cache_insert=True",
+    "nonce_cache_insert=False",
+    "nonce_cache_insert=True",
+    "nonce_cache_insert=True",
+    "pending_delete_peer(C2)=1",
+    "pending_delete_nonce=1",
+    "pending_delete_nonce=0",
+    "outbound_close_if_open=1",
+    "outbound_close_if_open=0",
+    "outbound_close_if_open=0",
+    "part_a_purge(200,C1,100)=nonce_cache:2,rejected_contacts:1,pending_requests:2,bob_cooldown:1",
+    "part_a_purge(100000,C1,100)=nonce_cache:1,rejected_contacts:1,pending_requests:1,bob_cooldown:1"
+  ],
+  "nonces": [
+
+  ],
+  "sites": [
+
+  ]
+}

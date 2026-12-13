@@ -1,0 +1,24 @@
+[package]
+name = "myrtana-proto"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Task 221 (steps 5.1-5.2): the epoch derivations, AEAD and HPKE are those of `myrtana-crypto`
+# (not duplicated); the pool of Alice's keys through `myrtana-store`; the DATA_ENVELOPE layout
+# through `myrtana-wire`. `zeroize` 1 is the version already used by `myrtana-crypto` (in the
+# lock file). No new crate in the lock file.
+myrtana-crypto = { version = "2.0.0", path = "../myrtana-crypto" }
+myrtana-store = { version = "2.0.0", path = "../myrtana-store" }
+myrtana-wire = { version = "2.0.0", path = "../myrtana-wire" }
+zeroize = "1"
+# Task 229 (step 5.7): the card checksum is SHA3-256 (`card._checksum`). `sha3` 0.10 is the
+# version already used by `myrtana-crypto` (`derive::onion_checksum`, in the lock file): no new
+# crate in the lock file.
+sha3 = "0.10"
+# Task 233 (step 6.4): the transport interface (`myrtana_tor::transport::Transport`) is
+# implemented by the synthetic loopback (`loopback::LoopbackPort`). Workspace crate: no new crate
+# in the lock file.
+myrtana-tor = { version = "2.0.0", path = "../myrtana-tor" }

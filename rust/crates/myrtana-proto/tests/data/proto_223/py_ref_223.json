@@ -1,0 +1,2138 @@
+{
+ "about": "task 223 Python reference, synthetic data (gen_proto_223.py)",
+ "constants": {
+  "W": 604800000,
+  "D": 300000,
+  "MSG_ID_TTL": 605100000,
+  "ST0": 1794700000000
+ },
+ "reasons": {
+  "OK": "OK",
+  "MALFORMED": "MALFORMED",
+  "UNKNOWN_SENDER": "UNKNOWN_SENDER",
+  "FUTURE": "FUTURE",
+  "ERR_THROTTLED": "ERR_THROTTLED",
+  "EXPIRED": "EXPIRED",
+  "BAD_SIGNATURE": "BAD_SIGNATURE",
+  "NONCE_REPLAY": "NONCE_REPLAY",
+  "RATE_LIMITED": "RATE_LIMITED",
+  "TOMBSTONE": "TOMBSTONE",
+  "NO_PENDING": "NO_PENDING",
+  "PENDING_EXPIRED": "PENDING_EXPIRED",
+  "KIND_MISMATCH": "KIND_MISMATCH",
+  "SIGNER_MISMATCH": "SIGNER_MISMATCH",
+  "NO_OUTBOUND": "NO_OUTBOUND",
+  "OUTBOUND_CLOSED": "OUTBOUND_CLOSED",
+  "STORE_FAILED": "STORE_FAILED",
+  "EPOCH_INDEX_ZERO": "EPOCH_INDEX_ZERO",
+  "EPOCH_EXCEEDED": "EPOCH_EXCEEDED",
+  "BAD_MAC": "BAD_MAC",
+  "KEY_LOST": "KEY_LOST",
+  "DUPLICATE_INIT": "DUPLICATE_INIT",
+  "STALE_INDEX": "STALE_INDEX",
+  "INIT_INDEX": "INIT_INDEX",
+  "DUPLICATE_MSG_ID": "DUPLICATE_MSG_ID",
+  "HARD_RESET_UNCONFIRMED": "HARD_RESET_UNCONFIRMED",
+  "HARD_RESET_SUPERSEDED": "HARD_RESET_SUPERSEDED",
+  "LIBRARY_UNAVAILABLE": "LIBRARY_UNAVAILABLE",
+  "RES_CONTACT_UNCONFIRMED": "RES_CONTACT_UNCONFIRMED",
+  "NONCE_MISMATCH": "NONCE_MISMATCH",
+  "TOFU_UNCONFIRMED": "TOFU_UNCONFIRMED",
+  "WRONG_RECIPIENT": "WRONG_RECIPIENT"
+ },
+ "actions": {
+  "ACCEPT": "ACCEPT",
+  "DROP": "DROP",
+  "REPLY_STALE": "REPLY_STALE",
+  "REPLY_RATE_LIMITED": "REPLY_RATE_LIMITED",
+  "REPLY_EXPIRED": "REPLY_EXPIRED",
+  "REPLY_EPOCH_EXCEEDED": "REPLY_EPOCH_EXCEEDED",
+  "REPLY_KEY_LOST": "REPLY_KEY_LOST",
+  "REPLY_ACK": "REPLY_ACK"
+ },
+ "scenarios": [
+  {
+   "name": "deprecated_mark_float",
+   "python_only": false,
+   "own_seed": "d934d7d7def2e2959ea67ba2d3d1775d22eff7065c4cef077f44055303d4c1a5",
+   "own_ik": "53b04d8478695cae953b2b5e7d829017b355887476b5047c7b747cebce85d63e",
+   "contact_ik": "fa5ceb630894670ec28576260129f25a38a285fd7b8f14b0d4ed4cd6e02b9c20",
+   "steps": [
+    {
+     "label": "init, the DEPRECATED mark replaced: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200fa5ceb630894670ec28576260129f25a38a285fd7b8f14b0d4ed4cd6e02b9c20a1428f69db5b6d24e36219ba9b4e8a550001eb7d3a8c25eb1fc97979b741c4cf3f26000001a1dc74bb0a0100000001688b49d85b88486e08bf417e5e55ffe63f089a2b740c6b14167a06b49fb6904eeab6d6191fa22ec7dc744eb71867b31374a054132418c086b98978c9875ef9783c892f6c3f21f6cf66d7cd74066d5e63417e4a20ec305b2cc487f8f91b831c13501df7937c76d0644a63e31e462d0a3224ccc7f101",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "fa5ceb630894670ec28576260129f25a38a285fd7b8f14b0d4ed4cd6e02b9c20",
+       "key_id": "00000001",
+       "sk": "4641fca545536f53a7ca69a06913cec8934e0930b7c191e0503f0bcef7a9ec0c"
+      },
+      {
+       "op": "deprecate",
+       "contact": "fa5ceb630894670ec28576260129f25a38a285fd7b8f14b0d4ed4cd6e02b9c20",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 1"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = 1.5 WHERE contact_id = X'fa5ceb630894670ec28576260129f25a38a285fd7b8f14b0d4ed4cd6e02b9c20'"
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 0"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1.5:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the same envelope again: the same refusal",
+     "fn": "receive",
+     "data": "0200fa5ceb630894670ec28576260129f25a38a285fd7b8f14b0d4ed4cd6e02b9c20a1428f69db5b6d24e36219ba9b4e8a550001eb7d3a8c25eb1fc97979b741c4cf3f26000001a1dc74bb0a0100000001688b49d85b88486e08bf417e5e55ffe63f089a2b740c6b14167a06b49fb6904eeab6d6191fa22ec7dc744eb71867b31374a054132418c086b98978c9875ef9783c892f6c3f21f6cf66d7cd74066d5e63417e4a20ec305b2cc487f8f91b831c13501df7937c76d0644a63e31e462d0a3224ccc7f101",
+     "system_time": 1794700000011,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1.5:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000011,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_mark_negative",
+   "python_only": false,
+   "own_seed": "e9f25a7e515909c36676b1e2e3bf1570fa6427cff3e419485c092eef2bdd1ca4",
+   "own_ik": "338d608292de09aedcffa0f9dbeee9014cf7734cb21728b31ecabac6134e35ad",
+   "contact_ik": "d6d13b1723a64d4efa3f1e161086ee8cd2f1eead4d5677d9c4aefad9fbe4bfd6",
+   "steps": [
+    {
+     "label": "init, the DEPRECATED mark replaced: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200d6d13b1723a64d4efa3f1e161086ee8cd2f1eead4d5677d9c4aefad9fbe4bfd6c26d04a7866d78615d8578c5dfab3562000130da786610ca2afad56e8c1d56cbb587000001a1dc74bb0a010000000176738488ad6397c8e6b89ade0cc6fc44daddd5d958dbbaeb2a22a70f90efd9610b04f5e5357620ef438e7216d1724db67e0e955663a3695893052addb01623221f78144dddcbd0e815ace3cc5161840106193e6fe7cef98ec2ee08a30ae12d71515b39e99a8711cf1023be03125a1694a4c2b9be02",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "d6d13b1723a64d4efa3f1e161086ee8cd2f1eead4d5677d9c4aefad9fbe4bfd6",
+       "key_id": "00000001",
+       "sk": "9c9490c5de5ab5114fd8182c1e165c1eb5f914bbf2435d65cfc4dfcf1713c69c"
+      },
+      {
+       "op": "deprecate",
+       "contact": "d6d13b1723a64d4efa3f1e161086ee8cd2f1eead4d5677d9c4aefad9fbe4bfd6",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 1"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = -1 WHERE contact_id = X'd6d13b1723a64d4efa3f1e161086ee8cd2f1eead4d5677d9c4aefad9fbe4bfd6'"
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 0"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:-1:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the same envelope again: the same refusal",
+     "fn": "receive",
+     "data": "0200d6d13b1723a64d4efa3f1e161086ee8cd2f1eead4d5677d9c4aefad9fbe4bfd6c26d04a7866d78615d8578c5dfab3562000130da786610ca2afad56e8c1d56cbb587000001a1dc74bb0a010000000176738488ad6397c8e6b89ade0cc6fc44daddd5d958dbbaeb2a22a70f90efd9610b04f5e5357620ef438e7216d1724db67e0e955663a3695893052addb01623221f78144dddcbd0e815ace3cc5161840106193e6fe7cef98ec2ee08a30ae12d71515b39e99a8711cf1023be03125a1694a4c2b9be02",
+     "system_time": 1794700000011,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:-1:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000011,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_mark_text",
+   "python_only": false,
+   "own_seed": "eedf1fbd34de5ff59508b346d1526de9d7e0a0d76ea05f0dbede3dfd167d272d",
+   "own_ik": "245b347196b1b69f94586b63975d3d14f4c5464c671b984c80af9b8305e846f7",
+   "contact_ik": "d07b71c66c633aa97a21e356f98312d1e773c80559dfaaf0c1a6c0e5dd4f9d95",
+   "steps": [
+    {
+     "label": "init, the DEPRECATED mark replaced: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200d07b71c66c633aa97a21e356f98312d1e773c80559dfaaf0c1a6c0e5dd4f9d95d8b66aa505df1639e206f0653674971a000132a2433a002ab824012ce37ab2cf71e7000001a1dc74bb0a0100000001fbefc9b23915691bd0d17766d06c64e22d021820d057aafd02bfdb003fcdd17cc66bd5babb75c412822d25710433b9a17c3ea4ddaa05a8c80ca0c2dbf08638cd7323c4b384598d631b25a1b9663d8edbcd7e132caec046959b40fd12b97a4f94608333da86cf445343dd6438c4b9260c10fd9cc006",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "d07b71c66c633aa97a21e356f98312d1e773c80559dfaaf0c1a6c0e5dd4f9d95",
+       "key_id": "00000001",
+       "sk": "bf70a944e6d4882a1fdefe922fdedf870775fc5a6dc780fe3f1ede8f084264a8"
+      },
+      {
+       "op": "deprecate",
+       "contact": "d07b71c66c633aa97a21e356f98312d1e773c80559dfaaf0c1a6c0e5dd4f9d95",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 1"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = 'abc' WHERE contact_id = X'd07b71c66c633aa97a21e356f98312d1e773c80559dfaaf0c1a6c0e5dd4f9d95'"
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 0"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:abc:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the same envelope again: the same refusal",
+     "fn": "receive",
+     "data": "0200d07b71c66c633aa97a21e356f98312d1e773c80559dfaaf0c1a6c0e5dd4f9d95d8b66aa505df1639e206f0653674971a000132a2433a002ab824012ce37ab2cf71e7000001a1dc74bb0a0100000001fbefc9b23915691bd0d17766d06c64e22d021820d057aafd02bfdb003fcdd17cc66bd5babb75c412822d25710433b9a17c3ea4ddaa05a8c80ca0c2dbf08638cd7323c4b384598d631b25a1b9663d8edbcd7e132caec046959b40fd12b97a4f94608333da86cf445343dd6438c4b9260c10fd9cc006",
+     "system_time": 1794700000011,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:abc:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000011,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_mark_over_int64",
+   "python_only": false,
+   "own_seed": "40c5ac1e5006e6d1b88b2903765f84a5c235cee845c08ccf3a5d3d246de34744",
+   "own_ik": "014b4e85015503ee2cdef9c8e7ffa083dac7cb343b36be12b3b4a357a40d8f08",
+   "contact_ik": "c908dcec07e6451197a4c52c486bc0342b74ee4416632be7ffd63833189dc16b",
+   "steps": [
+    {
+     "label": "init, the DEPRECATED mark replaced: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200c908dcec07e6451197a4c52c486bc0342b74ee4416632be7ffd63833189dc16b8ca745be792e258e40e3c5ef622d38bf000177544efff1dbd30ad3e4e1b4e972f910000001a1dc74bb0a01000000017d9971a0fba61dc3b79ec4eba00273ee72ade67ea116934ef58efa03f819580e5ccb102dbce2e4e7564fe8809f04bcfb3af531b7eddec73312d82058217764a4aa9fee0cca68edcbf5b6a80c70171c59868de26b09cb841cd5c7b454a28d2b5edda9f1bc0854bfe07e633bbef9fb6583a212df8001",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "c908dcec07e6451197a4c52c486bc0342b74ee4416632be7ffd63833189dc16b",
+       "key_id": "00000001",
+       "sk": "ba66fc33aafee30442362fe3c321f1fb12cec9a8f159a4fe9c44fcce2c0f29ec"
+      },
+      {
+       "op": "deprecate",
+       "contact": "c908dcec07e6451197a4c52c486bc0342b74ee4416632be7ffd63833189dc16b",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 1"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = 9223372036854775807 WHERE contact_id = X'c908dcec07e6451197a4c52c486bc0342b74ee4416632be7ffd63833189dc16b'"
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 0"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:9223372036854775807:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the same envelope again: the same refusal",
+     "fn": "receive",
+     "data": "0200c908dcec07e6451197a4c52c486bc0342b74ee4416632be7ffd63833189dc16b8ca745be792e258e40e3c5ef622d38bf000177544efff1dbd30ad3e4e1b4e972f910000001a1dc74bb0a01000000017d9971a0fba61dc3b79ec4eba00273ee72ade67ea116934ef58efa03f819580e5ccb102dbce2e4e7564fe8809f04bcfb3af531b7eddec73312d82058217764a4aa9fee0cca68edcbf5b6a80c70171c59868de26b09cb841cd5c7b454a28d2b5edda9f1bc0854bfe07e633bbef9fb6583a212df8001",
+     "system_time": 1794700000011,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:9223372036854775807:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000011,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_mark_other_integer",
+   "python_only": false,
+   "own_seed": "a403ddad6ad9eaa7ef6b3e88f2196df7090e94b517389156478de3e59e3b6174",
+   "own_ik": "164b9d148bee854a73d9cd3f6bd13f92571e45db4faaffd476004f1ef85770f7",
+   "contact_ik": "8f8199d16ef2656f91eed6defd0a18b138eb395e09d677467f3672b3428a32e5",
+   "steps": [
+    {
+     "label": "init, the DEPRECATED mark replaced: STORE_FAILED",
+     "fn": "receive",
+     "data": "02008f8199d16ef2656f91eed6defd0a18b138eb395e09d677467f3672b3428a32e5655223d029b963beefef23b7abb689f00001d2beafe0548ddc8f91ba5900e6ae4810000001a1dc74bb0a010000000114caf0739287820a485b5ce0a7632a6fb9f0256d24195e989c97b99c58fccf6f6ebaa43809fd54d387e01e222f2759292251382d35b2349cf1302e5633e421c093875147f7e4d489c0ace1115b2cfc72532760fa56d44d393aee2dc06f75f82807c656bbb0f9f237082ab4b1899e278a26e76ec70f",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "8f8199d16ef2656f91eed6defd0a18b138eb395e09d677467f3672b3428a32e5",
+       "key_id": "00000001",
+       "sk": "072a8b2d4c5e954846fc100c68c332af60fca88e2f76333be591bc0992ce4cef"
+      },
+      {
+       "op": "deprecate",
+       "contact": "8f8199d16ef2656f91eed6defd0a18b138eb395e09d677467f3672b3428a32e5",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 1"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = 1 WHERE contact_id = X'8f8199d16ef2656f91eed6defd0a18b138eb395e09d677467f3672b3428a32e5'"
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 0"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the same envelope again: the same refusal",
+     "fn": "receive",
+     "data": "02008f8199d16ef2656f91eed6defd0a18b138eb395e09d677467f3672b3428a32e5655223d029b963beefef23b7abb689f00001d2beafe0548ddc8f91ba5900e6ae4810000001a1dc74bb0a010000000114caf0739287820a485b5ce0a7632a6fb9f0256d24195e989c97b99c58fccf6f6ebaa43809fd54d387e01e222f2759292251382d35b2349cf1302e5633e421c093875147f7e4d489c0ace1115b2cfc72532760fa56d44d393aee2dc06f75f82807c656bbb0f9f237082ab4b1899e278a26e76ec70f",
+     "system_time": 1794700000011,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000011,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_mark_null",
+   "python_only": false,
+   "own_seed": "b3dbcc648e0be31725256ad3dd6809a6d505bc816dca93c4a9b9fca74a06f278",
+   "own_ik": "57c1a1387331065e74dcac70265c860d254bb1ebb88cfba61ed871e962b05403",
+   "contact_ik": "5930cadf68415f61b1ec3cf1999a06815b60edda19431362a5cd4f9e7d714b7d",
+   "steps": [
+    {
+     "label": "init, the DEPRECATED mark replaced: STORE_FAILED",
+     "fn": "receive",
+     "data": "02005930cadf68415f61b1ec3cf1999a06815b60edda19431362a5cd4f9e7d714b7d06fc8b5bf02e47280635ee68cb7640f900011f3636db6c92c06b255795869ea6b7b6000001a1dc74bb0a0100000001420b578e660a1f02d1ef77439bfac79e156f341353536245945a953c09d8f6685154dca284d589631a29cda41b18b4eb06effceae6d52b249917fa2287ca00644b8f07cb4242d2a18c6c9a3e0f57e669768ddc23d112bb79d7d704fd8722e5421ac092af37ba49aed61dd749410001ff2a612d8401",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "5930cadf68415f61b1ec3cf1999a06815b60edda19431362a5cd4f9e7d714b7d",
+       "key_id": "00000001",
+       "sk": "7e856f95539b127a362a29ded7acf94a0743146676fc99d2c989ab9485718b27"
+      },
+      {
+       "op": "deprecate",
+       "contact": "5930cadf68415f61b1ec3cf1999a06815b60edda19431362a5cd4f9e7d714b7d",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 1"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = NULL WHERE contact_id = X'5930cadf68415f61b1ec3cf1999a06815b60edda19431362a5cd4f9e7d714b7d'"
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA ignore_check_constraints = 0"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:-:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the same envelope again: the same refusal",
+     "fn": "receive",
+     "data": "02005930cadf68415f61b1ec3cf1999a06815b60edda19431362a5cd4f9e7d714b7d06fc8b5bf02e47280635ee68cb7640f900011f3636db6c92c06b255795869ea6b7b6000001a1dc74bb0a0100000001420b578e660a1f02d1ef77439bfac79e156f341353536245945a953c09d8f6685154dca284d589631a29cda41b18b4eb06effceae6d52b249917fa2287ca00644b8f07cb4242d2a18c6c9a3e0f57e669768ddc23d112bb79d7d704fd8722e5421ac092af37ba49aed61dd749410001ff2a612d8401",
+     "system_time": 1794700000011,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:-:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000011,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "active_with_mark",
+   "python_only": false,
+   "own_seed": "5843ff4799b25d0443296c8039298667daea675fc7414d04247d82c7ec5d40ed",
+   "own_ik": "55ec26db10620bd0de35dd83256b5d05ad67cbff5711d021ee34f8393da697f6",
+   "contact_ik": "e4cee61a9e6540eb4d2f657b1e5e5a2045218dada5235c7ecc902938aad82c10",
+   "steps": [
+    {
+     "label": "init, an ACTIVE row with a mark set by raw SQL: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200e4cee61a9e6540eb4d2f657b1e5e5a2045218dada5235c7ecc902938aad82c10a348d22c52fe0159fa9f3013f3a221b30001a0fd48db573e5fbd180348130cb2f7ed000001a1dc74bb0a0100000001754c44e925ae294b2e7a76b0efb73e5dd7e39fe84a24452e5a78b32088e92d6f77a7325265587fe04d4dd26069455e0e14cb45f1f7a62b253c042c08574e6d9b24825fe6b66fb04aabe1c8a03e39350ba9a5714bc71d1ea5135d41217c0f150c6322d054a73b1b2a688f52e38e83ba79da975dc70c",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "e4cee61a9e6540eb4d2f657b1e5e5a2045218dada5235c7ecc902938aad82c10",
+       "key_id": "00000001",
+       "sk": "8bd5083303f3498dede71395bf5b3dd0181ff7ddf5b2fb099cf167aa25e35503"
+      },
+      {
+       "op": "sql",
+       "sql": "UPDATE prekeys SET deprecated_at_ms = 5 WHERE contact_id = X'e4cee61a9e6540eb4d2f657b1e5e5a2045218dada5235c7ecc902938aad82c10'"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "row MAC does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:5:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "deprecated_sane_control",
+   "python_only": false,
+   "own_seed": "5c539c12bb9003adcdc721dfd0941f186ab80833412a2935eacd680a6301348f",
+   "own_ik": "03e7526107e4e081ce3f8d113dbb0bbf58b8ca490fa276cf5c8885ffacd9e9df",
+   "contact_ik": "e74687e41bf765b56bc52f4a80db86bd155de71aa7fd39263b0cc158f5624039",
+   "steps": [
+    {
+     "label": "init, DEPRECATED with the normal mark: ACCEPT",
+     "fn": "receive",
+     "data": "0200e74687e41bf765b56bc52f4a80db86bd155de71aa7fd39263b0cc158f56240393919d3cee93662b467a601fe6aa6f28a0001de5808613cc0e86ed534fca385d719fc000001a1dc74bb0a01000000011bb9845eba363a8fc08ba1baa49a3a9adb1aa56fed51962e4f27a6759d41bf4cafe7c37b090575ef5d37bf3b90702d56b740224671432602e505b02892d740dcc1678628de69c1bd1511b9c09e069e6cc5d2d86580984c74f02193771640e50d3af3f04893b250fab5bda4f05bef4e22e3fc5a160e",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "e74687e41bf765b56bc52f4a80db86bd155de71aa7fd39263b0cc158f5624039",
+       "key_id": "00000001",
+       "sk": "c896c62cd11d9e33778f555c1f82df483fd9234d38e413f794e8100f7cb52e09"
+      },
+      {
+       "op": "deprecate",
+       "contact": "e74687e41bf765b56bc52f4a80db86bd155de71aa7fd39263b0cc158f5624039",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "020303e7526107e4e081ce3f8d113dbb0bbf58b8ca490fa276cf5c8885ffacd9e9dfde5808613cc0e86ed534fca385d719fc0000ed6012b3d205e766d189741a4769dbbc9de13b3bf5c3f3c6dcbca3a1c8829083300a610771f71c6b0cfc7e3a00fd1916162b931c3b63dea3638dd2bb5580480a",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "3919d3cee93662b467a601fe6aa6f28a:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000010:1794700000000:3"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000010,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "pyonly_a4_branch_float",
+   "python_only": true,
+   "own_seed": "e801ac6446671780e6b11da1b3fdd215e37ccc3e937dc71279873d13a485b267",
+   "own_ik": "934267ca13f8b4db496010418183e8af9942d8196aa25df331b2a537823c6383",
+   "contact_ik": "1c3c1bee0088b0e6085b784c7ac493c37d344d0f1b3e670de24535226a6f3f28",
+   "steps": [
+    {
+     "label": "init, get_prekey_meta returns a bad mark: STORE_FAILED",
+     "fn": "receive",
+     "data": "02001c3c1bee0088b0e6085b784c7ac493c37d344d0f1b3e670de24535226a6f3f282a28a50a699694671712f835fddd981a00011c9fa52da5301283e5c6095865bad903000001a1dc74bb0a0100000001c55b9157f2dc13dda43ce1321f6b7ac3f9e8ee7f2cb9173ad2aad62f5d50fa19ea415294db2b651df772afdd8c1076e43547a7d6384501a42b9ba7c6d90a820710ab48e095f42f080ca0bedd90626a17d087b2d7071cba91a4ddfd251faa37a2dbcb82317942b6e52c9192d9cbddb7a6a910b32f0b",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "1c3c1bee0088b0e6085b784c7ac493c37d344d0f1b3e670de24535226a6f3f28",
+       "key_id": "00000001",
+       "sk": "f7e1b14aa6eeaa2b032d208eb012e1b03cbc23e56d333cb7267699850ed18fc2"
+      },
+      {
+       "op": "deprecate",
+       "contact": "1c3c1bee0088b0e6085b784c7ac493c37d344d0f1b3e670de24535226a6f3f28",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "mocks": [
+      "meta_dep:1.5"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1794700000000:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000010,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "pyonly_a4_branch_negative",
+   "python_only": true,
+   "own_seed": "f6da50d49186ac46bfb766b0c8318880d7f068a8d519237f76ad7cb9a9b4e232",
+   "own_ik": "e6d13be376d5a7e3d682af9642630e87a4e46bce39bbc4cc78fa8fdff7d25943",
+   "contact_ik": "7f6c0a6d90312360156407e9dc00d6a28972b5d8b9f7540eb93514f2a982ab95",
+   "steps": [
+    {
+     "label": "init, get_prekey_meta returns a bad mark: STORE_FAILED",
+     "fn": "receive",
+     "data": "02007f6c0a6d90312360156407e9dc00d6a28972b5d8b9f7540eb93514f2a982ab952dc70d94fe5f9817404276a54684a93e0001ecc26c0530d69a49dbbfc11982a28c9e000001a1dc74bb0a010000000121ad856d586260995fa0d9baeebb65aa2b52462bc85b428e8e8dfbf63beb271e15a7ccfead6588b9d9927e7665ab12e4a24cd724c20f08e30131da833f3d1d492ec91607c29d0f5068c6fa78ccfa5f8d3972fbaca7a74b10025bd9cde2e084194450c3675c41d5eb18e85a1f822847ee0c0727fa07",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "7f6c0a6d90312360156407e9dc00d6a28972b5d8b9f7540eb93514f2a982ab95",
+       "key_id": "00000001",
+       "sk": "c7c64451f71b64e137f33b767a594d4eb3b68cf6ee37cf34b315b8e5503b78ed"
+      },
+      {
+       "op": "deprecate",
+       "contact": "7f6c0a6d90312360156407e9dc00d6a28972b5d8b9f7540eb93514f2a982ab95",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "mocks": [
+      "meta_dep:-1"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1794700000000:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000010,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "pyonly_a4_branch_text",
+   "python_only": true,
+   "own_seed": "0bedc05f8360b1b616e0800518ebecf186f773a48e31d4067896e7fbdacc2bbe",
+   "own_ik": "cc233f67145708e0055c97fd03d241a09ca3f03819fee4750c866ff46ffd1f5f",
+   "contact_ik": "216b6189954443da1d03cf64e1138c0a7816521165240013a06f91e2db10ca5b",
+   "steps": [
+    {
+     "label": "init, get_prekey_meta returns a bad mark: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200216b6189954443da1d03cf64e1138c0a7816521165240013a06f91e2db10ca5b5614e4ee39e4a7cada41f6795f8b6e960001b376a81c034477ed1b226f1fca36a2a8000001a1dc74bb0a0100000001bccbbf4bd537d7a84add376b092f27e633f5d59093fe1a40fc714848ff41025e883a87229ffb23b3c61dc9cbb30f6b4442fdd815372eff0f3a5403b16eeba05cacf115fae94b4dd4b12be1f053af28b0f944db187543a85a3e5eba2210465996e48b5b37757bbccee65b0b2a23d9bea59374944308",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "216b6189954443da1d03cf64e1138c0a7816521165240013a06f91e2db10ca5b",
+       "key_id": "00000001",
+       "sk": "f5f10eb011418672cb0e52705b2000f87fc4b096311b0273551fbf276848178a"
+      },
+      {
+       "op": "deprecate",
+       "contact": "216b6189954443da1d03cf64e1138c0a7816521165240013a06f91e2db10ca5b",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "mocks": [
+      "meta_dep:\"abc\""
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1794700000000:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000010,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "pyonly_a4_branch_bool",
+   "python_only": true,
+   "own_seed": "81ba9282d2b60a0917107cb5c8a8643eb1bce1ab920b42545dafec255c27b953",
+   "own_ik": "bd1aaee484a0e770f7a2a589b8178d38f247e09397a5287b321020e138ea526a",
+   "contact_ik": "ad6222c09b73222d64f484fe3b2ed85a2e975ace17402397b14cb2c75b4bca81",
+   "steps": [
+    {
+     "label": "init, get_prekey_meta returns a bad mark: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200ad6222c09b73222d64f484fe3b2ed85a2e975ace17402397b14cb2c75b4bca811eee503f054b051ff2a5db7122ae4de100013046f3ac6dcf14950ec469745d9862b6000001a1dc74bb0a0100000001927368509013329aa6cbb9d9a09c01d9e49c4f9550681e981b3181594fc6d437d14164a6b3ec8204520db17f6c7a00348f57878c569711e81744c6d1ac28d728d09827559bbbcf563e06969e791e6ac258bfe0365e4d5e8691e2d873b20f1f61cdc3e93e0779d967e327b00098d29282b8f5fca70f",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "ad6222c09b73222d64f484fe3b2ed85a2e975ace17402397b14cb2c75b4bca81",
+       "key_id": "00000001",
+       "sk": "bf1c1e89f3aed6c2d099b7aa1adffbd176f3be455f782ef0498b3ba2da66e29a"
+      },
+      {
+       "op": "deprecate",
+       "contact": "ad6222c09b73222d64f484fe3b2ed85a2e975ace17402397b14cb2c75b4bca81",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "mocks": [
+      "meta_dep:true"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1794700000000:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000010,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "pyonly_a4_branch_over_int63",
+   "python_only": true,
+   "own_seed": "6b7a9379206df5fdfe6e6f638b5cc5b76fa0a4b83543cd6c69e79ad520e134ff",
+   "own_ik": "cda951aee9d3f7f22993b25a9f2f6357b773ce6232ccc6337ca48e7c1c27dd95",
+   "contact_ik": "b243a52157370806d38e447f671d34e62034f43b5603bb62fcc2530fee171c69",
+   "steps": [
+    {
+     "label": "init, get_prekey_meta returns a bad mark: STORE_FAILED",
+     "fn": "receive",
+     "data": "0200b243a52157370806d38e447f671d34e62034f43b5603bb62fcc2530fee171c69d9baf801353471650bb63348032e1d3900014ceb020369744f553ac4d23b805a77f1000001a1dc74bb0a01000000011b722822dc559d573e279e58f84b910a07ac91919659b0d1b47cce4d8a20290f97d5cce629766f1504264503b8c100819dd3159d8060ac5a383bd611ede0dae704ee8b6d5d7d0b4b34d0b5121166234ab73eed85b4c72fc0bd7932b30c27c7540c102dfd49b0ba5666d32c5cd3a7955f40df90c70b",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "b243a52157370806d38e447f671d34e62034f43b5603bb62fcc2530fee171c69",
+       "key_id": "00000001",
+       "sk": "5bd8d8b73fa6dcff4076cdb08730426504d1795a4974d5a50d94f60e1b8c7c6c"
+      },
+      {
+       "op": "deprecate",
+       "contact": "b243a52157370806d38e447f671d34e62034f43b5603bb62fcc2530fee171c69",
+       "key_id": "00000001",
+       "now_ms": 1794700000000
+      }
+     ],
+     "mocks": [
+      "meta_dep:9223372036854775808"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:DEPRECATED:-:1794700000000:2"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000010,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "row_gone_at_mark_used",
+   "python_only": false,
+   "own_seed": "ce2abd73276ac34d302e647271721c8ce768916ce57d7a54db1c0e84efd892f8",
+   "own_ik": "a3f808ab73598fba86a119c4c44068334b266492ece869774590a85500935f6b",
+   "contact_ik": "8309b754901e7f265a9fa74db740c5a79ef4f4fb82ef9ff50051a39689c5d857",
+   "steps": [
+    {
+     "label": "init, the row deleted by a trigger before USED: STORE_FAILED",
+     "fn": "receive",
+     "data": "02008309b754901e7f265a9fa74db740c5a79ef4f4fb82ef9ff50051a39689c5d857ecbe83a7625762750f4072f4f61f8da000012374e8c61d980be04872bf6a217bd27c000001a1dc74bb0a010000000101b558af15321e1ee5f03a02bbd64ac8cd1daa45c6f824d7486e0ce32009d238a96905ead74d2a15c46c8c179d03208b8539072f40ba859292efe373b6202052fcf4b42fd4ee34c36a752a58ffe9eec49914684f5210d2099b4a8df3bf3981251e021819e3293560832f99bc55825236d71250b605",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "8309b754901e7f265a9fa74db740c5a79ef4f4fb82ef9ff50051a39689c5d857",
+       "key_id": "00000001",
+       "sk": "900fa3a9f97e8d3e0572400e002b5b7b1c8222a7226fe8851fd129b3812e8374"
+      },
+      {
+       "op": "sql",
+       "sql": "CREATE TRIGGER gone AFTER INSERT ON msg_id_cache BEGIN DELETE FROM prekeys WHERE contact_id = NEW.ik_s; END"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "RowMacError",
+      "state MAC of the prekey table does not match"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "trigger dropped, the same envelope: ACCEPT (the row came back with the rollback)",
+     "fn": "receive",
+     "data": "02008309b754901e7f265a9fa74db740c5a79ef4f4fb82ef9ff50051a39689c5d857ecbe83a7625762750f4072f4f61f8da000012374e8c61d980be04872bf6a217bd27c000001a1dc74bb0a010000000101b558af15321e1ee5f03a02bbd64ac8cd1daa45c6f824d7486e0ce32009d238a96905ead74d2a15c46c8c179d03208b8539072f40ba859292efe373b6202052fcf4b42fd4ee34c36a752a58ffe9eec49914684f5210d2099b4a8df3bf3981251e021819e3293560832f99bc55825236d71250b605",
+     "system_time": 1794700000011,
+     "ops": [
+      {
+       "op": "sql",
+       "sql": "DROP TRIGGER gone"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203a3f808ab73598fba86a119c4c44068334b266492ece869774590a85500935f6b2374e8c61d980be04872bf6a217bd27c0000047322c4630e3a9bab073d558dde554fa6517d0ee70d8afb5bfa5f9c9bf8c93d9431ea243725e30db1015b3fe6bbebe4b3e3c1cdbf66feae5e76bfc16bd94c08",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "ecbe83a7625762750f4072f4f61f8da0:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000011:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000011,
+      "time_floor_own": 1794700000011,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "pyonly_row_gone_after_meta",
+   "python_only": true,
+   "own_seed": "762314f95207cd363c80e9622bc291cab2ed32d29ebbe491bc7bbee8944cbbde",
+   "own_ik": "0fe2d15008776748be11d965df242fdefd2761e6a355ad28335f27d4eaaa0aaf",
+   "contact_ik": "4f98bda4260fea82aacd4d99c0d8e6e10a2dd3c7e198517f2f1d4f2de4b54a68",
+   "steps": [
+    {
+     "label": "meta says ACTIVE, the row is not there: STORE_FAILED, not KEY_LOST",
+     "fn": "receive",
+     "data": "02004f98bda4260fea82aacd4d99c0d8e6e10a2dd3c7e198517f2f1d4f2de4b54a6812977e8a8bae631887df2b4d302051f000016fccb754e630dc8270a5bfd21a24deca000001a1dc74bb0a010000000144b73b2aaaa3af04558ffe0cf9890a057958bed2b711f208560313c62e61665b96e18cc2aee21ed8c7abb5a5226cc108f97f60e588f8077d082e8d456bddccb5233b6ad6268e1a41b5f98f19825b754e505fe5f9ca9330c9ec85ec520f5e5854c32c18da44b515eeacdbb09207f3ab6c1a95a77304",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "4f98bda4260fea82aacd4d99c0d8e6e10a2dd3c7e198517f2f1d4f2de4b54a68",
+       "key_id": "00000001",
+       "sk": "4f20570f1df3863a77b2bae89d6087cbbc25833e4cba1d6d4e537567b65eaf35"
+      },
+      {
+       "op": "sql",
+       "sql": "DELETE FROM prekeys WHERE contact_id = X'4f98bda4260fea82aacd4d99c0d8e6e10a2dd3c7e198517f2f1d4f2de4b54a68'"
+      }
+     ],
+     "mocks": [
+      "meta_active"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "_PrekeyRowGoneError",
+      "prekey row disappeared before the transition to USED"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "pyonly_row_gone_at_mark_used",
+   "python_only": true,
+   "own_seed": "6a48939c092ff0004e57235bcd165a8f1c05627ddeeb1f937600c1b2a69bce07",
+   "own_ik": "3a2ad7e9e2def1eb8d00c3b3762f554986bebc66c9136e448a22cf362d3146c5",
+   "contact_ik": "f1d41feeb0b6519647e90d14391f0608701e92eefeaa81378bad9b1467b1a7e7",
+   "steps": [
+    {
+     "label": "mark_prekey_used says the row is gone: STORE_FAILED, the rollback",
+     "fn": "receive",
+     "data": "0200f1d41feeb0b6519647e90d14391f0608701e92eefeaa81378bad9b1467b1a7e77f2ada1c2f6c2124fdeb04fb86864529000123a2d8663051fc76ddffae53547640e5000001a1dc74bb0a01000000010517aeca64cbb39103b971b054f771f4b1e83589dbcf0751771d36cc0ede7a7a720c59919e1e6d15735218fd775a3b634cde9f92231cd1d69a8ebc95facc3ab56ae248b4d6677b69c32d2adc3da4c9aaa73efe7376151035296577acfc9aa47a262b8fbdbb0bee076297a1e9fbf606d489412e980a",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "f1d41feeb0b6519647e90d14391f0608701e92eefeaa81378bad9b1467b1a7e7",
+       "key_id": "00000001",
+       "sk": "cf24e8dfeb0018d16954ec5abcc43109ff8236a88b1aaeeb01d3e7a0a84f62ce"
+      }
+     ],
+     "mocks": [
+      "mark_gone"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_PREKEYS"
+     ],
+     "log": [],
+     "handled": [
+      "_PrekeyRowGoneError",
+      "prekey row disappeared before the transition to USED"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "row_missing_plain",
+   "python_only": false,
+   "own_seed": "58761eef6d01a7351181ffd9cf9d98e44a89c39361dff7f45f81775f6a800c6e",
+   "own_ik": "ef934938333c0716d6534044f433bf93b275ea0c18147185ba34c6573ebd3fb6",
+   "contact_ik": "0c33a135dd1b67c7344ea8d2490b7f2674e5a8216185b99abd573cfc6e462be0",
+   "steps": [
+    {
+     "label": "no row at all: KEY_LOST (not an integrity failure)",
+     "fn": "receive",
+     "data": "02000c33a135dd1b67c7344ea8d2490b7f2674e5a8216185b99abd573cfc6e462be0daf8471eceb64a5c85354d96eaec5d8c0001f30585685e24c1b5cc40880baec7b582000001a1dc74bb0a0100000001f4bdb8a2db6e2339099b3f9cc5e857522e0cab29baec8e4efe124fe0fdba820ef9cda8a9348d1036db05dc8fdf258d455c4807e1938ae92aabe059bfbee57d0b345b5692ab6b1a68d6939cb567f758404e6d773df51f62f5fec39faf4b159031193f4bbdf1c33e1f73450d184df45597030433300a",
+     "system_time": 1794700000010,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "REPLY_KEY_LOST",
+     "reason": "KEY_LOST",
+     "plaintext": null,
+     "ack": null,
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000010,
+      "time_floor_own": 1794700000010,
+      "err_throttle": 1794700000010,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "library_unavailable",
+   "python_only": false,
+   "own_seed": "5a88a8824a5be0bdc488a8d646ae8a1f1a67900a01ab2641257feb7f0d52da14",
+   "own_ik": "3309399d9cba16753cd19567240067de9bc74953f62b4a1df3704c21002755b6",
+   "contact_ik": "ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a533",
+   "steps": [
+    {
+     "label": "receive: DROP LIBRARY_UNAVAILABLE",
+     "fn": "receive",
+     "data": "0200ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a53370bff2f87c8f61c1e6f3d8e04482ca3b0001cfdfe3d5538877bd834eea8236a0100d000001a1dc74bb0a01000000014d1528e325296e6c873e3fd362321cbcac1e61808368bd22bba1b6cb0ec39033cd1931ca5a40c49c23e7b0c980252341b9206835c911ff247f7ea79f9e6f055551a7add1ad22b289adb9070ed58802e18b651e09280e09fd80456c2568658c53b74fed812b7486462f39baa06d4974a328a4af420c",
+     "system_time": 1794700000010,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a533",
+       "key_id": "00000001",
+       "sk": "2d4a4ef6a16328d84d919fb7d6e2d1090364806e4272c02ab7e2486dfea06890"
+      }
+     ],
+     "mocks": [
+      "library_unavailable"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "LIBRARY_UNAVAILABLE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [
+      "WARNING:LIBRARY_UNAVAILABLE"
+     ],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": null,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "check_envelope alone: DROP LIBRARY_UNAVAILABLE",
+     "fn": "check",
+     "data": "0200ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a53370bff2f87c8f61c1e6f3d8e04482ca3b0001cfdfe3d5538877bd834eea8236a0100d000001a1dc74bb0a01000000014d1528e325296e6c873e3fd362321cbcac1e61808368bd22bba1b6cb0ec39033cd1931ca5a40c49c23e7b0c980252341b9206835c911ff247f7ea79f9e6f055551a7add1ad22b289adb9070ed58802e18b651e09280e09fd80456c2568658c53b74fed812b7486462f39baa06d4974a328a4af420c",
+     "system_time": 1794700000011,
+     "ops": [],
+     "mocks": [
+      "library_unavailable"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "LIBRARY_UNAVAILABLE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [
+      "WARNING:LIBRARY_UNAVAILABLE"
+     ],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": null,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "malformed first: MALFORMED, no library call",
+     "fn": "receive",
+     "data": "0200ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a53370bff2f87c8f61c1e6f3d8e04482ca3b0001cfdfe3d5538877bd834eea8236a0100d000001a1dc74bb0a01000000014d1528e325296e6c873e3fd362321cbcac1e61808368bd22bba1b6cb0ec39033cd1931ca5a40c49c23e7b0c980252341b9206835c911ff247f7ea79f9e6f055551a7add1ad22b289adb907",
+     "system_time": 1794700000012,
+     "ops": [],
+     "mocks": [
+      "library_unavailable"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "MALFORMED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": null,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "future first: FUTURE, no library call",
+     "fn": "receive",
+     "data": "0200ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a53370bff2f87c8f61c1e6f3d8e04482ca3b0002d5909778436a19e8ef28ca838f5d2071000001a1dc794eee0031d267ccc336deab11ef3469a5e2f13f639d850fa9d17750456d61ebe26d5e36d89d38285b33036bd05ae3a9b6a5307aa2a5b0845b0f8e38b67925e715230573bb6693eae3df2515e91507ba9294e4f4502569760f",
+     "system_time": 1794700000013,
+     "ops": [],
+     "mocks": [
+      "library_unavailable"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "FUTURE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": null,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "expired: the library is asked before the window answer",
+     "fn": "receive",
+     "data": "0200ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a53370bff2f87c8f61c1e6f3d8e04482ca3b0002d2257794af119f83d869b361849ba179000001a1b86837090031d267ccc39dcdd7eebdc53fb90e05156b40907fa7d75190fc163037fe955d86f2253d4e2a00caa7c7b45dafb9c5206ff24b0fb95db9c62434fbc9fcd941afeebbe5e925ff488b6c7ae37fa6f77b606cc104991706",
+     "system_time": 1794700000014,
+     "ops": [],
+     "mocks": [
+      "library_unavailable"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "LIBRARY_UNAVAILABLE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [
+      "WARNING:LIBRARY_UNAVAILABLE"
+     ],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": null,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "index 0 with the library down: LIBRARY_UNAVAILABLE",
+     "fn": "receive",
+     "data": "0200ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a53370bff2f87c8f61c1e6f3d8e04482ca3b000024e42742982c7d56e348b9c6e7be074d000001a1dc74bb0a000000000000000000000000000000000000000000000000000000000000000000c1e039027681484f08965cb016633b07a190e2971b811eb2b4e00a1a77a897783f5cbf6b5bab380c69c9b3c3a6ff43f1a7867cf173dca35962d46ceaa86fe20d",
+     "system_time": 1794700000015,
+     "ops": [],
+     "mocks": [
+      "library_unavailable"
+     ],
+     "raised": null,
+     "action": "DROP",
+     "reason": "LIBRARY_UNAVAILABLE",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [
+      "WARNING:LIBRARY_UNAVAILABLE"
+     ],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": null,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "the library is back, the same envelope: ACCEPT",
+     "fn": "receive",
+     "data": "0200ea05a6b27ac1dd64f2bde5ac6a0482007366f68ee6cf8535961936080b40a53370bff2f87c8f61c1e6f3d8e04482ca3b0001cfdfe3d5538877bd834eea8236a0100d000001a1dc74bb0a01000000014d1528e325296e6c873e3fd362321cbcac1e61808368bd22bba1b6cb0ec39033cd1931ca5a40c49c23e7b0c980252341b9206835c911ff247f7ea79f9e6f055551a7add1ad22b289adb9070ed58802e18b651e09280e09fd80456c2568658c53b74fed812b7486462f39baa06d4974a328a4af420c",
+     "system_time": 1794700000016,
+     "ops": [],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02033309399d9cba16753cd19567240067de9bc74953f62b4a1df3704c21002755b6cfdfe3d5538877bd834eea8236a0100d00003d39a4628586e23cba6799a9a837710737a62eb1c2434e882d40ddd79861592dc7bc1a6af3a77c762f222ad21c47b0224f52e44a794a7d8e9d49ef2368f9220d",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "70bff2f87c8f61c1e6f3d8e04482ca3b:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000016:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000016,
+      "time_floor_own": 1794700000016,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_trigger_msg_id",
+   "python_only": false,
+   "own_seed": "ef8a7d3de249ddda887f9128bf577e91789825d8d02d4346f62fd67e73cb5b9b",
+   "own_ik": "8f6b5df3f2d5b1895648046cddf8663be4d88b3aaea74190ac82e509986ef860",
+   "contact_ik": "bb46090f10ab7892393490e7487e575baabb884824d333e218218d0cb1782299",
+   "steps": [
+    {
+     "label": "init, a trigger aborts the msg_id insert: STORE_FAILED without an event",
+     "fn": "receive",
+     "data": "0200bb46090f10ab7892393490e7487e575baabb884824d333e218218d0cb1782299d7a51ceadb3f27782cf421c8ee82ec0800019ebaed33cad6a4285d34696b7dbf99ec000001a1dc74bb140100000001b69043dd5da5a62b6f23daeffe6ab9c71fc59e9cda7c4f1227421ec2e9996b040a5844bd463aaf8b418e72f8472050f0c20042b5b0428e0b76b79ec6db3e1ac1c5bc907ceb9cc0abd8d8fb1c3d2a0f79f2e5d55b07853f5d8da8c53cc8fd56ddf894555d6c0dd0dc719efc947f9e15314854f0d80e",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "bb46090f10ab7892393490e7487e575baabb884824d333e218218d0cb1782299",
+       "key_id": "00000001",
+       "sk": "cc5c371782ec99140c56660f647cfb5e7fea5353908a3649bf976e7f3b0327d1"
+      },
+      {
+       "op": "sql",
+       "sql": "CREATE TRIGGER boom BEFORE INSERT ON msg_id_cache BEGIN SELECT RAISE(ABORT, 'synthetic'); END"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": [
+      "IntegrityError",
+      "synthetic"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000020,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "trigger dropped, the same envelope: ACCEPT",
+     "fn": "receive",
+     "data": "0200bb46090f10ab7892393490e7487e575baabb884824d333e218218d0cb1782299d7a51ceadb3f27782cf421c8ee82ec0800019ebaed33cad6a4285d34696b7dbf99ec000001a1dc74bb140100000001b69043dd5da5a62b6f23daeffe6ab9c71fc59e9cda7c4f1227421ec2e9996b040a5844bd463aaf8b418e72f8472050f0c20042b5b0428e0b76b79ec6db3e1ac1c5bc907ceb9cc0abd8d8fb1c3d2a0f79f2e5d55b07853f5d8da8c53cc8fd56ddf894555d6c0dd0dc719efc947f9e15314854f0d80e",
+     "system_time": 1794700000021,
+     "ops": [
+      {
+       "op": "sql",
+       "sql": "DROP TRIGGER boom"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02038f6b5df3f2d5b1895648046cddf8663be4d88b3aaea74190ac82e509986ef8609ebaed33cad6a4285d34696b7dbf99ec00005c470899026657ddc1c65a041ae799da29c58c59e6fb472b89e5c78e1f176889ce0988cd2d3a2230f22411daae467fa5d6662a81b42f4ea8da13482a08133f05",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "d7a51ceadb3f27782cf421c8ee82ec08:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000021:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000021,
+      "time_floor_own": 1794700000021,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_trigger_epoch_put",
+   "python_only": false,
+   "own_seed": "7576bd9e1e795f2633c95489d56e6986d120ffa3dce53258779f5f9f35d78559",
+   "own_ik": "83388c57de24bc13ad0fd3bf1df5ffc8ef1bf8355533f22bef7fffe87caf8f50",
+   "contact_ik": "e6b0127692d9112de4f59193533686da28709b00042691943d779dcdca03b4fd",
+   "steps": [
+    {
+     "label": "init, a trigger aborts the epoch_keys insert: STORE_FAILED without an event",
+     "fn": "receive",
+     "data": "0200e6b0127692d9112de4f59193533686da28709b00042691943d779dcdca03b4fdd783b4b0617edf428aa0b592939924c80001a875491cc2305aa031f424af0e37f02b000001a1dc74bb14010000000174542bd961518017eb3bb9c7b7798fddd62eda6fa1486d8280e94fe659226920a8b39c77700f4589f689dc2ebdc8e207b9f0497cd4298d2e8ea19eaf6b9194548d4200ee74febc9c339f7cf3a5e53077b7f2635bcd8a2b39ce5b336152c88523c0c28c14d69952b259acb393ff56c2e011c2987c0c",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "e6b0127692d9112de4f59193533686da28709b00042691943d779dcdca03b4fd",
+       "key_id": "00000001",
+       "sk": "3b01737634a828aef8b916d97fce146e054a163c6429e83cf6d0ca3bbc440c96"
+      },
+      {
+       "op": "sql",
+       "sql": "CREATE TRIGGER boom BEFORE INSERT ON epoch_keys BEGIN SELECT RAISE(ABORT, 'synthetic'); END"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": [
+      "IntegrityError",
+      "synthetic"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000020,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_trigger_prekey_update",
+   "python_only": false,
+   "own_seed": "8b4ef25d780c5d6ad9cbbdf504444aeae46ba4b4a473c947edf80174a7c513ee",
+   "own_ik": "f63876b7e077fcebb043fe69c2c2842f9847b8f2eaad011a21b143e11bb18369",
+   "contact_ik": "0fb3618a14597b2cdbc16db44ede8112709af536f45da31d2ff2fbdcec86b1db",
+   "steps": [
+    {
+     "label": "init, a trigger aborts the USED update: STORE_FAILED without an event",
+     "fn": "receive",
+     "data": "02000fb3618a14597b2cdbc16db44ede8112709af536f45da31d2ff2fbdcec86b1dba9b2e1af2abfbc4c24ef6289c7519a900001ea50669b5a648a07fa9832fbc3d7c658000001a1dc74bb1401000000017654836f3fc20153223de2c2889da12c4c9172e1ce1dc02b2ad4461295c2f2780877596ff3d8e3132f3bdf9c1f399fcb4375f4f12b829fe9ea7db5ddc26f2f39304746e57989aa6a60fc3d277cfcba96b169dbb9e90ec1dc1138fc10c76f6d81810d37e3729eededef2d8a6117f63eb1ff312cbd0a",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "0fb3618a14597b2cdbc16db44ede8112709af536f45da31d2ff2fbdcec86b1db",
+       "key_id": "00000001",
+       "sk": "11f5c27fe6ce03d93121dc3b4ee809888f049ec354cd93265dd6db7f0445a26d"
+      },
+      {
+       "op": "sql",
+       "sql": "CREATE TRIGGER boom BEFORE UPDATE ON prekeys BEGIN SELECT RAISE(ABORT, 'synthetic'); END"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": [
+      "IntegrityError",
+      "synthetic"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000020,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_trigger_messages",
+   "python_only": false,
+   "own_seed": "fecacc6e00b781a5acc265fe5d21009148cf25f50069128fe351d065002556ab",
+   "own_ik": "50d20b09a4d31e6cce44e4bfea1a1e3a18a1ff639894884dc559175525f90dec",
+   "contact_ik": "954292ca59b6cf7f3676aba60abb36593a3003087846dad3a5de5085ab8063c4",
+   "steps": [
+    {
+     "label": "init, a trigger aborts the messages insert: the receipt stands, MESSAGE_STORE_FAILED",
+     "fn": "receive",
+     "data": "0200954292ca59b6cf7f3676aba60abb36593a3003087846dad3a5de5085ab8063c412ca16c2a16e46071cd3212c834cdbc90001be74dd5d588d0c3f55d1f69422c41d82000001a1dc74bb140100000001e26dc6fd303f0a793f9f28ec4003c3365ebe88fb265d4b4d9464a1f733ea4a50be5969fa2238163d2cfe467ce46c2590ac5e3ece7a5bc6af1d2ca7aa0576da292c50ecc820f53f55eef5fcfd5e2ccf605fb712fc38211141684c1d79276565ad83e3d2fc651ec8f593fe1cd182512815f754e7f50d",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "954292ca59b6cf7f3676aba60abb36593a3003087846dad3a5de5085ab8063c4",
+       "key_id": "00000001",
+       "sk": "55797b398ea2b7181dbd47d551d0ad72b6c7e8209425ed9734fe447644b279bf"
+      },
+      {
+       "op": "sql",
+       "sql": "CREATE TRIGGER boom BEFORE INSERT ON messages BEGIN SELECT RAISE(ABORT, 'synthetic'); END"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "020350d20b09a4d31e6cce44e4bfea1a1e3a18a1ff639894884dc559175525f90decbe74dd5d588d0c3f55d1f69422c41d8200007b0d9e76337578f1132993291e15dba7d610dcade71f6cc08ac51d9bef50914c1ad80e4a403a248116b206abfe3a924c178657738f3e5b7c96383ddb5d7eca0b",
+     "packet": true,
+     "events": [
+      "MESSAGE_STORE_FAILED"
+     ],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "12ca16c2a16e46071cd3212c834cdbc9:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000020:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000020,
+      "time_floor_own": 1794700000020,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_trigger_messages_rollback",
+   "python_only": false,
+   "own_seed": "dd3d2dcfe7c4a32750b133dde371feed164c1b7ea8f922dae49fd4b1b55ed2a3",
+   "own_ik": "6149cd9f7c8e85d56d6402f519f039b4c571d7feb6fb92af92de229c144c20f3",
+   "contact_ik": "6db66cc5c5c3b42379578efd005d82d5e2cbf8ddbcdf7e23d0cdabb571521806",
+   "steps": [
+    {
+     "label": "init, a trigger rolls the whole transaction back from messages: STORE_FAILED",
+     "fn": "receive",
+     "data": "02006db66cc5c5c3b42379578efd005d82d5e2cbf8ddbcdf7e23d0cdabb57152180661bc29afbfcef7970eee52d564ba06e60001b7eeae6c1a08ad218de2a2d473276cb8000001a1dc74bb14010000000118fbf52a1cac5414d34b6e65c7045f35d5f1e4c2f963b51e7e5f9f4df830b41dd1e012281273ff488a99a4d4ba060f1367ef19a27e84d247594073706e6015f0561e2a6f2f575910e88248a2d406d3528c53dff9d3025514d6da31f39a8d817d7b606b15600b38a09101c1a64434b0ecb0da640f00",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "6db66cc5c5c3b42379578efd005d82d5e2cbf8ddbcdf7e23d0cdabb571521806",
+       "key_id": "00000001",
+       "sk": "cfe317ab6308bd7573beb088ce2018c71396917f0081ba94cb08a24831932ea7"
+      },
+      {
+       "op": "sql",
+       "sql": "CREATE TRIGGER boom BEFORE INSERT ON messages BEGIN SELECT RAISE(ROLLBACK, 'synthetic'); END"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": [
+      "OperationalError",
+      "cannot rollback - no transaction is active"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000020,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_trigger_known_epoch",
+   "python_only": false,
+   "own_seed": "7fff35d268f037d14a0573878165d34962578ca88fdc9825910ad8e219f361c1",
+   "own_ik": "3529fda54eb775426e780c4a164e8784a409c35186d56585b3a281d979c8d728",
+   "contact_ik": "2e20a411759568bf3127329eff169711b186e37cc9e881754576560d16b49bf3",
+   "steps": [
+    {
+     "label": "init",
+     "fn": "receive",
+     "data": "02002e20a411759568bf3127329eff169711b186e37cc9e881754576560d16b49bf33b20c0516a1d91da02529b0ba4d6064000014ba24a0dd9f20adbb3b8198c77297cc7000001a1dc74bb14010000000175d0092d4df0c0002dce698641c4b3f63e4f54cf04ee67a904fcecc3fbd9fc239849d4067d91c96777c8862c69d2cd880b3f75870316d5db741b2e1b36da74a13d53921233e0b6154de7390605dd735b30294b23500e02a7d46b671ef0a91565d139b2810ebfa280d620ae54266f5bdca6085a0908",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "2e20a411759568bf3127329eff169711b186e37cc9e881754576560d16b49bf3",
+       "key_id": "00000001",
+       "sk": "4d4d910f899479fd51d963129c30304ad4bff4aa06824fb4d5b4c0978e4f87f1"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02033529fda54eb775426e780c4a164e8784a409c35186d56585b3a281d979c8d7284ba24a0dd9f20adbb3b8198c77297cc7000096395ee795cfa52012919d4c2b59d14ee85bfae602b089a07f3ffc55a132946edd50e29ce66bbb4a8479e7508d0f8b767a7a748315896f790dcc6dc8d03e1a00",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "3b20c0516a1d91da02529b0ba4d60640:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000020:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000020,
+      "time_floor_own": 1794700000020,
+      "err_throttle": null,
+      "messages": 1
+     }
+    },
+    {
+     "label": "msg 2, a trigger aborts the epoch_keys update: STORE_FAILED without an event",
+     "fn": "receive",
+     "data": "02002e20a411759568bf3127329eff169711b186e37cc9e881754576560d16b49bf33b20c0516a1d91da02529b0ba4d606400002e3e69ea2ff0e57762f09857869e51cda000001a1dc74bb14004da4fffbc9b611ef3a4b0a3d5f8bacb1d80d80ca4ca7c055c5ff7e0e22308f7bd5970cb694fa391a4023c73b277e713dc3c0e3510828b0c7a6be21961469235abfe40d71c5e698ce640d54949e9c0201903d6a1502",
+     "system_time": 1794700000021,
+     "ops": [
+      {
+       "op": "sql",
+       "sql": "CREATE TRIGGER boom BEFORE UPDATE ON epoch_keys BEGIN SELECT RAISE(ABORT, 'synthetic'); END"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": [
+      "IntegrityError",
+      "synthetic"
+     ],
+     "state": {
+      "epoch_keys": [
+       "3b20c0516a1d91da02529b0ba4d60640:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000020:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000021,
+      "time_floor_own": 1794700000020,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_layout_column_renamed",
+   "python_only": false,
+   "own_seed": "2e6bbb5d1d8c82445e95ac97e81edc5bd66ee8e390733fc39c3470211fcbfe0e",
+   "own_ik": "99ed14f77296ad25232fdae3ef8fa118c94ca432ce3ee3f11fe52b2e1540e6ee",
+   "contact_ik": "c7f8c3834a6f6f528522a7fa7ef8866711b96e0897b098d00c2a358bec3f1c74",
+   "steps": [
+    {
+     "label": "init, prekeys has no column row_mac: layout failure",
+     "fn": "receive",
+     "data": "0200c7f8c3834a6f6f528522a7fa7ef8866711b96e0897b098d00c2a358bec3f1c74b0560968f3ee349b80d59731c7899cd600010e29e8e389c03e080f529d2a19080fc1000001a1dc74bb140100000001af54654d27123d1926b7135895064b863367c459fe822a21319a1aa3be3f714dfc996957fc9d226dcc13ad5e633d698c6b950511efb5719375edf4079a845f5342c14742bad7d12cf9dbccd933389f75d232108428ca86ab92335d18fc87c80208373584e2d63d17fc41a58a76a6a45e9922867d08",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "c7f8c3834a6f6f528522a7fa7ef8866711b96e0897b098d00c2a358bec3f1c74",
+       "key_id": "00000001",
+       "sk": "5ed5905a231b9c1f9dcc16bb5506bab41717257c538faafd42204b1c6c26c566"
+      },
+      {
+       "op": "sql",
+       "sql": "ALTER TABLE prekeys RENAME COLUMN row_mac TO gone_col"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [
+      "STORE_INTEGRITY_FAILED"
+     ],
+     "log": [],
+     "handled": [
+      "CorruptedStoreError",
+      "table layout does not match the format"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000020,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_layout_table_dropped",
+   "python_only": false,
+   "own_seed": "89525d374c29148dc6fd9c02e52348045d6a9c451320dde7c3cc5d8a5585f7bc",
+   "own_ik": "8cac4f25f78bc166a0534bb380ec1489412f07a1ca29d4a0119debfed4538963",
+   "contact_ik": "f9acb6da03e46bf26359ca8a069693f4484c233b28bcb8e7084ef40009ddbb6c",
+   "steps": [
+    {
+     "label": "init, the table pending_hard_reset is gone: layout failure",
+     "fn": "receive",
+     "data": "0200f9acb6da03e46bf26359ca8a069693f4484c233b28bcb8e7084ef40009ddbb6cf1cb1b5cd754c57b7d8d6f6d739fa82b00014581d00ac393b9273742d6c26dd8b740000001a1dc74bb140100000001ab39170999c7f1380168dda8bcefc037cf1b5a2a185ad74ea7ec5719a2c91c52436bc9235294d869f12480d4216fe27ceb6f3a014eb6d772b275938deb3ead262f70586b4f928632fd2d0b530d76d8619d94178746188402ab8841298bf55b3a8763fe69fbaa69d3a93e7b7d063ca98c713294ac03",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "f9acb6da03e46bf26359ca8a069693f4484c233b28bcb8e7084ef40009ddbb6c",
+       "key_id": "00000001",
+       "sk": "fb47ad3893030d0cd282311e3bbf3136b1dd98167f77b13aa931394c24f267ff"
+      },
+      {
+       "op": "sql",
+       "sql": "DROP TABLE pending_hard_reset"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02038cac4f25f78bc166a0534bb380ec1489412f07a1ca29d4a0119debfed45389634581d00ac393b9273742d6c26dd8b7400000a5f6b649b2d24fa402ec5a77b6fc9b790cdf6e8cdc874ac59e75931a50397d2352a4eff0daf21ee7e7168001d4955d8f53bb008c5d401edcb3b7fe0f4546e50e",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "f1cb1b5cd754c57b7d8d6f6d739fa82b:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000020:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000020,
+      "time_floor_own": 1794700000020,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_query_only",
+   "python_only": false,
+   "own_seed": "e1daf029c2912e97aeab2f7dd56bc4b7794a09ddfeb254f4b19404fab73703b6",
+   "own_ik": "5af65f26d0025744e7350645b1884677de11de65556af6fd63b4e79c78004ceb",
+   "contact_ik": "f98f454b5fedcdeb27add0bd726614244d7e8157dac06a3db83f5fc9bba2b6a7",
+   "steps": [
+    {
+     "label": "init with a read-only connection: the exception leaves (the floor write)",
+     "fn": "receive",
+     "data": "0200f98f454b5fedcdeb27add0bd726614244d7e8157dac06a3db83f5fc9bba2b6a7466687a56c336bff6e0ec503c808e5ce00015e5fc8d9823d86542089c23ad0736858000001a1dc74bb140100000001f128ff4ee6b5a347fc160bdcab8f2f5a1e9bb2a8c5b26b50ccff16829d9c8506a1fbf46a9a7073a67be2e759c02f00ccb5d9196c63c612a85f3530e4fd05b7f731f3e7ea7e955a215c12be358b4b7d216264e626725e2e35b1e39078dae3e093a9a68b74939f951f60836bc9bd877d813af73edb0a",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "f98f454b5fedcdeb27add0bd726614244d7e8157dac06a3db83f5fc9bba2b6a7",
+       "key_id": "00000001",
+       "sk": "00d57c7d109bc7fbb761e911f6a76ca57c181953186b6ce7ece4a30e8e512206"
+      },
+      {
+       "op": "sql",
+       "sql": "PRAGMA query_only = 1"
+      }
+     ],
+     "mocks": [],
+     "raised": "OperationalError",
+     "action": null,
+     "reason": null,
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": null,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "query_only off, the same envelope: ACCEPT",
+     "fn": "receive",
+     "data": "0200f98f454b5fedcdeb27add0bd726614244d7e8157dac06a3db83f5fc9bba2b6a7466687a56c336bff6e0ec503c808e5ce00015e5fc8d9823d86542089c23ad0736858000001a1dc74bb140100000001f128ff4ee6b5a347fc160bdcab8f2f5a1e9bb2a8c5b26b50ccff16829d9c8506a1fbf46a9a7073a67be2e759c02f00ccb5d9196c63c612a85f3530e4fd05b7f731f3e7ea7e955a215c12be358b4b7d216264e626725e2e35b1e39078dae3e093a9a68b74939f951f60836bc9bd877d813af73edb0a",
+     "system_time": 1794700000021,
+     "ops": [
+      {
+       "op": "sql",
+       "sql": "PRAGMA query_only = 0"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "02035af65f26d0025744e7350645b1884677de11de65556af6fd63b4e79c78004ceb5e5fc8d9823d86542089c23ad073685800009461e0c673ea3e5ba7415e686330032383516ac68d0756931f49bd99aa058ccef070392ef9a28cda65b137de4076ceab09a4bb37f7fd6dc6a19a931d3d16390b",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "466687a56c336bff6e0ec503c808e5ce:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000021:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000021,
+      "time_floor_own": 1794700000021,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "sqlite_open_transaction",
+   "python_only": false,
+   "own_seed": "4d899a829aa33ecf4f3036a1e1309689ffa03b93a1ffc6c74d4a5b13a6092061",
+   "own_ik": "d4ab8a64a8d385c1d15dfe09715b9ee050dc81a5d327be49f9c71d376fc69c4e",
+   "contact_ik": "5723ebb0bc7c1a1298124c3cf87567674eb5c623078b02694928563db18b5ae6",
+   "steps": [
+    {
+     "label": "init while the connection already has an open transaction: the exception leaves",
+     "fn": "receive",
+     "data": "02005723ebb0bc7c1a1298124c3cf87567674eb5c623078b02694928563db18b5ae60a9fa8cadad652aa32bfa493b364459200011cad39ee5fd25ef0a2e1b0692d76419e000001a1dc74bb1401000000016c6770e3468daffaaf1edb5eef504aa50cbe34889a02f00b51d96cd3cb1ce32e7a26de2dc1dfaa573db9f1e3973417fea0d7189c398d668b47f388f7130692f239602a92693df1906d485c130deb7dca97b7271569963b908cee93ed701ddaf712dc002e67e54e3969f2564bb1313a1684ab610c0a",
+     "system_time": 1794700000020,
+     "ops": [
+      {
+       "op": "put_prekey",
+       "contact": "5723ebb0bc7c1a1298124c3cf87567674eb5c623078b02694928563db18b5ae6",
+       "key_id": "00000001",
+       "sk": "66994c65b253ca0c694ea0b6642351093113184059ae79390af6f5d549939bd2"
+      },
+      {
+       "op": "sql",
+       "sql": "BEGIN"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "DROP",
+     "reason": "STORE_FAILED",
+     "plaintext": null,
+     "ack": null,
+     "packet": false,
+     "events": [],
+     "log": [],
+     "handled": [
+      "OperationalError",
+      "cannot start a transaction within a transaction"
+     ],
+     "state": {
+      "epoch_keys": [],
+      "prekeys": [
+       "00000001:ACTIVE:-:-:1"
+      ],
+      "msg_id_cache": 0,
+      "time_floor": 1794700000020,
+      "time_floor_own": null,
+      "err_throttle": null,
+      "messages": 0
+     }
+    },
+    {
+     "label": "rolled back by hand, the same envelope: ACCEPT",
+     "fn": "receive",
+     "data": "02005723ebb0bc7c1a1298124c3cf87567674eb5c623078b02694928563db18b5ae60a9fa8cadad652aa32bfa493b364459200011cad39ee5fd25ef0a2e1b0692d76419e000001a1dc74bb1401000000016c6770e3468daffaaf1edb5eef504aa50cbe34889a02f00b51d96cd3cb1ce32e7a26de2dc1dfaa573db9f1e3973417fea0d7189c398d668b47f388f7130692f239602a92693df1906d485c130deb7dca97b7271569963b908cee93ed701ddaf712dc002e67e54e3969f2564bb1313a1684ab610c0a",
+     "system_time": 1794700000021,
+     "ops": [
+      {
+       "op": "sql",
+       "sql": "ROLLBACK"
+      }
+     ],
+     "mocks": [],
+     "raised": null,
+     "action": "ACCEPT",
+     "reason": "OK",
+     "plaintext": "68656c6c6f",
+     "ack": "0203d4ab8a64a8d385c1d15dfe09715b9ee050dc81a5d327be49f9c71d376fc69c4e1cad39ee5fd25ef0a2e1b0692d76419e0000cd7db6f77c332ac0916462ea2480f6b231966eadd2d4b25e7b45d455f88dae346449a0b75b7fa308be2605fce76e6d7ca49718a1324f27282de0888af9669e02",
+     "packet": true,
+     "events": [],
+     "log": [],
+     "handled": null,
+     "state": {
+      "epoch_keys": [
+       "0a9fa8cadad652aa32bfa493b3644592:1:1"
+      ],
+      "prekeys": [
+       "00000001:USED:1794700000021:-:2"
+      ],
+      "msg_id_cache": 1,
+      "time_floor": 1794700000021,
+      "time_floor_own": 1794700000021,
+      "err_throttle": null,
+      "messages": 1
+     }
+    }
+   ]
+  }
+ ]
+}

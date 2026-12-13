@@ -1,0 +1,1257 @@
+{
+  "format": "keys.sqlite v2 structure",
+  "meta_rows": [
+    [
+      "format_version",
+      "02",
+      "bytes"
+    ]
+  ],
+  "objects": [
+    {
+      "name": "messages_by_contact_ts",
+      "sql_normalized": "CREATE INDEX messages_by_contact_ts ON messages (contact_ik, ts_ms)",
+      "tbl_name": "messages",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_alice_pool_1",
+      "sql_normalized": null,
+      "tbl_name": "alice_pool",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_contacts_2",
+      "sql_normalized": null,
+      "tbl_name": "contacts",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_epoch_keys_1",
+      "sql_normalized": null,
+      "tbl_name": "epoch_keys",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_err_throttle_1",
+      "sql_normalized": null,
+      "tbl_name": "err_throttle",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_time_floor_1",
+      "sql_normalized": null,
+      "tbl_name": "time_floor",
+      "type": "index"
+    },
+    {
+      "name": "alice_pool",
+      "sql_normalized": "CREATE TABLE alice_pool ( contact_id BLOB NOT NULL CHECK (length(contact_id) = 32), key_id BLOB NOT NULL CHECK (length(key_id) = 4), nonce_a BLOB NOT NULL CHECK (length(nonce_a) = 32), nonce BLOB NOT NULL CHECK (length(nonce) = 12), ciphertext BLOB NOT NULL CHECK (length(ciphertext) = 48), status TEXT NOT NULL CHECK (status IN ('AVAILABLE', 'USED', 'DEPRECATED')), row_mac BLOB NOT NULL CHECK (length(row_mac) = 32), ver INTEGER NOT NULL CHECK (ver >= 1), received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0), deprecated_at_ms INTEGER CHECK (deprecated_at_ms IS NULL OR deprecated_at_ms >= 0), PRIMARY KEY (contact_id, key_id) )",
+      "tbl_name": "alice_pool",
+      "type": "table"
+    },
+    {
+      "name": "bob_cooldown",
+      "sql_normalized": "CREATE TABLE bob_cooldown ( ik_a BLOB PRIMARY KEY CHECK (length(ik_a) = 32), started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0) ) WITHOUT ROWID",
+      "tbl_name": "bob_cooldown",
+      "type": "table"
+    },
+    {
+      "name": "contacts",
+      "sql_normalized": "CREATE TABLE contacts ( ik BLOB PRIMARY KEY CHECK (length(ik) = 32), onion_index BLOB NOT NULL UNIQUE CHECK (length(onion_index) = 32), onion_address BLOB NOT NULL CHECK (length(onion_address) = 90), display_name BLOB NOT NULL CHECK (length(display_name) BETWEEN 29 AND 284), added_at_ms INTEGER NOT NULL CHECK (added_at_ms >= 0), ver INTEGER NOT NULL CHECK (ver >= 1), row_mac BLOB NOT NULL CHECK (length(row_mac) = 32) ) WITHOUT ROWID",
+      "tbl_name": "contacts",
+      "type": "table"
+    },
+    {
+      "name": "epoch_keys",
+      "sql_normalized": "CREATE TABLE epoch_keys ( contact_id BLOB NOT NULL CHECK (length(contact_id) = 32), epoch_id BLOB NOT NULL CHECK (length(epoch_id) = 16), last_msg_index INTEGER NOT NULL CHECK (last_msg_index BETWEEN 0 AND 50), last_active_ms INTEGER NOT NULL CHECK (last_active_ms >= 0), created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0), nonce BLOB NOT NULL CHECK (length(nonce) = 12), ciphertext BLOB NOT NULL CHECK (length(ciphertext) = 48), row_mac BLOB NOT NULL CHECK (length(row_mac) = 32), ver INTEGER NOT NULL CHECK (ver >= 1), PRIMARY KEY (contact_id, epoch_id) )",
+      "tbl_name": "epoch_keys",
+      "type": "table"
+    },
+    {
+      "name": "err_throttle",
+      "sql_normalized": "CREATE TABLE err_throttle ( ik BLOB PRIMARY KEY CHECK (length(ik) = 32), last_sent_ms INTEGER NOT NULL CHECK (last_sent_ms >= 0) )",
+      "tbl_name": "err_throttle",
+      "type": "table"
+    },
+    {
+      "name": "messages",
+      "sql_normalized": "CREATE TABLE messages ( contact_ik BLOB NOT NULL CHECK (length(contact_ik) = 32), msg_id BLOB NOT NULL CHECK (length(msg_id) = 16), direction TEXT NOT NULL CHECK (direction IN ('IN', 'OUT')), status TEXT NOT NULL CHECK ((direction = 'IN' AND status = 'RECEIVED') OR (direction = 'OUT' AND status IN ('SENT', 'DELIVERED'))), ts_ms INTEGER NOT NULL CHECK (ts_ms >= 0), body BLOB NOT NULL CHECK (length(body) BETWEEN 29 AND 4124), row_mac BLOB NOT NULL CHECK (length(row_mac) = 32), PRIMARY KEY (contact_ik, msg_id) ) WITHOUT ROWID",
+      "tbl_name": "messages",
+      "type": "table"
+    },
+    {
+      "name": "meta",
+      "sql_normalized": "CREATE TABLE meta ( name TEXT PRIMARY KEY, value BLOB NOT NULL ) WITHOUT ROWID",
+      "tbl_name": "meta",
+      "type": "table"
+    },
+    {
+      "name": "msg_id_cache",
+      "sql_normalized": "CREATE TABLE msg_id_cache ( ik_s BLOB NOT NULL CHECK (length(ik_s) = 32), msg_id BLOB NOT NULL CHECK (length(msg_id) = 16), received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0), created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0), ttl_base_ms INTEGER NOT NULL, PRIMARY KEY (ik_s, msg_id) ) WITHOUT ROWID",
+      "tbl_name": "msg_id_cache",
+      "type": "table"
+    },
+    {
+      "name": "nonce_cache",
+      "sql_normalized": "CREATE TABLE nonce_cache ( ik_a BLOB NOT NULL CHECK (length(ik_a) = 32), nonce_a BLOB NOT NULL CHECK (length(nonce_a) = 32), created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0), expires_at_ms INTEGER NOT NULL, PRIMARY KEY (ik_a, nonce_a) ) WITHOUT ROWID",
+      "tbl_name": "nonce_cache",
+      "type": "table"
+    },
+    {
+      "name": "outbound_pending",
+      "sql_normalized": "CREATE TABLE outbound_pending ( msg_id BLOB PRIMARY KEY CHECK (length(msg_id) = 16), peer_ik BLOB NOT NULL CHECK (length(peer_ik) = 32), created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0), status TEXT NOT NULL CHECK (status IN ('OPEN', 'CLOSED', 'EXPIRED_ON_RECIPIENT')) ) WITHOUT ROWID",
+      "tbl_name": "outbound_pending",
+      "type": "table"
+    },
+    {
+      "name": "pending_hard_reset",
+      "sql_normalized": "CREATE TABLE pending_hard_reset ( ik_a BLOB PRIMARY KEY CHECK (length(ik_a) = 32), nonce_a BLOB NOT NULL CHECK (length(nonce_a) = 32), created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0), received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0), expires_at_ms INTEGER NOT NULL, request BLOB NOT NULL CHECK (length(request) IN (171, 3731)), ver INTEGER NOT NULL CHECK (ver >= 1), row_mac BLOB NOT NULL CHECK (length(row_mac) = 32) ) WITHOUT ROWID",
+      "tbl_name": "pending_hard_reset",
+      "type": "table"
+    },
+    {
+      "name": "pending_requests",
+      "sql_normalized": "CREATE TABLE pending_requests ( nonce_a BLOB PRIMARY KEY CHECK (length(nonce_a) = 32), kind INTEGER NOT NULL CHECK (kind IN (1, 4)), peer_ik BLOB CHECK (peer_ik IS NULL OR length(peer_ik) = 32), opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0), expires_at_ms INTEGER NOT NULL ) WITHOUT ROWID",
+      "tbl_name": "pending_requests",
+      "type": "table"
+    },
+    {
+      "name": "prekeys",
+      "sql_normalized": "CREATE TABLE prekeys ( contact_id BLOB NOT NULL CHECK (length(contact_id) = 32), key_id BLOB NOT NULL CHECK (length(key_id) = 4), nonce BLOB NOT NULL CHECK (length(nonce) = 12), ciphertext BLOB NOT NULL CHECK (length(ciphertext) = 48), status TEXT NOT NULL CHECK (status IN ('ACTIVE', 'DEPRECATED', 'USED')), row_mac BLOB NOT NULL CHECK (length(row_mac) = 32), deprecated_at_ms INTEGER CHECK (deprecated_at_ms IS NULL OR deprecated_at_ms >= 0), ver INTEGER NOT NULL CHECK (ver >= 1), used_at_ms INTEGER CHECK (used_at_ms IS NULL OR used_at_ms >= 0), PRIMARY KEY (contact_id, key_id) ) WITHOUT ROWID",
+      "tbl_name": "prekeys",
+      "type": "table"
+    },
+    {
+      "name": "rejected_contacts",
+      "sql_normalized": "CREATE TABLE rejected_contacts ( ik_a BLOB NOT NULL CHECK (length(ik_a) = 32), nonce_a BLOB NOT NULL CHECK (length(nonce_a) = 32), expires_at_ms INTEGER NOT NULL, PRIMARY KEY (ik_a, nonce_a) ) WITHOUT ROWID",
+      "tbl_name": "rejected_contacts",
+      "type": "table"
+    },
+    {
+      "name": "send_queue",
+      "sql_normalized": "CREATE TABLE send_queue ( contact_id BLOB NOT NULL CHECK (length(contact_id) = 32), msg_id BLOB NOT NULL CHECK (length(msg_id) = 16), status TEXT NOT NULL CHECK (status IN ('WAITING_KEYS', 'EXPIRED')), created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0), payload BLOB CHECK (payload IS NULL OR length(payload) >= 28), ver INTEGER NOT NULL CHECK (ver >= 1), row_mac BLOB NOT NULL CHECK (length(row_mac) = 32), CHECK ((status = 'WAITING_KEYS') = (payload IS NOT NULL)), PRIMARY KEY (contact_id, msg_id) ) WITHOUT ROWID",
+      "tbl_name": "send_queue",
+      "type": "table"
+    },
+    {
+      "name": "time_floor",
+      "sql_normalized": "CREATE TABLE time_floor ( contact_id BLOB PRIMARY KEY CHECK (length(contact_id) = 32), max_observed_ms INTEGER NOT NULL CHECK (max_observed_ms >= 0) )",
+      "tbl_name": "time_floor",
+      "type": "table"
+    }
+  ],
+  "tables": {
+    "alice_pool": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "contact_id",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "key_id",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "nonce_a",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "nonce",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "ciphertext",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 5,
+          "dflt_value": null,
+          "name": "status",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 6,
+          "dflt_value": null,
+          "name": "row_mac",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 7,
+          "dflt_value": null,
+          "name": "ver",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 8,
+          "dflt_value": null,
+          "name": "received_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 9,
+          "dflt_value": null,
+          "name": "deprecated_at_ms",
+          "notnull": 0,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "contact_id",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "key_id",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_alice_pool_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": false
+    },
+    "bob_cooldown": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "ik_a",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "started_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ik_a",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_bob_cooldown_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "contacts": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "ik",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "onion_index",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "onion_address",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "display_name",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "added_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 5,
+          "dflt_value": null,
+          "name": "ver",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 6,
+          "dflt_value": null,
+          "name": "row_mac",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ik",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_contacts_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        },
+        {
+          "columns": [
+            {
+              "cid": 1,
+              "name": "onion_index",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_contacts_2",
+          "origin": "u",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "epoch_keys": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "contact_id",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "epoch_id",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "last_msg_index",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "last_active_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "created_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 5,
+          "dflt_value": null,
+          "name": "nonce",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 6,
+          "dflt_value": null,
+          "name": "ciphertext",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 7,
+          "dflt_value": null,
+          "name": "row_mac",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 8,
+          "dflt_value": null,
+          "name": "ver",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "contact_id",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "epoch_id",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_epoch_keys_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": false
+    },
+    "err_throttle": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "ik",
+          "notnull": 0,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "last_sent_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ik",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_err_throttle_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": false
+    },
+    "messages": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "contact_ik",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "msg_id",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "direction",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "status",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "ts_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 5,
+          "dflt_value": null,
+          "name": "body",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 6,
+          "dflt_value": null,
+          "name": "row_mac",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "contact_ik",
+              "seqno": 0
+            },
+            {
+              "cid": 4,
+              "name": "ts_ms",
+              "seqno": 1
+            }
+          ],
+          "name": "messages_by_contact_ts",
+          "origin": "c",
+          "partial": 0,
+          "unique": 0
+        },
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "contact_ik",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "msg_id",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_messages_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "meta": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "name",
+          "notnull": 1,
+          "pk": 1,
+          "type": "TEXT"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "value",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "name",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_meta_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "msg_id_cache": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "ik_s",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "msg_id",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "received_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "created_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "ttl_base_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ik_s",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "msg_id",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_msg_id_cache_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "nonce_cache": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "ik_a",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "nonce_a",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "created_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "expires_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ik_a",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "nonce_a",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_nonce_cache_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "outbound_pending": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "msg_id",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "peer_ik",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "created_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "status",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "msg_id",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_outbound_pending_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "pending_hard_reset": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "ik_a",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "nonce_a",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "created_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "received_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "expires_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 5,
+          "dflt_value": null,
+          "name": "request",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 6,
+          "dflt_value": null,
+          "name": "ver",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 7,
+          "dflt_value": null,
+          "name": "row_mac",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ik_a",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_pending_hard_reset_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "pending_requests": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "nonce_a",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "kind",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "peer_ik",
+          "notnull": 0,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "opened_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "expires_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "nonce_a",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_pending_requests_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "prekeys": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "contact_id",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "key_id",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "nonce",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "ciphertext",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "status",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 5,
+          "dflt_value": null,
+          "name": "row_mac",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 6,
+          "dflt_value": null,
+          "name": "deprecated_at_ms",
+          "notnull": 0,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 7,
+          "dflt_value": null,
+          "name": "ver",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 8,
+          "dflt_value": null,
+          "name": "used_at_ms",
+          "notnull": 0,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "contact_id",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "key_id",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_prekeys_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "rejected_contacts": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "ik_a",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "nonce_a",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "expires_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ik_a",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "nonce_a",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_rejected_contacts_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "send_queue": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "contact_id",
+          "notnull": 1,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "msg_id",
+          "notnull": 1,
+          "pk": 2,
+          "type": "BLOB"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "name": "status",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "name": "created_at_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "name": "payload",
+          "notnull": 0,
+          "pk": 0,
+          "type": "BLOB"
+        },
+        {
+          "cid": 5,
+          "dflt_value": null,
+          "name": "ver",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        },
+        {
+          "cid": 6,
+          "dflt_value": null,
+          "name": "row_mac",
+          "notnull": 1,
+          "pk": 0,
+          "type": "BLOB"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "contact_id",
+              "seqno": 0
+            },
+            {
+              "cid": 1,
+              "name": "msg_id",
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_send_queue_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": true
+    },
+    "time_floor": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "name": "contact_id",
+          "notnull": 0,
+          "pk": 1,
+          "type": "BLOB"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "name": "max_observed_ms",
+          "notnull": 1,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "name": "contact_id",
+              "seqno": 0
+            }
+          ],
+          "name": "sqlite_autoindex_time_floor_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": false,
+      "without_rowid": false
+    }
+  }
+}

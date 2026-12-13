@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/xtask", "crates/myrtana-wire", "crates/myrtana-crypto", "crates/myrtana-store", "crates/myrtana-lock", "crates/myrtana-memlock", "crates/myrtana-proto", "crates/myrtana-tor", "crates/myrtana-ipc", "crates/myrtana-core", "crates/myrtana-cli", "crates/myrtana-server", "crates/myrtana-window"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+

@@ -368,7 +368,13 @@ impl<V: Ed25519Verifier, S: AckSigner> Receiver<V, S> {
             TxOutcome::Drop(reason) => Decision::drop(reason),
             TxOutcome::KeyLost(now) => {
                 // 17.3: an envelope of an epoch without epoch_keys — no _err_allowed (`:1845-1849`).
-                if init && !err_allowed(store, &p.ik_s, now)? {
+                // R71 (task 296 amendment): a restored node answers ERR_KEY_LOST without the 10-minute throttle.
+                let restored = with_write_transaction(store, |tx| tx.restored_flag_get())?;
+                if !init && restored {
+                    // R71 (task 296 amendment): a restored node answers an envelope without a key id
+                    // with ERR_EPOCH_EXCEEDED, so the sender drops its old keys and asks for a new set.
+                    Decision::new(Action::ReplyEpochExceeded, Reason::EpochExceeded, Some(p))
+                } else if init && !restored && !err_allowed(store, &p.ik_s, now)? {
                     Decision::drop(Reason::ErrThrottled)
                 } else {
                     Decision::new(Action::ReplyKeyLost, Reason::KeyLost, Some(p))

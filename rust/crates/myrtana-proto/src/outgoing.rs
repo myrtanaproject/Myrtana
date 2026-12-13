@@ -746,8 +746,6 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
         for c in list.items {
             let ik = c.ik;
             let rows = waiting_rows(write, &ik)?;
-            if !rows.is_empty() {
-            }
             if rows.is_empty() || self.blocked_code(write, &ik, now)?.is_some() {
                 continue;
             }

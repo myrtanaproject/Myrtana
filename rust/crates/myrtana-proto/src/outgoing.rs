@@ -52,11 +52,6 @@ use crate::receive::MESSAGE_STORE_FAILED;
 pub const ENVELOPE_RETRY_INTERVALS_S: [u64; 4] = [10, 30, 120, 300];
 /// `ENVELOPE_MAX_ATTEMPTS`: the first attempt and 4 repeats.
 pub const ENVELOPE_MAX_ATTEMPTS: u32 = 1 + ENVELOPE_RETRY_INTERVALS_S.len() as u32;
-/// Task 295 (owner's decision «1»): this many silent failures in a row (no reply at all) mean the
-/// peer lost its keys (the peer throttles its ERR_* replies for 10 minutes), so the whole key pool
-/// of the contact is dropped and a new set is requested. Deviation from Python: R69.
-pub const SILENT_FAILURES_KEY_LOST: u32 = 3;
-
 /// `ENVELOPE_REPEAT_AFTER_EXHAUST_S` (задача 292, поправка владельца: 2 минуты). После исчерпания
 /// `ENVELOPE_MAX_ATTEMPTS` сообщение не останавливается: оно повторяется с этим постоянным интервалом
 /// (без нарастания), пока не истечёт срок жизни в очереди (`EXPIRED`). Одна попытка на контакт в
@@ -652,13 +647,6 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
         }
         let Some((true, ref_msg)) = decision.filter(|_| t != Some(T_ACK_BUNDLE)) else {
             self.record_failure(msg_id, now); // a repeat with the same envelope
-            // задача 295 (решение владельца «1»): несколько подряд молчаливых неудач (нет ответа вообще)
-            // признак потери ключей получателем: весь пул контакта отбрасывается, ставится REQ_BUNDLE
-            if reply.is_none() && self.attempts(msg_id) >= SILENT_FAILURES_KEY_LOST {
-                with_write_transaction(write, |tx| tx.alice_deprecate_available(ik, now))?;
-                self.needs_keys.insert(*ik);
-                return Ok(SEND_QUEUED_NO_KEYS);
-            }
             return Ok(SEND_NETWORK_FAILURE);
         };
         if ref_msg.as_ref() != Some(msg_id) {
@@ -758,6 +746,8 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
         for c in list.items {
             let ik = c.ik;
             let rows = waiting_rows(write, &ik)?;
+            if !rows.is_empty() {
+            }
             if rows.is_empty() || self.blocked_code(write, &ik, now)?.is_some() {
                 continue;
             }

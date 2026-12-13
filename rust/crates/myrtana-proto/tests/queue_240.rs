@@ -270,7 +270,7 @@ fn the_repeat_windows_are_10_30_120_300_seconds_one_ms_before_and_exactly() {
         let again = pass(&mut w, &mid, now).unwrap_or_else(|| panic!("window {n}: due"));
         assert_eq!(again, first, "window {n}: the same envelope is repeated");
         sends += 1;
-        assert_eq!(w.reply(&mid, Some(&[0xFF; 3]), now), SEND_NETWORK_FAILURE);
+        assert_eq!(w.reply(&mid, None, now), SEND_NETWORK_FAILURE);
         seqs.push(format!("{n}:{offset}:0:1"));
     }
     assert_eq!(seqs.join("|"), r.req_text('c'));
@@ -300,7 +300,7 @@ fn after_five_attempts_the_message_is_not_sent_until_tor_is_back() {
         now += i64::try_from(interval * 1000).expect("fits");
         assert!(pass(&mut w, &mid, now).is_some());
         sends += 1;
-        assert_eq!(w.reply(&mid, Some(&[0xFF; 3]), now), SEND_NETWORK_FAILURE);
+        assert_eq!(w.reply(&mid, None, now), SEND_NETWORK_FAILURE);
     }
     assert_eq!(sends, 5);
     // task 292 (R67): no stop. 900 s later the repeat is due and goes out again
@@ -310,7 +310,7 @@ fn after_five_attempts_the_message_is_not_sent_until_tor_is_back() {
         "the repeat goes on after exhaustion"
     );
     sends += 1;
-    assert_eq!(w.reply(&mid, Some(&[0xFF; 3]), now), SEND_NETWORK_FAILURE);
+    assert_eq!(w.reply(&mid, None, now), SEND_NETWORK_FAILURE);
     assert!(
         !w.out.due(&mid, now),
         "the next repeat is 120 s after this failure"

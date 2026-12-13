@@ -475,7 +475,13 @@ pub fn licenses_dir(exe: &std::path::Path) -> std::path::PathBuf {
 /// The third-party components: (name, version, license). The licence texts are in each package.
 pub const ABOUT_THIRD_PARTY: [(&str, &str, &str); 3] = [
     ("egui and eframe", "0.38.0", "MIT OR Apache-2.0"),
-    ("Tor", "0.4.9.17", "BSD-3-Clause"),
+    // Task 301: the Tor licence text (LICENSES\tor\LICENSE.txt) is 3-clause BSD; the tor binary
+    // also prints a GNU GPL notice (tor --version). Both are shown.
+    (
+        "Tor",
+        "0.4.9.17",
+        "3-clause BSD; the build also reports the GNU GPL notice (see LICENSES\\tor)",
+    ),
     (
         "lyrebird (obfs4 transport)",
         "bundled with Tor",

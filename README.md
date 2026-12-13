@@ -1,80 +1,38 @@
-﻿<p align="center">
-  <img src="assets/myrtana_logo_tg.svg" width="160" alt="Myrtana logo">
-</p>
+# Myrtana
 
-<h1 align="center">Myrtana</h1>
+Myrtana is a private messenger. Messages travel over Tor between nodes, and each node
+keeps its own encrypted store on your computer.
 
-<p align="center">A serverless, end-to-end encrypted messenger that runs over Tor.</p>
+This branch (`rust-port`) holds the Rust version 2.0 of Myrtana, in the `rust/` folder.
+The Python version 1.0 stays on the `main` branch.
 
----
+## Version 2.0
 
-## What it is
+- Platforms: Windows and Linux (x86-64).
+- Components: the node window (`myrtana-window`) and the node server (`myrtana-server`).
+- Tor is used for all network traffic. Windows packages include Tor 0.4.9.17; on Linux,
+  install Tor 0.4.9.16 or newer yourself (see the package `INSTALL.txt`).
+- Licence: GNU Affero General Public License v3.0 (AGPL-3.0). The licence texts of Tor,
+  lyrebird and the Rust crates are in the `LICENSES` folder of each package.
 
-Myrtana lets two people exchange encrypted messages directly, without a central server. Every participant runs the program on their own computer. There is no account, no phone number and no company that holds your messages.
+## Limitations
 
-## What it is for
+- Restoring from the recovery phrase does not restore messages or contacts.
+- A message can wait for the recipient's keys before it is sent.
+- Protection does not cover a device that is taken together with its password.
+- No external security audit has been done. The release is not code-signed.
+- The Linux window has not been checked on every desktop environment.
 
-- Private conversation between two people who have exchanged contact cards.
-- Communication that does not depend on a provider: nothing is stored on a server that you do not control.
-- A reviewable design: the protocol, the threat model and the test vectors are public.
+## Build
 
-## How it works
+    cd rust
+    cargo build --release -p myrtana-window -p myrtana-server
 
-1. **Identity.** A 12-word recovery phrase (BIP-39) creates your identity. The program derives its keys from the phrase and the password you set for the node. The phrase is shown once; write it down.
-2. **Contacts.** You exchange contact cards (`myrtana:` text). Each side checks a short safety number, so you can be sure you are talking to the right person.
-3. **Transport.** Your node publishes a Tor onion service. Messages travel over Tor between the two onion addresses. No IP addresses are exposed to each other by the protocol.
-4. **Messages.** Each message is sealed in an encrypted envelope (HPKE, ChaCha20-Poly1305, Ed25519 signatures). Replays are rejected.
-5. **Offline recipient.** If the other side is offline, the message waits in the sender's own queue and is delivered when both nodes are online. There are no relay servers; messages are not stored anywhere except on the sender's and receiver's computers.
-6. **Local storage.** Keys and contacts are kept in one encrypted file, `keys.sqlite`, protected by your password (Argon2id). Message text is encrypted at rest.
+Tests: `cargo test --workspace --no-fail-fast` (set `MYRTANA_PYTHON` to a Python
+interpreter with the reference dependencies for the cross-check tests).
 
-## Current status: v1.0
+## Links
 
-- Windows only (installer, tabs for node, chat, recovery and about).
-- Chat with contacts, node creation, restore from the recovery phrase, export and import of contacts.
-- Notifications about new messages inside the window; no sound.
-- Secrets are erased when the program is closed or Windows shuts down (as long as the shutdown is orderly).
-
-Not yet available: relays for offline delivery, group chats, public addresses for strangers, Linux and macOS, a Rust core.
-
-## Install
-
-1. Download `MyrtanaSetup.exe` from the [Releases](https://github.com/myrtanaproject/Myrtana/releases) page.
-2. Check its SHA-256 against the value in the release notes.
-3. Run it. The installer is not code-signed yet, so Windows SmartScreen will show a warning about an unknown publisher.
-
-Keys are stored only on your computer. Back up your recovery phrase on paper; without it a lost node cannot be restored.
-
-## Documentation
-
-- [Protocol specification (v2)](docs/protocol-v2.md)
-- [Security audit](docs/security-audit.md) and fixes
-- [Known test skips and manual checks](docs/test-skips.md)
-- [Moving a node to another computer](docs/node-move.md)
-- [Integrity layer of the local store](docs/integrity-layer-v1.md)
-- [Key derivation domains](docs/key-domains.md)
-- [Dependency audit](docs/dependency-audit.md)
-- [Roadmap](ROADMAP.md)
-
-## Building from source
-
-Python 3.14 is used for development. Install the pinned dependencies with hashes:
-
-```
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
-```
-
-Run the tests from `crypto\v2` with `-m unittest discover` (no network needed). Tests that need a real Tor are in `crypto\v2\run_net_tests.py`.
-
-## License
-
-GNU Affero General Public License v3.0 — see [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY_LICENSES.txt](build/installer/THIRD_PARTY_LICENSES.txt).
-
-## Contributing
-
-Contributions are not accepted yet: the contributor agreement is being reviewed. Please open an issue to discuss ideas or report problems in the meantime.
-
-## Contact
-
-- Project site: https://myrtanaproject.blogspot.com/
+- Website: https://myrtanaproject.blogspot.com/
 - Email: myrtanaproject@gmail.com
+- GitHub: https://github.com/myrtanaproject/Myrtana

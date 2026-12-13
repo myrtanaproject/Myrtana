@@ -2,6 +2,10 @@
 
 **License:** GNU Affero General Public License v3.0 (AGPL-3.0). See `LICENSES\Myrtana.txt`.
 
+## Platforms
+- Windows (`myrtana-window.exe`, `myrtana-server.exe`, installer `Myrtana-2.0.0-Setup`).
+- Linux (x86-64, `myrtana-window`, `myrtana-server`, package `.tar.gz`). Tor 0.4.9.16 or newer is installed separately (see `INSTALL.txt`).
+
 ## What is new
 - Rust port of the program: the node window (`myrtana-window.exe`) and the node server (`myrtana-server.exe`).
 - Node choice screen: Open, Create node, Restore node and Browse on one row; the node list with Remove.

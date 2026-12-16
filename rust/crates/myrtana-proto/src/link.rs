@@ -546,7 +546,8 @@ fn error_spec(decision: ReplyDecision<'_>) -> Result<Option<(ErrorRef, Ik)>, ()>
                     },
                     p.ik_s,
                 )),
-                // an envelope of an epoch (no KEY_ID): no ERR_KEY_LOST (sections 9, 17.3)
+                // an envelope of an epoch (no KEY_ID): no ERR_KEY_LOST (sections 9, 17.3).
+                // A restored node answers such an envelope with ERR_EPOCH_EXCEEDED instead (R71, receive.rs).
                 Action::ReplyKeyLost => p.key_id.map(|key_id| {
                     (
                         ErrorRef::KeyLost {

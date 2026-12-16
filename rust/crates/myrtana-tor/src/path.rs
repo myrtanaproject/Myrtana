@@ -173,11 +173,33 @@ pub fn find_in_path(name: &str) -> Option<PathBuf> {
     find_in_path_with(name, &|k| std::env::var_os(k), Platform::host())
 }
 
+/// Task 303: the bundled executable `<exe_dir>/tor/tor.exe` (`tor` on Linux), where the installer puts
+/// Tor. `None` if the file is not there.
+pub fn bundled_tor(exe_dir: &std::path::Path, platform: Platform) -> Option<PathBuf> {
+    let name = if platform == Platform::Win32 {
+        "tor.exe"
+    } else {
+        "tor"
+    };
+    let p = exe_dir.join("tor").join(name);
+    p.is_file().then_some(p)
+}
+
 /// `tor_path()` with an injected environment: `MYRTANA_TOR_PATH` (stripped) if set — it must be an
-/// existing file — otherwise `find_in_path("tor")`. Errors are the Python texts (no path).
+/// existing file — otherwise the bundled `tor` next to the executable (`exe_dir`, task 303), otherwise
+/// `find_in_path("tor")`. Errors are the Python texts (no path).
 ///
 /// A `MYRTANA_TOR_PATH` that is not valid Unicode is used without stripping.
 pub fn tor_path_with(
+    environ: &dyn Fn(&str) -> Option<OsString>,
+    platform: Platform,
+) -> Result<PathBuf, TorError> {
+    tor_path_near(None, environ, platform)
+}
+
+/// `tor_path_with` with the directory of the running executable (task 303).
+pub fn tor_path_near(
+    exe_dir: Option<&std::path::Path>,
     environ: &dyn Fn(&str) -> Option<OsString>,
     platform: Platform,
 ) -> Result<PathBuf, TorError> {
@@ -193,11 +215,22 @@ pub fn tor_path_with(
         }
         return Ok(p);
     }
+    if let Some(p) = exe_dir.and_then(|d| bundled_tor(d, platform)) {
+        return Ok(p);
+    }
     find_in_path_with(TOR_EXE_NAME, environ, platform)
         .ok_or_else(|| TorError::fixed(texts::TOR_NOT_FOUND))
 }
 
-/// `tor_path()` over the process environment.
+/// `tor_path()` over the process environment: the bundled `tor` next to the running executable
+/// comes before PATH (task 303).
 pub fn tor_path() -> Result<PathBuf, TorError> {
-    tor_path_with(&|k| std::env::var_os(k), Platform::host())
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|e| e.parent().map(|p| p.to_path_buf()));
+    tor_path_near(
+        exe_dir.as_deref(),
+        &|k| std::env::var_os(k),
+        Platform::host(),
+    )
 }

@@ -228,12 +228,30 @@ fn plugin_exec(path: &Path) -> Result<(String, Option<PathBuf>), TorError> {
 pub fn bridge_config_with(
     environ: &dyn Fn(&str) -> Option<OsString>,
 ) -> Result<Option<BridgeConfig>, TorError> {
+    bridge_config_near(None, environ)
+}
+
+/// `bridge_config_with` with the directory of the running executable (task 303): without
+/// `MYRTANA_OBFS4_PATH` the bundled lyrebird is used when it is there.
+pub fn bridge_config_near(
+    exe_dir: Option<&Path>,
+    environ: &dyn Fn(&str) -> Option<OsString>,
+) -> Result<Option<BridgeConfig>, TorError> {
     let bridges = parse_bridges(&env_string(environ, ENV_BRIDGES))?;
     if bridges.is_empty() {
         return Ok(None);
     }
     let raw_path = env_string(environ, ENV_OBFS4_PATH);
-    let path = py_strip(&raw_path).trim_matches('"');
+    let stripped = py_strip(&raw_path).trim_matches('"').to_string();
+    let path_owned: String = if stripped.is_empty() {
+        match exe_dir.and_then(bundled_lyrebird) {
+            Some(p) => p.to_string_lossy().into_owned(),
+            None => stripped,
+        }
+    } else {
+        stripped
+    };
+    let path = path_owned.as_str();
     if path.is_empty() {
         return Err(TorError::owned(format!(
             "{ENV_BRIDGES} is set, but {ENV_OBFS4_PATH} is not: give the path to the obfs4 client"
@@ -261,5 +279,20 @@ pub fn bridge_config_with(
 
 /// `bridge_config()` over the process environment.
 pub fn bridge_config() -> Result<Option<BridgeConfig>, TorError> {
-    bridge_config_with(&|k| std::env::var_os(k))
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|e| e.parent().map(Path::to_path_buf));
+    bridge_config_near(exe_dir.as_deref(), &|k| std::env::var_os(k))
+}
+
+/// Task 303: the bundled lyrebird `<exe_dir>/tor/pluggable_transports/lyrebird.exe` (`lyrebird` on
+/// Linux), where the installer puts it. `None` if the file is not there.
+pub fn bundled_lyrebird(exe_dir: &Path) -> Option<PathBuf> {
+    let name = if cfg!(windows) {
+        "lyrebird.exe"
+    } else {
+        "lyrebird"
+    };
+    let p = exe_dir.join("tor").join("pluggable_transports").join(name);
+    p.is_file().then_some(p)
 }

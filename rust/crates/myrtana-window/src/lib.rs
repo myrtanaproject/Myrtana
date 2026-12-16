@@ -464,7 +464,7 @@ pub const TOR_PROJECT_URL: &str = "https://torproject.org";
 
 /// Task 304: the "Check Tor connection" button and its texts on the start screen.
 pub const CHECK_TOR_BUTTON: &str = "Check Tor connection";
-pub const GET_BRIDGES_BUTTON: &str = "Get Bridges";
+pub const GET_BRIDGES_BUTTON: &str = "Set bridges";
 pub const SAVE_BRIDGES_BUTTON: &str = "Save";
 pub const TOR_CHECKING: &str = "Checking Tor...";
 pub const TOR_WORKS: &str = "Tor works";
@@ -519,6 +519,8 @@ pub const ABOUT_THIRD_PARTY: [(&str, &str, &str); 3] = [
 /// An item of the strip (the left menu), in the order of the strip.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MenuItem {
+    /// Task 307: the first tab «Tor»: the status, the checks, the connection.
+    Tor,
     /// The node choice screen.
     Node,
     /// The chats screen (contacts).
@@ -527,14 +529,18 @@ pub enum MenuItem {
     Profile,
     /// Task 297: the About screen (last item of the strip).
     About,
+    /// Task 307: the «Get Bridges» screen (not in the strip; opened from the Tor tab).
+    Bridges,
 }
 
 /// The items of the strip, top to bottom: "Node", "Profile", "Contacts", "About" (task 297: About last).
-pub fn menu_items() -> [MenuItem; 4] {
+pub fn menu_items() -> [MenuItem; 5] {
+    // Task 307 (owner): the Tor tab goes after the contacts.
     [
         MenuItem::Node,
         MenuItem::Profile,
         MenuItem::Contacts,
+        MenuItem::Tor,
         MenuItem::About,
     ]
 }
@@ -542,6 +548,8 @@ pub fn menu_items() -> [MenuItem; 4] {
 /// The hover text of a strip item (the node item has none).
 pub fn menu_hint(item: MenuItem) -> Option<&'static str> {
     match item {
+        MenuItem::Tor => Some(TOR_TITLE),
+        MenuItem::Bridges => Some(BRIDGES_TITLE),
         MenuItem::Node => None,
         MenuItem::Contacts => Some(CONTACTS_TITLE),
         MenuItem::Profile => Some(PROFILE_TITLE),
@@ -553,7 +561,7 @@ pub fn menu_hint(item: MenuItem) -> Option<&'static str> {
 /// node (task 266, owner's request), and not while the recovery phrase is on the screen.
 pub fn menu_item_enabled(item: MenuItem, open: bool, mnemonic_shown: bool) -> bool {
     match item {
-        MenuItem::Node | MenuItem::About => true,
+        MenuItem::Node | MenuItem::About | MenuItem::Tor | MenuItem::Bridges => true,
         MenuItem::Contacts | MenuItem::Profile => open && !mnemonic_shown,
     }
 }
@@ -594,3 +602,89 @@ pub fn profile_card_text(open: bool, own_card: Option<&str>) -> Option<&str> {
         Some(MSG_OPEN_NODE_FIRST)
     }
 }
+
+/// Task 307: the first tab and its texts (English).
+pub const TOR_TITLE: &str = "Tor";
+/// The heading of the Tor tab.
+pub const CONNECT_TOR_HEADING: &str = "Connect to Tor";
+pub const BRIDGES_TITLE: &str = "Set bridges";
+/// Task 307 (owner): when Tor is connected the second button is «Disconnect», otherwise «Get Bridges».
+pub const DISCONNECT_TOR_BUTTON: &str = "Disconnect";
+/// Task 307 (owner): no bridges on this PC: the Tor tab asks to set them.
+pub const TOR_SET_BRIDGES_HINT: &str = "No bridges set. Set bridges to continue.";
+pub const CONNECT_TOR_BUTTON: &str = "Check Tor";
+/// The layout of the Tor tab (ui\\myrtana-connect-button.html): the hint under the buttons.
+pub const TOR_HINT_IDLE: &str = "Connect to continue to your node.";
+pub const TOR_HINT_CONNECTING: &str = "Waiting for Tor to reach 100%.";
+pub const TOR_HINT_CONNECTED: &str = "Opening your node...";
+pub const TOR_CONNECTED_TEXT: &str = "Tor connected";
+pub const TOR_NOT_CONNECTED_TEXT: &str = "Tor not connected";
+pub const TOR_NOT_CHECKED_TEXT: &str = "Tor not checked";
+pub const CONNECTING_TOR: &str = "Connecting...";
+
+/// Task 307 (owner): the informative status line of the Tor tab: the bridges on this PC (their
+/// count) and what Tor is doing. The bridge lines themselves are never shown.
+pub fn tor_status_line(state: TorState, bridges: usize) -> String {
+    if bridges == 0 {
+        return match state {
+            TorState::Connected => "bridges no, Tor is ready!".to_owned(),
+            TorState::Checking => "bridges no, checking, please wait...".to_owned(),
+            TorState::NotConnected => {
+                "bridges no, Tor not connected: set bridges to connect".to_owned()
+            }
+            TorState::Idle => "bridges no: press Check Tor, or set bridges".to_owned(),
+        };
+    }
+    let head = format!("bridges yes ({bridges})");
+    match state {
+        TorState::Connected => format!("{head}, Tor is ready!"),
+        TorState::Checking => format!("{head}, connecting, please wait..."),
+        TorState::Idle | TorState::NotConnected => {
+            format!("{head}, Tor not connected: press Check Tor")
+        }
+    }
+}
+
+/// The status text of the Tor tab for a state (a state never checked is "not checked").
+pub fn tor_status_text(state: TorState) -> &'static str {
+    match state {
+        TorState::Idle => TOR_NOT_CONNECTED_TEXT,
+        TorState::Checking => CONNECTING_TOR,
+        TorState::Connected => TOR_CONNECTED_TEXT,
+        TorState::NotConnected => TOR_NOT_CONNECTED_TEXT,
+    }
+}
+
+/// «Connect to Tor» is not active while a check or a connection is running.
+pub fn tor_connect_enabled(busy: bool) -> bool {
+    !busy
+}
+
+/// The hint under the Tor tab buttons.
+pub fn tor_hint(state: TorState) -> &'static str {
+    match state {
+        TorState::Idle | TorState::NotConnected => TOR_HINT_IDLE,
+        TorState::Checking => TOR_HINT_CONNECTING,
+        TorState::Connected => TOR_HINT_CONNECTED,
+    }
+}
+
+/// The second button of the Tor tab: «Disconnect» when connected, otherwise «Get Bridges».
+pub fn second_button_is_disconnect(state: TorState) -> bool {
+    state == TorState::Connected
+}
+
+/// The window moves to the node entry as soon as Tor is connected (green).
+pub fn enter_node_on(state: TorState) -> bool {
+    state == TorState::Connected
+}
+
+/// Task 307 (owner): the live check of the bridge text in the «Get Bridges» window.
+pub const BRIDGES_ENTER_HINT: &str = "Paste the bridge lines, one per line.";
+pub const BRIDGES_LINES_OK: &str = "bridge line(s) look correct.";
+
+/// Task 307 (owner): a short own explanation next to the bridge field (no logo; the official
+/// site is only linked, not fetched).
+pub const BRIDGES_EXPLAIN: &str = "Bridges are relay addresses that help Tor connect where Tor is blocked. Get bridge lines from the official site, then paste them here, one per line.";
+pub const TOR_ATTRIBUTION_LINE: &str =
+    "Tor is a trademark of The Tor Project; all rights reserved.";

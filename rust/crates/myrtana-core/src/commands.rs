@@ -87,9 +87,13 @@ use myrtana_ipc::{
 };
 use myrtana_proto::contact::ContactError;
 use myrtana_proto::epoch_send::EpochRandom;
-use myrtana_proto::node_layer::{NodeErrorCode, card_add, card_prepare, parse_card_for_import};
+use myrtana_proto::node_layer::{
+    CardImportCode, NodeErrorCode, card_add, card_prepare, parse_card_for_import,
+};
 use myrtana_proto::pending::{TofuQueue, confirm_res_contact, reject_res_contact};
 use myrtana_store::IntegrityEvent;
+use myrtana_store::StoreError;
+use myrtana_store::read::ReadOnlyStore;
 use myrtana_store::write::with_write_transaction;
 use unicode_normalization::UnicodeNormalization;
 use zeroize::Zeroizing;
@@ -1364,6 +1368,17 @@ pub fn own_card(state: &CoreState) -> Result<Map, CoreError> {
     Ok(out)
 }
 
+/// Task 305: the contact with this IK is hidden by «Remove» and its stored address is `onion`
+/// (the same card). Such a contact is added again through the usual steps.
+fn hidden_same_card(read: &ReadOnlyStore, ik: &[u8; 32], onion: &str) -> Result<bool, StoreError> {
+    if !read.contact_hidden(ik)? {
+        return Ok(false);
+    }
+    Ok(read
+        .address_book_get_by_onion(onion)?
+        .is_some_and(|c| c.ik == *ik))
+}
+
 /// `_card_import_prepare(state, card)`: not open — `NODE_NOT_OPEN`; not a string or the card
 /// does not parse (`contact card: invalid format` / `contact card: invalid identity key` of
 /// `card.py`) — `BAD_ARG`; `NODE_NEEDS_MNEMONIC`, `OWN_CARD`, `PIN_MISMATCH`,
@@ -1376,11 +1391,25 @@ pub fn card_import_prepare(state: &CoreState, card: &Json) -> Result<Map, CoreEr
     };
     let (onion, ik_pub) = parse_card_for_import(text).map_err(|c| err(c.as_str()))?;
     let onion_in = onion.clone();
+    let onion_for_flag = onion.clone();
     let (result, events) = state
         .node
         .run(move |s: &mut NodeStores| {
             let mut events = Vec::new();
-            let r = card_prepare(&s.read, &onion_in, &ik_pub, &mut events);
+            // Task 305: a contact hidden by «Remove» and added again with the same card goes on to
+            // the safety number as a new contact (the name is given again, the keys are kept).
+            let r = match hidden_same_card(&s.read, &ik_pub, &onion_in) {
+                Err(e) => Err(e),
+                Ok(true) => match s.read.node_seeds() {
+                    Ok(Some((ik_seed, _onion_seed))) => {
+                        let ik_node = public_from_seed(&ik_seed);
+                        Ok(Ok(ik_node))
+                    }
+                    Ok(None) => Ok(Err(CardImportCode::NodeNeedsMnemonic)),
+                    Err(e) => Err(e),
+                },
+                Ok(false) => card_prepare(&s.read, &onion_in, &ik_pub, &mut events),
+            };
             (r, events)
         })
         .map_err(node_err)?;
@@ -1395,9 +1424,18 @@ pub fn card_import_prepare(state: &CoreState, card: &Json) -> Result<Map, CoreEr
         let mut imports = lock(&state.card_imports);
         imports.add(ik_pub, onion, now, Some(now), |b| state.fill(b))?
     };
+    // Task 305: the window says that the contact was removed before (the status line).
+    let was_removed = state
+        .node
+        .run(move |s: &mut NodeStores| hidden_same_card(&s.read, &ik_pub, &onion_for_flag))
+        .map_err(node_err)?
+        .unwrap_or(false);
     let mut out = Map::new();
     out.insert("token", Json::from(token));
     out.insert("safety_number", Json::from(shown));
+    if was_removed {
+        out.insert("was_removed", Json::Bool(true));
+    }
     Ok(out)
 }
 
@@ -1430,6 +1468,16 @@ pub fn card_import_confirm(
         .run(move |s: &mut NodeStores| {
             let mut events = Vec::new();
             let r = with_write_transaction(&mut s.write, |tx| {
+                // Task 305: a hidden contact of the same card is shown again with the new name.
+                let hidden = tx.contact_hidden(&item.ik)?
+                    && tx
+                        .address_book_get_by_onion(&item.onion)?
+                        .is_some_and(|c| c.ik == item.ik);
+                if hidden {
+                    tx.contact_hidden_set(&item.ik, false)?;
+                    tx.address_book_rename(&item.ik, &name)?;
+                    return Ok(None);
+                }
                 card_add(tx, &item.onion, &item.ik, &name, added_at, &mut events)
             });
             (r, events)
@@ -1453,9 +1501,11 @@ pub fn contacts_list(state: &CoreState) -> Result<Map, CoreError> {
         .node
         .run(|s: &mut NodeStores| {
             s.read.address_book_list().map(|l| {
+                // Task 305: hidden contacts are not in the list.
                 let rows: Vec<([u8; 32], String, i64)> = l
                     .items
                     .into_iter()
+                    .filter(|c| !s.read.contact_hidden(&c.ik).unwrap_or(false))
                     .map(|c| (c.ik, c.display_name, c.added_at_ms))
                     .collect();
                 (rows, l.events)
@@ -1901,10 +1951,10 @@ pub fn remove_contact(state: &CoreState, args: Map) -> Result<Map, CoreError> {
             if !has.present {
                 return (Err(CODE_NOT_IN_CONTACTS), has.events);
             }
+            // Task 305 (owner decision 2026-12-16): «Remove» hides the contact; the keys, the
+            // conversation and the queue are kept, so adding the contact again needs no new exchange.
             let removed = with_write_transaction(&mut s.write, |tx| {
-                tx.messages_delete_contact(&ik)?;
-                tx.send_queue_delete_contact(&ik)?;
-                tx.contact_remove_with_keys(&ik)?;
+                tx.contact_hidden_set(&ik, true)?;
                 Ok(())
             });
             match removed {

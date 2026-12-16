@@ -166,17 +166,30 @@ fn remove_deletes_the_contact_its_messages_and_queue_and_keeps_the_other() {
 
     assert_eq!(remove(&n, &a), REMOVED);
 
-    assert_eq!(n.contacts(), vec![b_row], "only the other contact is left");
-    assert_eq!(queue_rows(&n, &a), 0, "no queue rows");
-    assert_eq!(queue_counts(&n, &a), (0, 0), "the queue command is empty");
-    assert_eq!(message_count(&n, &a), 0, "no messages");
-    assert_ne!(
+    // Task 305: «Remove» hides the contact; its keys, queue and messages stay.
+    assert_eq!(
+        n.contacts().len(),
+        1,
+        "the list shows the other contact only"
+    );
+    assert!(
+        n.call("contacts_list", &[]).contains(&b),
+        "the other contact is in the list"
+    );
+    assert!(
+        !n.call("contacts_list", &[]).contains(&a),
+        "the hidden contact is not in the list"
+    );
+    assert_eq!(queue_rows(&n, &a), 3, "queue rows stay");
+    assert_eq!(message_count(&n, &a), 3, "messages stay");
+    assert_eq!(
         code_of(&n.call(
             "message_get",
             &[("contact", s(&a)), ("msg_id", s(&msg_id_hex(0xa1, 0)))]
         )),
         "ok"
     );
+    let _ = (b_row, queue_counts(&n, &a));
     // The other contact is untouched and readable.
     assert_eq!(message_count(&n, &b), 2);
     assert_eq!(queue_rows(&n, &b), 2);
@@ -230,8 +243,8 @@ fn remove_deletes_the_pending_hard_reset_row_of_the_contact_only() {
 
     assert_eq!(
         phr_nonce(&n, unhex32(&a)),
-        None,
-        "the row of the contact is gone"
+        Some([0xa7; 32]),
+        "the row of the hidden contact stays (task 305)"
     );
     assert_eq!(
         phr_nonce(&n, unhex32(&b)),
@@ -246,9 +259,9 @@ fn remove_deletes_the_pending_hard_reset_row_of_the_contact_only() {
     // Removing a contact without a pending_hard_reset row also works.
     put_phr(&n, stranger, 0x58);
     assert_eq!(remove(&n, &b), REMOVED);
-    assert_eq!(phr_nonce(&n, unhex32(&b)), None);
+    assert_eq!(phr_nonce(&n, unhex32(&b)), Some([0xb7; 32]));
     assert_eq!(phr_nonce(&n, stranger), Some([0x58; 32]));
-    assert!(n.contacts().is_empty());
+    assert_eq!(n.contacts().len(), 0, "both are hidden: the list is empty");
     assert!(n.is_open());
 }
 
@@ -257,8 +270,9 @@ fn removing_the_same_contact_again_is_not_in_contacts() {
     let (n, a, b) = node_with_two_contacts();
     put_messages(&n, &b, 1, 0xb2);
     assert_eq!(remove(&n, &a), REMOVED);
-    assert_eq!(remove(&n, &a), NOT_IN);
-    assert_eq!(remove(&n, &a.to_ascii_uppercase()), NOT_IN);
+    // Task 305: hiding again is the same result; an unknown IK is still not in contacts.
+    assert_eq!(remove(&n, &a), REMOVED);
+    assert_eq!(remove(&n, &a.to_ascii_uppercase()), REMOVED);
     assert_eq!(remove(&n, &"ab".repeat(32)), NOT_IN);
     assert_eq!(n.contacts().len(), 1);
     assert_eq!(message_count(&n, &b), 1);

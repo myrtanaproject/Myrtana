@@ -20,12 +20,11 @@ use myrtana_ipc::{CoreClient, DEFAULT_PIPE, Json, Map};
 use myrtana_memlock::KillOnCloseJob;
 use myrtana_window::{
     ABOUT_DESCRIPTION, ABOUT_LICENSE_LINE, ABOUT_LIMITS, ABOUT_LINKS, ABOUT_THIRD_PARTY,
-    ABOUT_VERSION, BRIDGES_HINT, BRIDGES_SAVED, BRIDGES_URL, CARD_HINT, CARD_TITLE,
-    CHECK_TOR_BUTTON, COPIED_DONE, COPY_BUTTON, GET_BRIDGES_BUTTON, LICENSES_HINT, MenuItem,
-    OPEN_FOLDER_BUTTON, OPEN_LICENSE_BUTTON, SAVE_BRIDGES_BUTTON, TOR_CHECKING, TOR_NOT_CONNECTED,
-    TOR_NOT_ENDORSED_LINE, TOR_PROJECT_URL, TOR_TRADEMARK_LINE, TOR_WORKS, TorState, licenses_dir,
-    menu_hint, menu_item_enabled, menu_items, profile_add_enabled, profile_card_text,
-    project_license_path,
+    ABOUT_VERSION, BRIDGES_HINT, BRIDGES_SAVED, BRIDGES_URL, CARD_HINT, CARD_TITLE, COPIED_DONE,
+    COPY_BUTTON, GET_BRIDGES_BUTTON, LICENSES_HINT, MenuItem, OPEN_FOLDER_BUTTON,
+    OPEN_LICENSE_BUTTON, SAVE_BRIDGES_BUTTON, TOR_NOT_ENDORSED_LINE, TOR_PROJECT_URL,
+    TOR_TRADEMARK_LINE, TorState, licenses_dir, menu_hint, menu_item_enabled, menu_items,
+    profile_add_enabled, profile_card_text, project_license_path,
 };
 use myrtana_window::{
     ADD_CONTACT_BUTTON, ADD_CONTACT_TITLE, BROWSE_BUTTON, CANCEL_BUTTON, CARD_LABEL, CHAT_TITLE,
@@ -33,17 +32,22 @@ use myrtana_window::{
     CREATE_BUTTON, CREATE_DONE, CREATE_HINT, CardCheck, ChatItem, ConfirmRefused, ContactRow,
     ERR_CHECK_AGAIN, ERR_NO_CONTACT, ERR_PASSWORD_EMPTY, FOLDER_BUTTON, MESSAGES_PAGE,
     MNEMONIC_SAVED_BUTTON, MNEMONIC_SHOWN_ONCE, MNEMONIC_TITLE, MNEMONIC_WARNING, MSG_CARD_CHECKED,
-    MSG_OPEN_NODE_FIRST, MessageRow, NAME_LABEL, NO_VALUE, NodeRow, OPEN_BUSY, OPEN_BUTTON,
-    OPEN_DONE, PASSWORD_AGAIN_LABEL, PASSWORD_LABEL, REMOVE_BUTTON, REMOVE_TITLE, REMOVED_DONE,
-    RESTORE_BUSY, RESTORE_BUTTON, RESTORE_ENTRY_BUTTON, RESTORE_PASSWORD_LABEL, RESTORE_TITLE,
-    RESTORE_WORDS_LABEL, SAFETY_LABEL, TOFU_ACCEPT_BUTTON, TOFU_REJECT_BUTTON, TOFU_TITLE,
-    TofuDialog, TofuRequest, WINDOW_TITLE, can_remove, close_status, default_store_folder,
-    forget_node, last_time, node_rows, parse_card_confirm, parse_card_prepare, parse_contact_rows,
-    parse_create_reply, parse_message_text, parse_messages, parse_open_reply, parse_own_card,
-    parse_queue_counts, parse_queue_text, parse_restore_reply, parse_send_reply, parse_tofu_answer,
-    parse_tofu_pending, prepare_card_text, prepare_confirm, prepare_restore, prepare_send_text,
-    remember_node, remove_prompt, restore_args, restore_folder_check, validate_new_password,
-    wipe_text,
+    MSG_CARD_REMOVED, MSG_CONTACT_RESTORED, MSG_OPEN_NODE_FIRST, MessageRow, NAME_LABEL, NO_VALUE,
+    NodeRow, OPEN_BUSY, OPEN_BUTTON, OPEN_DONE, PASSWORD_AGAIN_LABEL, PASSWORD_LABEL,
+    REMOVE_BUTTON, REMOVE_TITLE, REMOVED_DONE, RESTORE_BUSY, RESTORE_BUTTON, RESTORE_ENTRY_BUTTON,
+    RESTORE_PASSWORD_LABEL, RESTORE_TITLE, RESTORE_WORDS_LABEL, SAFETY_LABEL, TOFU_ACCEPT_BUTTON,
+    TOFU_REJECT_BUTTON, TOFU_TITLE, TofuDialog, TofuRequest, WINDOW_TITLE, can_remove,
+    close_status, default_store_folder, forget_node, last_time, node_rows, parse_card_confirm,
+    parse_card_prepare, parse_contact_rows, parse_create_reply, parse_message_text, parse_messages,
+    parse_open_reply, parse_own_card, parse_queue_counts, parse_queue_text, parse_restore_reply,
+    parse_send_reply, parse_tofu_answer, parse_tofu_pending, prepare_card_text, prepare_confirm,
+    prepare_restore, prepare_send_text, remember_node, remove_prompt, restore_args,
+    restore_folder_check, validate_new_password, wipe_text,
+};
+use myrtana_window::{
+    BRIDGES_ENTER_HINT, BRIDGES_EXPLAIN, BRIDGES_LINES_OK, BRIDGES_TITLE, CONNECT_TOR_BUTTON,
+    CONNECT_TOR_HEADING, DISCONNECT_TOR_BUTTON, TOR_ATTRIBUTION_LINE, TOR_SET_BRIDGES_HINT,
+    enter_node_on, second_button_is_disconnect, tor_connect_enabled, tor_hint, tor_status_line,
 };
 use myrtana_window::{
     CHAT_INPUT_HEIGHT, DELETE_CHAT_BUTTON, DELETE_CHAT_CONFIRM, DELETE_CHAT_TITLE,
@@ -701,8 +705,13 @@ struct App {
     tor_state: TorState,
     tor_rx: Option<std::sync::mpsc::Receiver<bool>>,
     /// Task 304: the bridges panel after a failed check. The text is kept only in memory.
-    bridges_open: bool,
     bridges_text: String,
+    /// Task 307 (owner, 2026-12-16): «Get Bridges» opens a separate window for the bridge lines.
+    bridges_window_open: bool,
+    /// Task 307 (owner): bridges are set on this PC (read at start and after a save).
+    bridges_present: bool,
+    /// Task 307: how many bridge lines are set on this PC (for the status line).
+    bridges_count: usize,
     bridges_message: Option<String>,
 }
 
@@ -718,6 +727,8 @@ struct AddContact {
     status: String,
     /// A request is in flight: the fields and the buttons wait.
     busy: bool,
+    /// Task 305: the contact was removed before (the same card is added again).
+    removed: bool,
 }
 
 impl AddContact {
@@ -737,6 +748,34 @@ impl AddContact {
 }
 
 /// Decodes a PNG into a texture; `None` when the bytes are not a valid PNG (text without an icon).
+/// Task 307: opens a web link in the browser of the system (the link works in the second window too).
+fn open_in_browser(url: &str) {
+    #[cfg(windows)]
+    let _ = std::process::Command::new("explorer").arg(url).spawn();
+    #[cfg(not(windows))]
+    let _ = std::process::Command::new("xdg-open").arg(url).spawn();
+}
+
+/// Task 307: the number of bridge lines set on this PC (`MYRTANA_BRIDGES` or `bridges.txt`).
+fn saved_bridges_count() -> usize {
+    let env = std::env::var("MYRTANA_BRIDGES").unwrap_or_default();
+    let text = if env.trim().is_empty() {
+        myrtana_tor::bridges::read_bridges_file(&|k| std::env::var_os(k))
+    } else {
+        env
+    };
+    myrtana_tor::bridges::parse_bridges(&text).map_or(0, |v| v.len())
+}
+
+/// Task 307: bridge lines are set: `MYRTANA_BRIDGES`, or the saved `bridges.txt`.
+fn bridges_saved() -> bool {
+    let env = std::env::var("MYRTANA_BRIDGES").unwrap_or_default();
+    !env.trim().is_empty()
+        || !myrtana_tor::bridges::read_bridges_file(&|k| std::env::var_os(k))
+            .trim()
+            .is_empty()
+}
+
 fn load_png(ctx: &egui::Context, name: &str, bytes: &[u8]) -> Option<egui::TextureHandle> {
     let img = image::load_from_memory_with_format(bytes, image::ImageFormat::Png)
         .ok()?
@@ -782,6 +821,10 @@ struct Icons {
     /// Task 304: the Tor status circles (green online, red offline), from the SVG of `ui\myrtana-icons`.
     tor_online: Option<egui::TextureHandle>,
     tor_offline: Option<egui::TextureHandle>,
+    /// Task 307 (Milten, owner's icon): the blue browser icon of the Tor tab in the left strip.
+    /// Task 307 (owner): the Tor tab icon: plain when bridges are on this PC, with a red dot when not.
+    rail_tor_plain: Option<egui::TextureHandle>,
+    rail_tor_offline: Option<egui::TextureHandle>,
 }
 
 impl Icons {
@@ -801,6 +844,8 @@ impl Icons {
             offline: icon!(ctx, "node-offline"),
             tor_online: icon!(ctx, "tor-online"),
             tor_offline: icon!(ctx, "tor-offline"),
+            rail_tor_plain: icon!(ctx, "rail-browser-plain"),
+            rail_tor_offline: icon!(ctx, "rail-browser-offline"),
         }
     }
 }
@@ -858,7 +903,12 @@ impl App {
             poll_pending: false,
             last_poll: Instant::now(),
             own_card: None,
-            view: MenuItem::Node,
+            // Task 307 (owner): with bridges the window opens on the node choice, without them on the Tor tab.
+            view: if bridges_saved() {
+                MenuItem::Node
+            } else {
+                MenuItem::Tor
+            },
             add: None,
             tofu: TofuDialog::default(),
             tofu_poll_pending: false,
@@ -869,8 +919,10 @@ impl App {
             server,
             tor_state: TorState::Idle,
             tor_rx: None,
-            bridges_open: false,
             bridges_text: String::new(),
+            bridges_present: bridges_saved(),
+            bridges_count: saved_bridges_count(),
+            bridges_window_open: false,
             bridges_message: None,
         };
         app.reload_list();
@@ -1122,7 +1174,12 @@ impl App {
                         Ok(c) => {
                             a.token = Some(c.token);
                             a.safety = Some(c.safety_number);
-                            a.status = MSG_CARD_CHECKED.to_owned();
+                            a.removed = c.was_removed;
+                            a.status = if c.was_removed {
+                                MSG_CARD_REMOVED.to_owned()
+                            } else {
+                                MSG_CARD_CHECKED.to_owned()
+                            };
                         }
                         Err(t) => a.status = t,
                     }
@@ -1134,9 +1191,14 @@ impl App {
                         Ok(text) => {
                             // `AddContactDialog.confirm`: fields cleared, the dialog closed, the
                             // contacts refreshed (`ContactsScreen._contact_added`).
+                            let said = if a.removed {
+                                MSG_CONTACT_RESTORED
+                            } else {
+                                text
+                            };
                             a.clear();
                             self.add = None;
-                            self.say(false, text.to_owned());
+                            self.say(false, said.to_owned());
                             self.poll_pending = false;
                             self.poll_now();
                         }
@@ -1813,81 +1875,114 @@ impl App {
             }
         });
         ui.add_space(8.0);
-        self.tor_section(ui);
     }
 
-    /// Task 304: "Check Tor connection" with its status, and the bridges panel after a failed check.
-    /// The check runs in its own thread (no node is opened, no keys are made).
-    fn tor_section(&mut self, ui: &mut egui::Ui) {
-        let got = self.tor_rx.as_ref().and_then(|rx| rx.try_recv().ok());
-        if let Some(connected) = got {
-            self.tor_state = if connected {
-                TorState::Connected
-            } else {
-                TorState::NotConnected
-            };
-            self.tor_rx = None;
-        }
-        let checking = self.tor_state == TorState::Checking;
+    /// Task 307 (layout: ui\\myrtana-connect-button.html): the first tab «Tor»: the heading, the status
+    /// (circle and text), the blue "Connect to Tor", the secondary "Get Bridges" and the hint.
+    fn tor_screen(&mut self, ui: &mut egui::Ui) {
+        self.poll_tor();
+        let busy = self.tor_state == TorState::Checking;
+        ui.label(RichText::new(CONNECT_TOR_HEADING).strong().size(18.0));
+        ui.add_space(6.0);
         ui.horizontal(|ui| {
-            let icon = match self.tor_state {
-                TorState::Connected => self.icons.tor_online.clone(),
-                TorState::NotConnected => self.icons.tor_offline.clone(),
-                TorState::Idle | TorState::Checking => None,
+            let icon = if self.tor_state == TorState::Connected {
+                self.icons.tor_online.clone()
+            } else {
+                self.icons.tor_offline.clone()
             };
             if let Some(t) = icon {
                 ui.add(egui::Image::new(&t).fit_to_exact_size(egui::vec2(16.0, 16.0)));
             }
+            ui.label(
+                RichText::new(tor_status_line(self.tor_state, self.bridges_count)).color(MUTED),
+            );
+        });
+        ui.add_space(18.0);
+        // Task 307 (owner): the two buttons in one row, the size of the general style.
+        let gap = ui.spacing().item_spacing.x;
+        let bw = (ui.available_width() - gap) / 2.0;
+        let size = egui::vec2(bw, CONTROL_HEIGHT);
+        ui.horizontal(|ui| {
             if ui
-                .add_enabled(!checking, egui::Button::new(CHECK_TOR_BUTTON))
+                .add_enabled(
+                    tor_connect_enabled(busy),
+                    primary(CONNECT_TOR_BUTTON).min_size(size),
+                )
                 .clicked()
             {
-                self.start_tor_check(ui.ctx());
+                self.start_tor_connect(ui.ctx());
             }
-            let text = match self.tor_state {
-                TorState::Idle => "",
-                TorState::Checking => TOR_CHECKING,
-                TorState::Connected => TOR_WORKS,
-                TorState::NotConnected => TOR_NOT_CONNECTED,
-            };
-            ui.label(text);
-            if self.tor_state == TorState::NotConnected
-                && !checking
-                && ui.button(GET_BRIDGES_BUTTON).clicked()
+            if second_button_is_disconnect(self.tor_state) {
+                // Task 307 (owner): the red «Disconnect» closes the open node with its chats, and the
+                // status goes back to «not connected» («Get Bridges» comes back).
+                let red = egui::Button::new(
+                    RichText::new(DISCONNECT_TOR_BUTTON).color(egui::Color32::WHITE),
+                )
+                .fill(RED)
+                .min_size(size);
+                if ui.add(red).clicked() {
+                    if self.open && !self.busy {
+                        self.busy = true;
+                        self.message = None;
+                        let _ = self.tx.send(Request::Close);
+                    }
+                    self.tor_state = TorState::NotConnected;
+                }
+            } else if ui
+                .add(sized(egui::Button::new(GET_BRIDGES_BUTTON)).min_size(size))
+                .clicked()
             {
-                self.bridges_open = true;
+                self.bridges_window_open = true;
             }
         });
-        if checking {
+        ui.add_space(10.0);
+        // Task 307 (owner): without bridges on this PC the tab asks to set them first.
+        let hint = if !self.bridges_present && !busy {
+            TOR_SET_BRIDGES_HINT
+        } else {
+            tor_hint(self.tor_state)
+        };
+        ui.label(RichText::new(hint).color(MUTED));
+        ui.add_space(12.0);
+        ui.label(RichText::new(BRIDGES_EXPLAIN).color(MUTED));
+        ui.add_space(6.0);
+        ui.label(RichText::new(TOR_ATTRIBUTION_LINE).color(MUTED).small());
+        if busy {
             ui.ctx()
                 .request_repaint_after(std::time::Duration::from_millis(500));
         }
-        if self.bridges_open {
-            self.bridges_panel(ui);
+    }
+
+    /// Task 307: the separate «Get Bridges» window: the link, the field of the bridge lines, "Save",
+    /// "Check Tor connection" and "Close". The lines are never shown back or logged.
+    fn bridges_window(&mut self, ctx: &egui::Context) {
+        if !self.bridges_window_open {
+            return;
         }
+        ctx.show_viewport_immediate(
+            egui::ViewportId::from_hash_of("myrtana-get-bridges"),
+            egui::ViewportBuilder::default()
+                .with_title(BRIDGES_TITLE)
+                .with_inner_size([520.0, 380.0]),
+            |ctx, _class| {
+                egui::CentralPanel::default().show(ctx, |ui| {
+                    self.bridges_form(ui);
+                });
+                if ctx.input(|i| i.viewport().close_requested()) {
+                    self.bridges_window_open = false;
+                }
+            },
+        );
     }
 
-    /// Task 304: one check of the Tor connection without bridges, in a thread of its own.
-    fn start_tor_check(&mut self, ctx: &egui::Context) {
-        let (tx, rx) = std::sync::mpsc::channel();
-        let ctx_done = ctx.clone();
-        std::thread::spawn(move || {
-            let connected = myrtana_tor::check::check_tor_connection(None);
-            let _ = tx.send(connected);
-            ctx_done.request_repaint();
-        });
-        self.tor_rx = Some(rx);
-        self.tor_state = TorState::Checking;
-    }
-
-    /// Task 304: the bridges panel. The lines are typed here and saved; they are never shown back,
-    /// logged or copied by the program. Errors name the line number only.
-    fn bridges_panel(&mut self, ui: &mut egui::Ui) {
+    fn bridges_form(&mut self, ui: &mut egui::Ui) {
+        self.poll_tor();
+        ui.label(RichText::new(BRIDGES_TITLE).strong());
         ui.add_space(6.0);
         ui.horizontal(|ui| {
             ui.label(BRIDGES_HINT);
             if ui.link(BRIDGES_URL).clicked() {
-                ui.ctx().open_url(egui::OpenUrl::new_tab(BRIDGES_URL));
+                open_in_browser(BRIDGES_URL);
             }
         });
         ui.add(
@@ -1895,7 +1990,21 @@ impl App {
                 .desired_rows(4)
                 .desired_width(f32::INFINITY),
         );
-        let checking = self.tor_state == TorState::Checking;
+        // Task 307 (owner, 2026-12-16): the lines are checked while they are typed. The error names
+        // the line number, never the text of the line.
+        match myrtana_tor::bridges::parse_bridges(&self.bridges_text) {
+            Ok(list) if list.is_empty() => {
+                ui.label(RichText::new(BRIDGES_ENTER_HINT).color(MUTED));
+            }
+            Ok(list) => {
+                ui.label(
+                    RichText::new(format!("{} {}", list.len(), BRIDGES_LINES_OK)).color(GREEN),
+                );
+            }
+            Err(e) => {
+                ui.label(RichText::new(e.to_string()).color(RED));
+            }
+        }
         ui.horizontal(|ui| {
             if ui.button(SAVE_BRIDGES_BUTTON).clicked() {
                 let exe_dir = std::env::current_exe()
@@ -1909,21 +2018,57 @@ impl App {
                 match result {
                     Ok(()) => {
                         wipe_text(&mut self.bridges_text);
+                        self.bridges_present = bridges_saved();
+                        self.bridges_count = saved_bridges_count();
                         self.bridges_message = Some(BRIDGES_SAVED.to_owned());
                     }
                     Err(e) => self.bridges_message = Some(e.to_string()),
                 }
             }
-            if ui
-                .add_enabled(!checking, egui::Button::new(CHECK_TOR_BUTTON))
-                .clicked()
-            {
-                self.start_tor_check(ui.ctx());
+            // Task 307 (owner): «Check Tor» is not in the bridges window; it is on the Tor tab.
+            if ui.button(CLOSE_BUTTON).clicked() {
+                self.bridges_window_open = false;
             }
         });
         if let Some(m) = &self.bridges_message {
             ui.label(m.as_str());
         }
+    }
+
+    /// Task 307: takes the result of a running check. A connected Tor moves the window from the
+    /// Tor tab to the node entry; a later loss of the connection only changes the status.
+    fn poll_tor(&mut self) {
+        let Some(rx) = &self.tor_rx else {
+            return;
+        };
+        if let Ok(connected) = rx.try_recv() {
+            self.tor_state = if connected {
+                TorState::Connected
+            } else {
+                TorState::NotConnected
+            };
+            self.tor_rx = None;
+            if enter_node_on(self.tor_state) && self.view == MenuItem::Tor {
+                self.view = MenuItem::Node;
+            }
+        }
+    }
+
+    /// Task 307: "Connect to Tor": without bridges first; if that fails and bridges are saved, with
+    /// them. The result is checked the same way as a check.
+    fn start_tor_connect(&mut self, ctx: &egui::Context) {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let ctx_done = ctx.clone();
+        // Task 307 (owner): with saved bridges the check goes through them; without bridges it runs
+        // directly, and a failure tells the user to set bridges (the status line).
+        let use_bridges = bridges_saved();
+        std::thread::spawn(move || {
+            let connected = myrtana_tor::check::check_tor_with(None, use_bridges);
+            let _ = tx.send(connected);
+            ctx_done.request_repaint();
+        });
+        self.tor_rx = Some(rx);
+        self.tor_state = TorState::Checking;
     }
 
     /// Task 255: `ui_mnemonic.RestoreScreen` (ui_mnemonic.py:220-305): the 12 words, the new
@@ -2139,6 +2284,15 @@ impl App {
             self.about_screen(ui);
             return;
         }
+        if self.view == MenuItem::Tor {
+            egui::ScrollArea::vertical()
+                .auto_shrink([false, false])
+                .show(ui, |ui| {
+                    ui.set_max_width(FORM_WIDTH.min(ui.available_width()));
+                    self.tor_screen(ui);
+                });
+            return;
+        }
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .show(ui, |ui| {
@@ -2176,6 +2330,8 @@ impl App {
             MenuItem::Profile
         } else if self.view == MenuItem::About {
             MenuItem::About
+        } else if matches!(self.view, MenuItem::Tor | MenuItem::Bridges) {
+            MenuItem::Tor
         } else {
             MenuItem::Node
         };
@@ -2189,6 +2345,9 @@ impl App {
                 MenuItem::Contacts if active => self.icons.contacts_blue.clone(),
                 MenuItem::Contacts => self.icons.contacts_grey.clone(),
                 MenuItem::About => self.icons.about.clone(),
+                MenuItem::Tor if self.bridges_present => self.icons.rail_tor_plain.clone(),
+                MenuItem::Tor => self.icons.rail_tor_offline.clone(),
+                MenuItem::Bridges => None,
                 // Task 266 (R62): as the node icon, by the state of the node.
                 MenuItem::Profile => match profile_icon(self.open) {
                     ProfileIcon::Color => self.icons.profile.clone(),
@@ -2380,6 +2539,7 @@ impl eframe::App for App {
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.poll();
+        self.bridges_window(ui.ctx());
         if self.chats() {
             if self.last_poll.elapsed() >= POLL_EVERY {
                 self.poll_pending = false;

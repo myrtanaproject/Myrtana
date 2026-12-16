@@ -31,6 +31,10 @@ pub const MSG_CARD_CHECKED: &str =
     "Compare the safety number with your contact, enter a name and press Confirm.";
 /// `ui_chat.MSG_CONTACT_ADDED` (ui_chat.py:182).
 pub const MSG_CONTACT_ADDED: &str = "Contact added.";
+/// Task 305: the contact was removed before and is added again (the same card).
+pub const MSG_CARD_REMOVED: &str = "This contact was removed before. Compare the safety number, enter the name again and press Confirm.";
+/// Task 305: the removed contact is shown again.
+pub const MSG_CONTACT_RESTORED: &str = "Contact added again (it was removed before).";
 /// `ui_chat.ERR_CARD_EMPTY` (ui_chat.py:183).
 pub const ERR_CARD_EMPTY: &str = "Paste the contact card.";
 /// `ui_chat.ERR_CARD_NOT_RECOGNIZED` (ui_chat.py:184).
@@ -86,6 +90,8 @@ pub struct CardCheck {
     pub token: String,
     /// The safety number as the core formatted it.
     pub safety_number: String,
+    /// Task 305: the contact was hidden by «Remove» before (`was_removed` of the reply).
+    pub was_removed: bool,
 }
 
 /// `ui_chat.check_card` after the call (ui_chat.py:750-760): `{"token": 32 hex,
@@ -101,6 +107,10 @@ pub fn parse_card_prepare(reply: &Result<Map, ClientError>) -> Result<CardCheck,
         (Some(t), Some(s)) if is_hex(t, 32) && !s.trim().is_empty() => Ok(CardCheck {
             token: t.to_owned(),
             safety_number: s.to_owned(),
+            was_removed: m
+                .get("was_removed")
+                .map(|v| matches!(v, Json::Bool(true)))
+                .unwrap_or(false),
         }),
         _ => Err(CHAT_ERR_BAD_REPLY.to_owned()),
     }

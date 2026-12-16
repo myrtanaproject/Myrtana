@@ -25,6 +25,7 @@ fn profile_is_the_second_item_of_the_strip() {
             MenuItem::Node,
             MenuItem::Profile,
             MenuItem::Contacts,
+            MenuItem::Tor,
             MenuItem::About
         ]
     );

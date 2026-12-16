@@ -12,6 +12,7 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 myrtana-ipc = { version = "2.0.0", path = "../myrtana-ipc" }
 myrtana-memlock = { version = "2.0.0", path = "../myrtana-memlock" }
 myrtana-store = { version = "2.0.0", path = "../myrtana-store" }
+myrtana-tor = { version = "2.0.0", path = "../myrtana-tor" }
 rfd = "0.18"
 unicode-normalization = "0.1.24"
 # Task 283 (SEC-02): the password, its repeat and the recovery words are wiped by `zeroize`

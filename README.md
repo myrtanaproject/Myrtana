@@ -36,3 +36,9 @@ interpreter with the reference dependencies for the cross-check tests).
 - Website: https://myrtanaproject.blogspot.com/
 - Email: myrtanaproject@gmail.com
 - GitHub: https://github.com/myrtanaproject/Myrtana
+
+## Tor
+
+Tor is a trademark of The Tor Project; all rights reserved.
+This product is not endorsed or sponsored by, or affiliated with, the Tor Project.
+https://torproject.org

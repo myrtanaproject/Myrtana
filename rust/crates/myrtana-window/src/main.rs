@@ -20,9 +20,12 @@ use myrtana_ipc::{CoreClient, DEFAULT_PIPE, Json, Map};
 use myrtana_memlock::KillOnCloseJob;
 use myrtana_window::{
     ABOUT_DESCRIPTION, ABOUT_LICENSE_LINE, ABOUT_LIMITS, ABOUT_LINKS, ABOUT_THIRD_PARTY,
-    ABOUT_VERSION, CARD_HINT, CARD_TITLE, COPIED_DONE, COPY_BUTTON, LICENSES_HINT, MenuItem,
-    OPEN_FOLDER_BUTTON, OPEN_LICENSE_BUTTON, licenses_dir, menu_hint, menu_item_enabled,
-    menu_items, profile_add_enabled, profile_card_text, project_license_path,
+    ABOUT_VERSION, BRIDGES_HINT, BRIDGES_SAVED, BRIDGES_URL, CARD_HINT, CARD_TITLE,
+    CHECK_TOR_BUTTON, COPIED_DONE, COPY_BUTTON, GET_BRIDGES_BUTTON, LICENSES_HINT, MenuItem,
+    OPEN_FOLDER_BUTTON, OPEN_LICENSE_BUTTON, SAVE_BRIDGES_BUTTON, TOR_CHECKING, TOR_NOT_CONNECTED,
+    TOR_NOT_ENDORSED_LINE, TOR_PROJECT_URL, TOR_TRADEMARK_LINE, TOR_WORKS, TorState, licenses_dir,
+    menu_hint, menu_item_enabled, menu_items, profile_add_enabled, profile_card_text,
+    project_license_path,
 };
 use myrtana_window::{
     ADD_CONTACT_BUTTON, ADD_CONTACT_TITLE, BROWSE_BUTTON, CANCEL_BUTTON, CARD_LABEL, CHAT_TITLE,
@@ -694,6 +697,13 @@ struct App {
     icons: Icons,
     /// Task 280: the server started by this window (stopped by its PID on closing).
     server: ServerSlot,
+    /// Task 304: the state of the "Check Tor connection" check and the channel of its result.
+    tor_state: TorState,
+    tor_rx: Option<std::sync::mpsc::Receiver<bool>>,
+    /// Task 304: the bridges panel after a failed check. The text is kept only in memory.
+    bridges_open: bool,
+    bridges_text: String,
+    bridges_message: Option<String>,
 }
 
 /// The state of the "Add contact" dialog. No `Debug`: the card, the token and the safety
@@ -769,6 +779,9 @@ struct Icons {
     about: Option<egui::TextureHandle>,
     online: Option<egui::TextureHandle>,
     offline: Option<egui::TextureHandle>,
+    /// Task 304: the Tor status circles (green online, red offline), from the SVG of `ui\myrtana-icons`.
+    tor_online: Option<egui::TextureHandle>,
+    tor_offline: Option<egui::TextureHandle>,
 }
 
 impl Icons {
@@ -786,6 +799,8 @@ impl Icons {
             about: icon!(ctx, "about"),
             online: icon!(ctx, "node-online"),
             offline: icon!(ctx, "node-offline"),
+            tor_online: icon!(ctx, "tor-online"),
+            tor_offline: icon!(ctx, "tor-offline"),
         }
     }
 }
@@ -852,6 +867,11 @@ impl App {
             open_folder: None,
             icons: Icons::load(&cc.egui_ctx),
             server,
+            tor_state: TorState::Idle,
+            tor_rx: None,
+            bridges_open: false,
+            bridges_text: String::new(),
+            bridges_message: None,
         };
         app.reload_list();
         app
@@ -1793,6 +1813,117 @@ impl App {
             }
         });
         ui.add_space(8.0);
+        self.tor_section(ui);
+    }
+
+    /// Task 304: "Check Tor connection" with its status, and the bridges panel after a failed check.
+    /// The check runs in its own thread (no node is opened, no keys are made).
+    fn tor_section(&mut self, ui: &mut egui::Ui) {
+        let got = self.tor_rx.as_ref().and_then(|rx| rx.try_recv().ok());
+        if let Some(connected) = got {
+            self.tor_state = if connected {
+                TorState::Connected
+            } else {
+                TorState::NotConnected
+            };
+            self.tor_rx = None;
+        }
+        let checking = self.tor_state == TorState::Checking;
+        ui.horizontal(|ui| {
+            let icon = match self.tor_state {
+                TorState::Connected => self.icons.tor_online.clone(),
+                TorState::NotConnected => self.icons.tor_offline.clone(),
+                TorState::Idle | TorState::Checking => None,
+            };
+            if let Some(t) = icon {
+                ui.add(egui::Image::new(&t).fit_to_exact_size(egui::vec2(16.0, 16.0)));
+            }
+            if ui
+                .add_enabled(!checking, egui::Button::new(CHECK_TOR_BUTTON))
+                .clicked()
+            {
+                self.start_tor_check(ui.ctx());
+            }
+            let text = match self.tor_state {
+                TorState::Idle => "",
+                TorState::Checking => TOR_CHECKING,
+                TorState::Connected => TOR_WORKS,
+                TorState::NotConnected => TOR_NOT_CONNECTED,
+            };
+            ui.label(text);
+            if self.tor_state == TorState::NotConnected
+                && !checking
+                && ui.button(GET_BRIDGES_BUTTON).clicked()
+            {
+                self.bridges_open = true;
+            }
+        });
+        if checking {
+            ui.ctx()
+                .request_repaint_after(std::time::Duration::from_millis(500));
+        }
+        if self.bridges_open {
+            self.bridges_panel(ui);
+        }
+    }
+
+    /// Task 304: one check of the Tor connection without bridges, in a thread of its own.
+    fn start_tor_check(&mut self, ctx: &egui::Context) {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let ctx_done = ctx.clone();
+        std::thread::spawn(move || {
+            let connected = myrtana_tor::check::check_tor_connection(None);
+            let _ = tx.send(connected);
+            ctx_done.request_repaint();
+        });
+        self.tor_rx = Some(rx);
+        self.tor_state = TorState::Checking;
+    }
+
+    /// Task 304: the bridges panel. The lines are typed here and saved; they are never shown back,
+    /// logged or copied by the program. Errors name the line number only.
+    fn bridges_panel(&mut self, ui: &mut egui::Ui) {
+        ui.add_space(6.0);
+        ui.horizontal(|ui| {
+            ui.label(BRIDGES_HINT);
+            if ui.link(BRIDGES_URL).clicked() {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(BRIDGES_URL));
+            }
+        });
+        ui.add(
+            egui::TextEdit::multiline(&mut self.bridges_text)
+                .desired_rows(4)
+                .desired_width(f32::INFINITY),
+        );
+        let checking = self.tor_state == TorState::Checking;
+        ui.horizontal(|ui| {
+            if ui.button(SAVE_BRIDGES_BUTTON).clicked() {
+                let exe_dir = std::env::current_exe()
+                    .ok()
+                    .and_then(|e| e.parent().map(std::path::Path::to_path_buf));
+                let result = myrtana_tor::bridges::save_bridges_with(
+                    &|k| std::env::var_os(k),
+                    exe_dir.as_deref(),
+                    &self.bridges_text,
+                );
+                match result {
+                    Ok(()) => {
+                        wipe_text(&mut self.bridges_text);
+                        self.bridges_message = Some(BRIDGES_SAVED.to_owned());
+                    }
+                    Err(e) => self.bridges_message = Some(e.to_string()),
+                }
+            }
+            if ui
+                .add_enabled(!checking, egui::Button::new(CHECK_TOR_BUTTON))
+                .clicked()
+            {
+                self.start_tor_check(ui.ctx());
+            }
+        });
+        if let Some(m) = &self.bridges_message {
+            ui.label(m.as_str());
+        }
     }
 
     /// Task 255: `ui_mnemonic.RestoreScreen` (ui_mnemonic.py:220-305): the 12 words, the new
@@ -2127,6 +2258,10 @@ impl App {
                 for (name, version, license) in ABOUT_THIRD_PARTY {
                     ui.label(format!("{name} {version}: {license}"));
                 }
+                ui.add_space(6.0);
+                ui.label(TOR_TRADEMARK_LINE);
+                ui.label(TOR_NOT_ENDORSED_LINE);
+                ui.hyperlink_to(TOR_PROJECT_URL, TOR_PROJECT_URL);
             });
     }
 

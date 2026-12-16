@@ -566,6 +566,8 @@ impl Drop for TorNode {
 /// SocksPort (ControlPort 0); `control=true` only for the tests (a control port with SAFECOOKIE).
 pub struct SocksTor {
     network: bool,
+    /// Task 304: `false` for the check of the connection: no bridges even when configured.
+    use_bridges: bool,
     startup_timeout: Duration,
     control: bool,
     tor_path: Option<PathBuf>,
@@ -596,6 +598,7 @@ impl SocksTor {
     pub fn new(network: bool, startup_timeout: Duration, control: bool) -> Self {
         SocksTor {
             network,
+            use_bridges: true,
             startup_timeout,
             control,
             tor_path: None,
@@ -607,6 +610,11 @@ impl SocksTor {
             socks_port: None,
             control_port: None,
         }
+    }
+
+    /// Task 304: `false` skips the bridges (the connection check); default `true`.
+    pub fn set_use_bridges(&mut self, on: bool) {
+        self.use_bridges = on;
     }
 
     /// The tor executable to use instead of `tor_path()`.
@@ -649,7 +657,11 @@ impl SocksTor {
         };
         let version = tor_version(Some(&path)).map_err(version_error)?;
         require_min_version(&version)?;
-        let bridges = if self.network { bridge_config()? } else { None };
+        let bridges = if self.network && self.use_bridges {
+            bridge_config()?
+        } else {
+            None
+        };
         self.bridges = bridges.as_ref().map(|b| b.bridges.clone());
         let dir = make_temp_dir("myrt_socks_").map_err(|e| os_error("mkdtemp", &e))?;
         self.dir = Some(dir.clone());

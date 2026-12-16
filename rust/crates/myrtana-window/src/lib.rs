@@ -454,6 +454,33 @@ pub const LICENSES_HINT: &str =
 pub const OPEN_FOLDER_BUTTON: &str = "Open folder";
 /// Task 299 (owner's decision: AGPL-3.0): the licence line of the About screen (English).
 pub const ABOUT_LICENSE_LINE: &str = "Licensed under AGPL-3.0";
+
+/// Task 304: the Tor trademark lines (`docs`: trademark policy of The Tor Project). They are shown in
+/// About; the README and LICENSES\README.txt carry the same lines.
+pub const TOR_TRADEMARK_LINE: &str = "Tor is a trademark of The Tor Project; all rights reserved.";
+pub const TOR_NOT_ENDORSED_LINE: &str =
+    "This product is not endorsed or sponsored by, or affiliated with, the Tor Project.";
+pub const TOR_PROJECT_URL: &str = "https://torproject.org";
+
+/// Task 304: the "Check Tor connection" button and its texts on the start screen.
+pub const CHECK_TOR_BUTTON: &str = "Check Tor connection";
+pub const GET_BRIDGES_BUTTON: &str = "Get Bridges";
+pub const SAVE_BRIDGES_BUTTON: &str = "Save";
+pub const TOR_CHECKING: &str = "Checking Tor...";
+pub const TOR_WORKS: &str = "Tor works";
+pub const TOR_NOT_CONNECTED: &str = "Tor did not connect";
+pub const BRIDGES_HINT: &str = "Get bridges at";
+pub const BRIDGES_URL: &str = "https://bridges.torproject.org/";
+pub const BRIDGES_SAVED: &str = "Saved. The next time the node opens Tor, it uses these bridges.";
+
+/// Task 304: the state of the connection check shown next to the button.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TorState {
+    Idle,
+    Checking,
+    Connected,
+    NotConnected,
+}
 /// Task 299: the button that opens the licence file of the program (only on a click).
 pub const OPEN_LICENSE_BUTTON: &str = "Open license file";
 /// Task 299: the licence file of the program inside the licence folder.

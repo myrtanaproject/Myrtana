@@ -41,6 +41,7 @@
 
 mod b64;
 pub mod bridges;
+pub mod check;
 pub mod control;
 mod error;
 pub mod frame;

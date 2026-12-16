@@ -237,7 +237,14 @@ pub fn bridge_config_near(
     exe_dir: Option<&Path>,
     environ: &dyn Fn(&str) -> Option<OsString>,
 ) -> Result<Option<BridgeConfig>, TorError> {
-    let bridges = parse_bridges(&env_string(environ, ENV_BRIDGES))?;
+    // Task 304: without MYRTANA_BRIDGES the lines saved by the window are used (the variable wins).
+    let env_lines = env_string(environ, ENV_BRIDGES);
+    let raw_lines = if env_lines.trim().is_empty() {
+        read_bridges_file(environ)
+    } else {
+        env_lines
+    };
+    let bridges = parse_bridges(&raw_lines)?;
     if bridges.is_empty() {
         return Ok(None);
     }
@@ -295,4 +302,68 @@ pub fn bundled_lyrebird(exe_dir: &Path) -> Option<PathBuf> {
     };
     let p = exe_dir.join("tor").join("pluggable_transports").join(name);
     p.is_file().then_some(p)
+}
+
+/// Task 304: the file of bridge lines saved by the window: `%LOCALAPPDATA%\Myrtana\bridges.txt`
+/// (on other systems `$XDG_DATA_HOME/Myrtana` or `~/.local/share/Myrtana`).
+pub fn bridges_file_with(environ: &dyn Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+    let base = if cfg!(windows) {
+        environ("LOCALAPPDATA").map(PathBuf::from)
+    } else {
+        environ("XDG_DATA_HOME")
+            .map(PathBuf::from)
+            .or_else(|| environ("HOME").map(|h| PathBuf::from(h).join(".local").join("share")))
+    };
+    base.map(|b| b.join("Myrtana").join("bridges.txt"))
+}
+
+/// The text of the bridges file, or "" if there is none (or it cannot be read).
+pub fn read_bridges_file(environ: &dyn Fn(&str) -> Option<OsString>) -> String {
+    bridges_file_with(environ)
+        .and_then(|p| std::fs::read_to_string(p).ok())
+        .unwrap_or_default()
+}
+
+/// Task 304: check the lines and save them to the bridges file. The lines are checked with
+/// `parse_bridges` (the error names the line number, never the text of the line), and the obfs4
+/// client must be there: `MYRTANA_OBFS4_PATH`, or the bundled lyrebird next to `exe_dir`.
+pub fn save_bridges_with(
+    environ: &dyn Fn(&str) -> Option<OsString>,
+    exe_dir: Option<&Path>,
+    text: &str,
+) -> Result<(), TorError> {
+    let bridges = parse_bridges(text)?;
+    if bridges.is_empty() {
+        return Err(TorError::owned("no bridge lines were given".to_owned()));
+    }
+    let env_path = py_strip(&env_string(environ, ENV_OBFS4_PATH))
+        .trim_matches('"')
+        .to_owned();
+    let has_client = if env_path.is_empty() {
+        exe_dir.and_then(bundled_lyrebird).is_some()
+    } else {
+        Path::new(&env_path).is_file()
+    };
+    if !has_client {
+        return Err(TorError::owned(
+            "the obfs4 client (lyrebird) is not found next to the program".to_owned(),
+        ));
+    }
+    let file = bridges_file_with(environ)
+        .ok_or_else(|| TorError::owned("no user data folder to save the bridges in".to_owned()))?;
+    if let Some(dir) = file.parent() {
+        std::fs::create_dir_all(dir)
+            .map_err(|_| TorError::owned("the bridges folder cannot be created".to_owned()))?;
+    }
+    let mut body = String::new();
+    for b in &bridges {
+        body.push_str(b);
+        body.push('\n');
+    }
+    let tmp = file.with_extension("txt.tmp");
+    std::fs::write(&tmp, body)
+        .map_err(|_| TorError::owned("the bridges file cannot be written".to_owned()))?;
+    std::fs::rename(&tmp, &file)
+        .map_err(|_| TorError::owned("the bridges file cannot be replaced".to_owned()))?;
+    Ok(())
 }

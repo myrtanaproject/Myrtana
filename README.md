@@ -8,73 +8,141 @@
 
 ---
 
-## What it is
 
-Myrtana lets two people exchange encrypted messages directly, without a central server. Every participant runs the program on their own computer. There is no account, no phone number and no company that holds your messages.
+Myrtana
+Speak freely. Stay in control.
 
-## What it is for
+A messenger without a central server. Direct communication over Tor, end-to-end encryption, and control over your own identity.
 
-- Private conversation between two people who have exchanged contact cards.
-- Communication that does not depend on a provider: nothing is stored on a server that you do not control.
-- A reviewable design: the protocol, the threat model and the test vectors are public.
+Version 2.0 (Rust) is on the rust-port branch, in the rust/ folder.
+Version 1.0 (Python) stays on the main branch.
+No phone number · No central server · Keys stay with you · Transport over Tor
 
-## How it works
+Download
+Version 2.0.0 is on the Releases page: a Windows installer and a Linux package, with SHA-256 checksums in the release notes.
 
-1. **Identity.** A 12-word recovery phrase (BIP-39) creates your identity. The program derives its keys from the phrase and the password you set for the node. The phrase is shown once; write it down.
-2. **Contacts.** You exchange contact cards (`myrtana:` text). Each side checks a short safety number, so you can be sure you are talking to the right person.
-3. **Transport.** Your node publishes a Tor onion service. Messages travel over Tor between the two onion addresses. No IP addresses are exposed to each other by the protocol.
-4. **Messages.** Each message is sealed in an encrypted envelope (HPKE, ChaCha20-Poly1305, Ed25519 signatures). Replays are rejected.
-5. **Offline recipient.** If the other side is offline, the message waits in the sender's own queue and is delivered when both nodes are online. There are no relay servers; messages are not stored anywhere except on the sender's and receiver's computers.
-6. **Local storage.** Keys and contacts are kept in one encrypted file, `keys.sqlite`, protected by your password (Argon2id). Message text is encrypted at rest.
+Manifesto
+The right to speak. The right to silence. The right to be yourself.
 
-## Current status: v1.0
+Privacy is a condition of the freedom to think, argue, make mistakes, and change your mind.
 
-- Windows only (installer, tabs for node, chat, recovery and about).
-- Chat with contacts, node creation, restore from the recovery phrase, export and import of contacts.
-- Notifications about new messages inside the window; no sound.
-- Secrets are erased when the program is closed or Windows shuts down (as long as the shutdown is orderly).
+Your conversation belongs to you. Conversations should not become raw material for someone else's database. We are building a system that protects message content on the participants' devices, rather than through trust in a single operator.
 
-Not yet available: relays for offline delivery, group chats, public addresses for strangers, Linux and macOS, a Rust core.
+A network without one owner. Participants run their own nodes and communicate over Tor. Direct exchange has no central server on which every conversation depends. Each additional intermediary should have explicitly limited authority.
 
-## Install
+The keys are in your hands. Your recovery phrase restores your identity. We do not keep it and cannot recover it for you. Losing or exposing it has real consequences, so key management should be understandable and careful.
 
-1. Download `MyrtanaSetup.exe` from the [Releases](https://github.com/myrtanaproject/Myrtana/releases) page.
-2. Check its SHA-256 against the value in the release notes.
-3. Run it. The installer is not code-signed yet, so Windows SmartScreen will show a warning about an unknown publisher.
+Open code instead of blind trust. The project is open under AGPL-3.0. Its design can be read, discussed, reviewed, and changed under the license. Confidence in protection should come from verifiable properties, testing, and independent review.
 
-Keys are stored only on your computer. Back up your recovery phrase on paper; without it a lost node cannot be restored.
+Less data, fewer traces. Communicating does not require giving away your phone number, email, or real name. We aim not to collect what we can do without, and to explain clearly which metadata still remains.
 
-## Documentation
+Honesty over bold promises. A device can be compromised. A contact can disclose a conversation. An observer can analyze traffic. Open source alone does not replace an audit, and a strong algorithm does not prove that the entire system is secure.
 
-- [Protocol specification (v2)](docs/protocol-v2.md)
-- [Security audit](docs/security-audit.md) and fixes
-- [Known test skips and manual checks](docs/test-skips.md)
-- [Moving a node to another computer](docs/node-move.md)
-- [Integrity layer of the local store](docs/integrity-layer-v1.md)
-- [Key derivation domains](docs/key-domains.md)
-- [Dependency audit](docs/dependency-audit.md)
-- [Roadmap](ROADMAP.md)
+The right to be left alone. Privacy needs no justification. You decide whom to speak with, which requests to accept, and when to end a conversation. Nobody should quietly make that choice for you.
 
-## Building from source
+The code is open. The keys are yours. The conversation is yours.
 
-Python 3.14 is used for development. Install the pinned dependencies with hashes:
+Why Myrtana
+A conversation without a middleman. Each person runs their own node. Your conversations do not depend on one central database or an account with an operator.
+Your identity, in your hands. The keys belong to you. A recovery phrase restores your identity, while a password protects the secret data in your local store.
+Code instead of promises. An open project under AGPL-3.0. Its protocol is there to be studied, checked, and discussed.
+How a message travels
+You write. The message starts on your device.
+Your node encrypts. It creates an envelope for the selected contact.
+Tor carries it. It connects the nodes through an onion service.
+Your friend reads. Their node verifies and decrypts the message.
+If your contact is offline, the message waits in your outbox. Independent relays for delayed delivery are a separate development plan.
 
-```
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
-```
+Security without illusions
+What the design provides
 
-Run the tests from `crypto\v2` with `-m unittest discover` (no network needed). Tests that need a real Tor are in `crypto\v2\run_net_tests.py`.
+End-to-end encryption of message content.
+Verification of message signatures.
+Tor connections between nodes.
+Password protection for secret fields in the store.
+A Safety Number to verify your contact.
+What to keep in mind
 
-## License
+Encryption cannot protect a compromised device, a stolen recovery phrase, or messages shared by your contact.
+Traffic timing and volume can reveal information about communication. Tor does not guarantee absolute anonymity. An independent audit remains a separate task.
+No external security audit has been done. The release is not code-signed.
+Technical foundations
+Myrtana combines published cryptographic primitives, its own envelope protocol, and Tor transport. Standards describe the algorithms; the security of the whole implementation requires a separate review.
 
-GNU Affero General Public License v3.0 — see [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY_LICENSES.txt](build/installer/THIRD_PARTY_LICENSES.txt).
+Purpose	Mechanism	How it is used
+Key establishment	X25519 · HPKE (RFC 7748 · RFC 9180)	At the start of an epoch, a secret is encapsulated for the recipient's public prekey. Protocol v2 uses the KEM and secret export operations of HPKE.
+Message encryption	ChaCha20-Poly1305 (RFC 8439)	A 256-bit key and a 128-bit tag. The envelope header is authenticated as AAD; changes to protected data cause verification to fail.
+Sender verification	Ed25519 (RFC 8032)	Signatures on envelopes and service packets. Strict checks of encodings, the S range, and small-order points precede library verification.
+Key derivation	HKDF-SHA256 (RFC 5869)	Separate contexts for identity, onion-service keys, and other purposes. Individual message keys are derived within each epoch.
+Store password	Argon2id (RFC 9106)	64 MiB of memory, 3 passes, 4 lanes; a 16-byte salt and a 32-byte key. The password protects local secrets and is not sent to your contact.
+Identity recovery	BIP-39 · 12 words	128 bits of initial entropy with a checksum. The phrase restores identity keys and the address; history and contacts cannot be restored from the phrase alone.
+Contact verification	Safety Number	60 decimal digits derived from the ordered pair of identity keys (PBKDF2-HMAC-SHA512, 5,200 iterations). Comparing them through an independent trusted channel helps verify the pair of keys.
+Local data	AEAD · row and state MACs	Secret fields are encrypted. Some tables use row and state MACs. This does not mean all metadata is encrypted or that a consistent rollback of the entire database is prevented.
+Network transport	Tor v3 onion services	Nodes connect through onion addresses. Tor does not eliminate traffic timing and volume analysis or protect a compromised device.
+Protocol. The first message of an epoch establishes a secret through HPKE. Later messages use a symmetric chain. A signature protects the header and payload. This mechanism should not be equated with the Double Ratchet.
 
-## Contributing
+Delivery. The msg_id identifier links repeated deliveries of one message. While the recipient is unavailable, the envelope stays with the sender. A verified recipient ACK confirms receipt.
 
-Contributions are not accepted yet: the contributor agreement is being reviewed. Please open an issue to discuss ideas or report problems in the meantime.
+In development (not current guarantees of protocol v2): an X25519 + ML-KEM hybrid, ratchet development, and an independent audit.
 
-## Contact
+Authors and standards
+Cryptography is built by an open community. Mentioning these authors does not imply their participation in, audit of, or endorsement of Myrtana.
 
-- Project site: https://myrtanaproject.blogspot.com/
-- Email: myrtanaproject@gmail.com
+Daniel J. Bernstein and collaborators — Curve25519, Ed25519, and ChaCha. RFC 7748 · RFC 8032
+Yoav Nir · Adam Langley — ChaCha20 and Poly1305 in IETF protocols. RFC 8439
+Richard Barnes · Karthikeyan Bhargavan · Benjamin Lipp · Christopher A. Wood — Hybrid Public Key Encryption. RFC 9180
+Hugo Krawczyk · Pasi Eronen — HKDF. RFC 5869
+Alex Biryukov · Daniel Dinu · Dmitry Khovratovich · Simon Josefsson — Argon2. RFC 9106
+The Keccak team — the construction underlying SHA-3 (Myrtana uses SHA3-256 for the contact-card checksum).
+Marek Palatinus · Pavol Rusnak · Aaron Voisine · Sean Bowe — BIP-39: mnemonic words and seed derivation.
+The Tor Project — Tor and the onion-service infrastructure used to connect nodes. torproject.org
+Roadmap
+Development directions, not promises of features already available. See ROADMAP.md.
+
+Independent mailboxes — encrypted messages wait for the recipient even after the sender disconnects.
+Introductions (Minental) — a public front door for contact requests. A private conversation starts only after you approve.
+Post-quantum key exchange — hybrid key establishment, ratchet development, and independent verification.
+Questions
+What is a node? It is the part of Myrtana on your device that works with keys, stores data, and connects to your contacts' nodes over Tor.
+
+What do the 12 words restore? The phrase restores your long-term identity and node address. Message history and the address book do not return from the phrase alone. Keep it offline and never share it.
+
+How do I verify a contact? Compare the Safety Number over an independent trusted channel, for example in person. A match confirms that you are comparing the same pair of keys.
+
+Can it work without a shared server? Direct delivery connects the participants' nodes. Both nodes must be available during the exchange; until then, the envelope stays with the sender.
+
+Platforms and components
+Platforms: Windows and Linux (x86-64).
+myrtana-window — the desktop window.
+myrtana-server — the node server that runs in the background.
+Tor is used for all network traffic. Windows packages include Tor 0.4.9.17. On Linux, install Tor 0.4.9.16 or newer yourself (see INSTALL.txt in the package).
+Bridges are optional and are not enabled by default. The window has a Tor tab for checking the connection and for setting bridges.
+Limitations
+Restoring from the recovery phrase does not restore messages or contacts.
+A message can wait for the recipient's keys before it is sent.
+Protection does not cover a device that is taken together with its password.
+The Linux window has not been checked on every desktop environment.
+Build
+cd rust
+cargo build --release -p myrtana-window -p myrtana-server
+Tests:
+
+cd rust
+cargo test --workspace --no-fail-fast
+Some cross-check tests compare results with the Python reference; set MYRTANA_PYTHON to a Python interpreter with the reference dependencies installed.
+
+Repository layout
+rust/ — the Rust workspace (myrtana-core, myrtana-proto, myrtana-store, myrtana-tor, myrtana-window, myrtana-server, and others).
+docs/ — protocol and design notes.
+ROADMAP.md — planned work. Nothing there is a commitment.
+The licence texts of Tor, lyrebird and the Rust crates are shipped in each package.
+Licence
+Myrtana is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See LICENSE.
+
+Links
+Website: https://myrtanaproject.blogspot.com/
+Email: myrtanaproject@gmail.com
+GitHub: https://github.com/myrtanaproject/Myrtana
+Tor
+Tor is a trademark of The Tor Project; all rights reserved. This product is not endorsed or sponsored by, or affiliated with, the Tor Project. https://torproject.org
+

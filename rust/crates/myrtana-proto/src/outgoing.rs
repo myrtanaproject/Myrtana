@@ -305,6 +305,9 @@ pub struct OutgoingState<S, R> {
     attempts: HashMap<MsgId, u32>,
     next_due: HashMap<MsgId, Option<i64>>,
     needs_keys: HashSet<Ik>,
+    /// Task 306 (2026-12-16): after the second ERR_KEY_LOST the old pool is not used any more; the
+    /// contact waits for a new RES_BUNDLE (no encryption with the leftover pool, no shortcut).
+    awaiting_pool: HashSet<Ik>,
     req_started: HashSet<Ik>,
     closed: bool,
 }
@@ -327,6 +330,7 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
             attempts: HashMap::new(),
             next_due: HashMap::new(),
             needs_keys: HashSet::new(),
+            awaiting_pool: HashSet::new(),
             req_started: HashSet::new(),
             closed: false,
         }
@@ -569,6 +573,13 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
                     let Ok(created_u) = u64::try_from(created) else {
                         continue;
                     };
+                    if self.awaiting_pool.contains(ik) {
+                        self.needs_keys.insert(*ik);
+                        return Ok(Step::Stop {
+                            code: SEND_QUEUED_NO_KEYS,
+                            msg_id: Some(msg_id),
+                        });
+                    }
                     let envelope = match self.epochs.send(write, ik, &msg_id, created_u, &payload) {
                         Ok(e) => e,
                         Err(SendError::PoolEmpty) => {
@@ -671,6 +682,7 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
             // задача 294 (решение владельца «а»): вместо пропуска — сброс всего пула ключей контакта,
             // сообщение остаётся в очереди, ставится запрос нового набора (REQ_BUNDLE по расписанию)
             with_write_transaction(write, |tx| tx.alice_deprecate_available(ik, now))?;
+            self.awaiting_pool.insert(*ik);
             self.needs_keys.insert(*ik);
             return Ok(SEND_QUEUED_NO_KEYS);
         }
@@ -749,8 +761,11 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
             if rows.is_empty() || self.blocked_code(write, &ik, now)?.is_some() {
                 continue;
             }
+            if self.awaiting_pool.contains(&ik) {
+                self.needs_keys.insert(ik);
+            }
             if self.needs_keys.contains(&ik) {
-                if alice_available(write, &ik)? {
+                if !self.awaiting_pool.contains(&ik) && alice_available(write, &ik)? {
                     self.needs_keys.remove(&ik);
                     tick.kicks.push(ik);
                     continue;
@@ -774,7 +789,7 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
                 continue;
             }
             let head = rows.iter().map(|r| r.0).find(|m| !self.skipped.contains(m));
-            if head.is_some_and(|m| self.due(&m, now)) {
+            if head.is_some_and(|m| self.due(&m, now)) && !self.awaiting_pool.contains(&ik) {
                 tick.kicks.push(ik);
             }
         }
@@ -804,9 +819,16 @@ impl<S: EnvelopeSigner, R: EpochRandom> OutgoingState<S, R> {
                 let d = accept_res_bundle(write, read, verifier, &own_ik, data, system_time(now)?)?;
                 ev.codes(&d.events);
                 if d.accepted() {
+                    // Cached envelopes of this contact were made with the old keys: drop them, so the
+                    // queue is encrypted again with the new set (fix 2026-12-16; cache was never cleared).
+                    let queued = with_write_transaction(write, |tx| tx.send_queue_list(ik, None))?;
+                    for (msg_id, _status, _created) in queued {
+                        self.envelopes.remove(&msg_id);
+                    }
                     self.retry.clear_req_bundle(ik)?;
                     self.req_started.remove(ik);
                     self.needs_keys.remove(ik);
+                    self.awaiting_pool.remove(ik);
                     return Ok(true);
                 }
             }
